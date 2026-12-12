@@ -1,0 +1,35 @@
+.ingreso { max-width: 22rem; margin: 12vh auto; padding: 1.25rem; display: grid; gap: 1rem; }
+.ingreso img { height: 110px; justify-self: center; }
+.panel { display: grid; min-height: 100vh; grid-template-rows: auto 1fr; }
+.panel > nav { display: flex; gap: .25rem; overflow-x: auto; padding: .5rem; border-bottom: 1px solid #e5e5e5; align-items: center; }
+.panel > nav img { height: 56px; }
+.panel > nav button { display: flex; gap: .6rem; align-items: center; white-space: nowrap; border: 0; background: none; padding: .7rem .9rem; font: inherit; color: var(--gris); cursor: pointer; }
+.panel > nav button.activo { background: var(--hondo); color: #fff; }
+.panel > main { padding: 1.5rem 1rem 4rem; min-width: 0; background: #f7f9f9; }
+.panel h2 { font-size: 2rem; }
+.panel h3 { margin: 2.5rem 0 .75rem; }
+.fichas { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin: 1rem 0; }
+.fichas li { display: flex; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid #e3e8e8; }
+.fichas svg { flex: none; color: var(--turquesa); }
+.fichas strong { color: var(--tinta); font-size: 1.15rem; }
+.tabla { overflow-x: auto; background: #fff; border: 1px solid #e3e8e8; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid #eee; white-space: nowrap; }
+th { color: var(--tinta); font-weight: 600; }
+.barra { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+.barra label, .barra input, .barra select { width: auto; max-width: 100%; }
+.enlace { display: inline-flex; gap: .3rem; align-items: center; border: 0; background: none; color: var(--hondo); font: inherit; cursor: pointer; text-decoration: none; }
+.angosto { max-width: 26rem; background: #fff; padding: 1rem; }
+.mapa { height: 62svh; z-index: 0; }
+.mensaje { background: #fff; border: 1px solid #e3e8e8; padding: 1rem; margin-bottom: 1rem; }
+.mensaje form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.fuente { font-size: .85rem; }
+code { overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .panel { grid-template-columns: 15rem 1fr; grid-template-rows: auto; }
+  .panel > nav { flex-direction: column; align-items: stretch; border-bottom: 0; border-right: 1px solid #e5e5e5; }
+  .panel > nav img { height: 100px; object-fit: contain; margin-bottom: 1rem; }
+  .panel > main { padding: 2.5rem; }
+}
+.leaflet-control-layers input { width: auto; min-height: 0; margin-right: .4rem; }
+.leaflet-control-layers label { display: block; }

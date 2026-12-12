@@ -1,0 +1,332 @@
+{
+  "nav": {
+    "recorrido": "Rondleiding",
+    "casa": "Het huis",
+    "experiencias": "Belevenissen",
+    "ubicacion": "Locatie",
+    "reservar": "Boeken",
+    "nosotros": "Over ons",
+    "servicios": "Voorzieningen",
+    "finca": "Het landgoed",
+    "contacto": "Contact",
+    "admin": "Beheer"
+  },
+  "portada": {
+    "titulo": "Kom los om weer te verbinden",
+    "texto": "Een landhuis tussen wijngaarden en olijfbomen in Russell, Maipú. Op 25 minuten van de stad Mendoza.",
+    "entrar": "Verken het landgoed",
+    "reservar": "Bekijk data"
+  },
+  "recorrido": {
+    "porton": {
+      "nombre": "De poort",
+      "texto": "Hier, aan de Calle Espejo, begint zes hectare landbouwgrond."
+    },
+    "casa": {
+      "nombre": "Het huis",
+      "texto": "Meer dan 80 jaar geschiedenis, met de hand gerestaureerd. 135 m² tussen de lavendel."
+    },
+    "estar": {
+      "nombre": "De woonkamer",
+      "texto": "Ruime, lichte vertrekken met slaapbank, airconditioning en smart-tv."
+    },
+    "chimenea": {
+      "nombre": "De open haard",
+      "texto": "Voor winteravonden, met spellen, boeken en een open fles."
+    },
+    "cocina": {
+      "nombre": "De keuken",
+      "texto": "Volledig uitgerust, met ontbijtbar en mateset."
+    },
+    "comedor": {
+      "nombre": "De eetkamer",
+      "texto": "Ruim en licht, gemaakt om lang na te tafelen."
+    },
+    "bodega": {
+      "nombre": "De wijnhoek",
+      "texto": "Eigen wijnen en geselecteerde lokale etiketten."
+    },
+    "dormitorio": {
+      "nombre": "De slaapkamers",
+      "texto": "Drie kamers van 16 m² met landelijk beddengoed."
+    },
+    "bano": {
+      "nombre": "De badkamer",
+      "texto": "Compleet, met douche, handdoeken en toiletartikelen."
+    },
+    "desayuno": {
+      "nombre": "Het ontbijt",
+      "texto": "Inbegrepen: seizoensfruit, koffie, thee, jam en boerentoast."
+    },
+    "olivar": {
+      "nombre": "De olijfgaard",
+      "texto": "Wandel of fiets tussen de bomen die onze huisolie geven."
+    },
+    "vinedo": {
+      "nombre": "De wijngaard",
+      "texto": "De rijen kijken uit op het Andesgebergte."
+    },
+    "uvas": {
+      "nombre": "De oogst",
+      "texto": "Eigen druiven, die u aan de stok kunt zien."
+    },
+    "vino": {
+      "nombre": "Onze wijn",
+      "texto": "Onze wijn, ons verhaal."
+    },
+    "laguna": {
+      "nombre": "De lagune",
+      "texto": "Stil water met populieren op de achtergrond."
+    },
+    "atardecer": {
+      "nombre": "De zonsondergang",
+      "texto": "De zon zakt boven het water."
+    },
+    "noche": {
+      "nombre": "De nacht",
+      "texto": "Open hemel, stilte en een verlichte tuin."
+    },
+    "espejo": {
+      "nombre": "De waterspiegel",
+      "texto": "De lucht van Mendoza weerspiegeld tussen wilgen en lavendel."
+    },
+    "completa": {
+      "nombre": "Het hele huis",
+      "texto": "Elk hoekje voegt iets toe. Dit is het huis dat op u wacht."
+    }
+  },
+  "experiencias": {
+    "titulo": "Een chef kookt in het huis",
+    "texto": "Optioneel: de maaltijd wordt voor uw ogen bereid, of u leert zelf koken wat u kiest.",
+    "boton": "Vraag naar belevenissen",
+    "detalle": "Een mooie manier om de lokale keuken te leren kennen zonder het landgoed te verlaten, met zicht op het landschap."
+  },
+  "ubicacion": {
+    "titulo": "Zo komt u er",
+    "texto": "Espejo 5683, Russell, Maipú, Mendoza. Op 25 minuten van de stad en 40 van de internationale luchthaven (MDZ).",
+    "nota": "4,8 op Google, 33 beoordelingen",
+    "ver": "Openen in Google Maps",
+    "llegar": "Neem vanaf Route 40 (Acceso Sur) Route 60 naar het oosten. Ga na de tweede rotonde, bij Bodega Vistandes, noordwaarts op Castro Barros en dan oostwaarts op Espejo. Het landgoed ligt na 800 meter aan de zuidkant."
+  },
+  "reserva": {
+    "titulo": "Boek uw verblijf",
+    "texto": "Kies aankomst en vertrek op de kalender. Inchecken vanaf {{entrada}}, uitchecken tot {{salida}}.",
+    "entrada": "Aankomst",
+    "salida": "Vertrek",
+    "huespedes": "Gasten",
+    "elegir": "kies op de kalender",
+    "noches": "Verblijf, {{n}} nachten",
+    "limpieza": "Schoonmaak",
+    "sena": "Aanbetaling",
+    "boton": "Boeken en aanbetalen",
+    "pagar": "Testbetaling met Mercado Pago",
+    "pagarPrueba": "Goedgekeurde betaling simuleren",
+    "pagada": "Boeking bevestigd met aanbetaling",
+    "recibida": "We hebben uw boeking ontvangen en nemen contact op over de aanbetaling",
+    "pdf": "Bewijs downloaden",
+    "mensaje": "Hallo Terranea, ik wil graag de beschikbaarheid weten van {{entrada}} tot {{salida}} voor {{huespedes}} gasten.",
+    "errores": {
+      "ocupado": "Deze data zijn bezet. Kies andere.",
+      "minimo": "Het minimale verblijf is {{minimo}} nachten.",
+      "fechas": "Controleer de gekozen data.",
+      "datos": "Controleer uw gegevens.",
+      "red": "Geen verbinding. Stuur ons een WhatsApp."
+    }
+  },
+  "nosotros": {
+    "titulo": "Over ons",
+    "p1": "Wij zijn een jong stel dat hecht aan het lokale leven, een goed gesprek en echt contact. We koesteren gastvrijheid, stilte, uitzichten en geuren.",
+    "p2": "Terranea was ons eigen buitenhuis. Nu stellen we het open, zodat u er kunt verblijven, de wijn van onze druiven kunt proeven en terug kunt naar de basis. We maken deel uit van Colonia El Zorzal, een gemeenschap van producenten."
+  },
+  "servicios": {
+    "titulo": "Alles wat bij uw verblijf hoort",
+    "habitaciones": {
+      "nombre": "Slaapkamers",
+      "texto": "Drie van 16 m². Eén met queensize bed en twee met twee eenpersoonsbedden, bureau, beddengoed en landelijke kasten."
+    },
+    "estar": {
+      "nombre": "Woonkamer",
+      "texto": "Open haard, airconditioning, slaapbank, leesvoer en smart-tv."
+    },
+    "bano": {
+      "nombre": "Badkamer",
+      "texto": "Compleet, met douche, toiletdouche, handdoeken en toiletartikelen."
+    },
+    "cocina": {
+      "nombre": "Keuken",
+      "texto": "Koelkast, magnetron, servies, koffiezetapparaat, broodrooster, waterkoker, mateset en bar."
+    },
+    "comedor": {
+      "nombre": "Eetkamer",
+      "texto": "Ruim en licht, met eigen en lokale wijnen."
+    },
+    "jardines": {
+      "nombre": "Tuinen",
+      "texto": "Twee zithoeken buiten met uitzicht op tuinen, wijnstokken en olijfbomen."
+    },
+    "desayuno": {
+      "nombre": "Ontbijt inbegrepen",
+      "texto": "Seizoensfruit, koffie en thee, jam en boerentoast."
+    },
+    "wifi": {
+      "nombre": "Gratis wifi",
+      "texto": "Draadloos internet op het terrein."
+    },
+    "parrilla": {
+      "nombre": "Buitengrill",
+      "texto": "In de openlucht, met rooster en gerei."
+    },
+    "chef": {
+      "nombre": "Privéchef",
+      "texto": "Optioneel. Een kok bereidt de maaltijd voor uw ogen of leert u die maken."
+    },
+    "estacionamiento": {
+      "nombre": "Parkeren",
+      "texto": "Privé en gratis, op het terrein."
+    }
+  },
+  "lista": {
+    "titulo": "Belevenissen in Mendoza",
+    "texto": "Doe mee, probeer uit en leef als een local.",
+    "bodegas": "Wijnhuizen",
+    "gastronomia": "Gastronomie",
+    "vinedo": "Leren over de wijngaard",
+    "aventura": "Avontuur",
+    "cultura": "Cultuur",
+    "city": "Stadstour"
+  },
+  "vino": {
+    "titulo": "Onze wijn, ons verhaal",
+    "texto": "Gemaakt van druiven van het landgoed. U vindt hem in de wijnhoek van de eetkamer, naast geselecteerde lokale etiketten.",
+    "detalle": "Een fles openen bij de haard of in de tuin, wetend dat de druiven een paar meter verderop groeiden, hoort bij het verblijf."
+  },
+  "formulario": {
+    "nombre": "Volledige naam",
+    "email": "E-mail",
+    "telefono": "Telefoon",
+    "pais": "Land",
+    "mensaje": "Bericht"
+  },
+  "contacto": {
+    "titulo": "Schrijf ons",
+    "texto": "Vertel wat u nodig hebt en we antwoorden.",
+    "boton": "Bericht versturen",
+    "enviado": "We hebben uw bericht ontvangen.",
+    "fallo": "Verzenden mislukt. Mail naar info@terraneacasarural.com."
+  },
+  "finca": {
+    "titulo": "Het landgoed, deel voor deel",
+    "texto": "Zes hectare in Russell, met automatische irrigatie en zonnepanelen.",
+    "laguna": {
+      "nombre": "De lagune",
+      "texto": "Een waterpartij met eigen steiger, omringd door populieren en wilgen.",
+      "detalle": "Populieren en wilgen omringen het water en op de steiger zit u er vlak boven. Overdag zwemmen er eenden en bij zonsondergang spiegelt de hele lucht."
+    },
+    "vinedos": {
+      "nombre": "De wijngaarden",
+      "texto": "Een Malbec en een blend van eigen druiven.",
+      "detalle": "U kunt tussen de rijen wandelen. In de zomer rijpen de trossen, tussen februari en maart volgt de oogst en in de herfst kleuren de bladeren rood en goud."
+    },
+    "olivar": {
+      "nombre": "De olijfgaard",
+      "texto": "Eigen olijfbomen, de bron van onze huisolie.",
+      "detalle": "De olijfbomen staan in brede rijen die uitnodigen om te wandelen of fietsen. Hun olijven geven de olie op de tafel van het huis."
+    },
+    "frutales": {
+      "nombre": "Boomgaard en moestuin",
+      "texto": "Seizoensfruit komt rechtstreeks op de ontbijttafel.",
+      "detalle": "Wat elk seizoen brengt, wordt op het landgoed genoten: het fruit komt bij het ontbijt, met jam en boerentoast."
+    }
+  },
+  "proceso": {
+    "titulo": "Van oogst tot fles",
+    "uva": {
+      "nombre": "De druif",
+      "texto": "De trossen rijpen op het landgoed, onder de zon van Maipú."
+    },
+    "vendimia": {
+      "nombre": "De oogst",
+      "texto": "Er wordt met de hand geplukt, tussen de rijen."
+    },
+    "cajones": {
+      "nombre": "De kisten",
+      "texto": "De druiven verlaten de wijngaard in kisten."
+    },
+    "embotellado": {
+      "nombre": "Het bottelen",
+      "texto": "We bottelen onze blend van eigen druiven."
+    }
+  },
+  "extra": {
+    "mesAnterior": "Vorige maand",
+    "mesSiguiente": "Volgende maand",
+    "mapa": "Kaart",
+    "total": "Totaal",
+    "titulo": "Terranea Casa Rural, Maipú, Mendoza",
+    "requisitoDocumento": "Identiteitsbewijs of paspoort van de hoofdboeker.",
+    "requisitoSena": "De boeking is bevestigd zodra de aanbetaling is voldaan."
+  },
+  "pdf": {
+    "reserva": "Boeking",
+    "huesped": "Gast",
+    "contacto": "Contact",
+    "llegada": "Aankomst",
+    "salida": "Vertrek",
+    "huespedes": "Gasten",
+    "total": "Totaal",
+    "sena": "Aanbetaling",
+    "saldo": "Restbedrag"
+  },
+  "intro": {
+    "titulo": "Een landhuis met geschiedenis",
+    "p1": "Terranea is een boerderij van meer dan 80 jaar oud die we eigenhandig hebben gerestaureerd. Het biedt 135 m² ruime, lichte vertrekken met drie slaapkamers, open haard, complete keuken en eigen tuinen, voor maximaal 7 gasten.",
+    "p2": "Het ligt op een landgoed van zes hectare in Russell, Maipú, tussen wijngaarden, olijfbomen en een lagune. 's Ochtends hoor je de vogels, 's avonds zakt de zon boven het water en 's nachts is de hele hemel zichtbaar. Geschikt voor senioren, gezinnen met volwassen kinderen, stellen en vriendengroepen."
+  },
+  "listaDesc": {
+    "bodegas": "Maipú is een van de traditionele wijnstreken van Mendoza, met wijnhuizen op enkele minuten.",
+    "gastronomia": "Streeksmaken, een buitengrill en op verzoek een kok aan huis.",
+    "vinedo": "Wandel tussen de rijen en leer de cyclus van de wijnstok kennen op ons landgoed.",
+    "aventura": "De Andes ligt binnen handbereik voor dagtochten.",
+    "cultura": "Olijfoliemolens, musea en de landbouwgeschiedenis van Maipú.",
+    "city": "De stad Mendoza, met pleinen en promenades, op 25 minuten."
+  },
+  "eco": {
+    "titulo": "Een ecologisch landgoed",
+    "texto": "We willen dat uw verblijf samengaat met het land: we benutten de zon, zorgen voor het water en serveren wat het landgoed voortbrengt.",
+    "energia": {
+      "nombre": "Zonne-energie",
+      "texto": "Zonnepanelen op het landgoed."
+    },
+    "riego": {
+      "nombre": "Automatische irrigatie",
+      "texto": "Water bereikt elk perceel op het juiste moment en in de juiste hoeveelheid."
+    },
+    "agua": {
+      "nombre": "Bronwater",
+      "texto": "Naast het waterleidingnet is er water uit een eigen put."
+    },
+    "huerta": {
+      "nombre": "Moestuin en boomgaard",
+      "texto": "Eigen seizoensoogst, op een paar stappen van het huis."
+    },
+    "aceite": {
+      "nombre": "Eigen olie",
+      "texto": "Gemaakt van de olijfbomen van het landgoed."
+    },
+    "casa": {
+      "nombre": "Herwonnen huis",
+      "texto": "Een gebouw van meer dan 80 jaar, gerestaureerd in plaats van gesloopt."
+    }
+  },
+  "chat": {
+    "titulo": "Terranea-assistent",
+    "saludo": "Hallo, ik help met data, prijzen en uw boeking, of breng u overal op het landgoed.",
+    "escribir": "Typ uw vraag",
+    "enviar": "Versturen",
+    "cerrar": "Sluiten",
+    "fallo": "Ik kan nu niet antwoorden. Stuur ons een WhatsApp.",
+    "s1": "Zijn er vrije data?",
+    "s2": "Wat is inbegrepen?",
+    "s3": "Hoe kom ik er?"
+  }
+}

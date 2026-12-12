@@ -1,0 +1,79 @@
+import { DatabaseSync } from 'node:sqlite'
+import { mkdirSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import bcrypt from 'bcryptjs'
+
+const carpeta = process.env.DATA_DIR || new URL('../data', import.meta.url).pathname
+mkdirSync(carpeta, { recursive: true })
+export const db = new DatabaseSync(`${carpeta}/terranea.db`)
+
+db.exec(`
+PRAGMA journal_mode = WAL;
+CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, nombre TEXT, password_hash TEXT NOT NULL, rol TEXT NOT NULL DEFAULT 'propietario');
+CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT);
+CREATE TABLE IF NOT EXISTS tarifas (anio INTEGER, mes INTEGER, precio_usd REAL NOT NULL, min_noches INTEGER NOT NULL, PRIMARY KEY (anio, mes));
+CREATE TABLE IF NOT EXISTS reservas (id INTEGER PRIMARY KEY, codigo TEXT UNIQUE NOT NULL, nombre TEXT, email TEXT, telefono TEXT, pais TEXT, idioma TEXT,
+  entrada TEXT NOT NULL, salida TEXT NOT NULL, huespedes INTEGER, total_usd REAL DEFAULT 0, sena_usd REAL DEFAULT 0, cotizacion REAL DEFAULT 0,
+  estado TEXT NOT NULL, origen TEXT NOT NULL, uid TEXT, notas TEXT, creada_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS pagos (id INTEGER PRIMARY KEY, reserva_id INTEGER, proveedor TEXT, referencia TEXT UNIQUE, monto_ars REAL, estado TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS mensajes (id INTEGER PRIMARY KEY, nombre TEXT, email TEXT, telefono TEXT, texto TEXT, respuesta TEXT, estado TEXT DEFAULT 'nuevo', creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS presupuestos (id INTEGER PRIMARY KEY, nombre TEXT, email TEXT, telefono TEXT, items TEXT, total_usd REAL, notas TEXT, valido_hasta TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS promos (id INTEGER PRIMARY KEY, titulo TEXT, texto TEXT, descuento_pct REAL DEFAULT 0, desde TEXT, hasta TEXT, activa INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS requisitos (id INTEGER PRIMARY KEY, texto_es TEXT, texto_en TEXT);
+CREATE TABLE IF NOT EXISTS calendarios (id INTEGER PRIMARY KEY, nombre TEXT, url TEXT, ultima_sync TEXT, error TEXT);
+CREATE TABLE IF NOT EXISTS zonas (id INTEGER PRIMARY KEY, tipo TEXT, nombre TEXT, puntos TEXT);
+CREATE TABLE IF NOT EXISTS lecturas (id INTEGER PRIMARY KEY, vinedo_id TEXT, node_id TEXT, source TEXT, temp_aire REAL, humedad_aire REAL, presion_atm REAL,
+  humedad_suelo REAL, temp_suelo REAL, bateria_v REAL, rssi INTEGER, lat REAL, lon REAL, leido_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS riego (sector TEXT PRIMARY KEY, abierta INTEGER DEFAULT 0, modo TEXT DEFAULT 'manual', actualizado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+`)
+
+export const q = {
+  todos: (sql, ...p) => db.prepare(sql).all(...p),
+  uno: (sql, ...p) => db.prepare(sql).get(...p),
+  correr: (sql, ...p) => db.prepare(sql).run(...p),
+}
+
+export const ajustes = () => Object.fromEntries(q.todos('SELECT * FROM ajustes').map((a) => [a.clave, a.valor]))
+export const codigo = () => `TR-${randomBytes(5).toString('hex').toUpperCase()}`
+
+function sembrar() {
+  // Valores de ejemplo, editables desde el panel
+  const iniciales = { precio_base_usd: '150', min_noches: '2', limpieza_usd: '40', sena_pct: '30', cotizacion: '1450',
+    checkin: '14:00', checkout: '10:00', capacidad: '7', validez_dias: '7' }
+  for (const [k, v] of Object.entries(iniciales)) q.correr('INSERT OR IGNORE INTO ajustes VALUES (?, ?)', k, v)
+
+  if (!q.uno('SELECT 1 FROM tarifas')) {
+    const porMes = [180, 180, 170, 170, 135, 130, 135, 135, 150, 150, 160, 180]
+    const anio = new Date().getFullYear()
+    for (const a of [anio, anio + 1]) porMes.forEach((p, i) => q.correr('INSERT INTO tarifas VALUES (?, ?, ?, 2)', a, i + 1, p))
+  }
+  if (!q.uno('SELECT 1 FROM requisitos')) {
+    for (const [es, en] of [
+      ['Documento o pasaporte del titular de la reserva.', 'ID or passport of the booking holder.'],
+      ['La reserva se confirma con el pago de la seña.', 'The booking is confirmed once the deposit is paid.'],
+    ]) q.correr('INSERT INTO requisitos (texto_es, texto_en) VALUES (?, ?)', es, en)
+  }
+  for (const s of ['Viñedo', 'Olivar', 'Frutales y huerta', 'Jardines']) q.correr('INSERT OR IGNORE INTO riego (sector) VALUES (?)', s)
+
+  // Usuario del estudio: es el único que ve la capa de Maipú y el nodo de AgroTech
+  const { PUMA_EMAIL, PUMA_PASSWORD } = process.env
+  if (PUMA_EMAIL && PUMA_PASSWORD) {
+    q.correr("INSERT OR IGNORE INTO usuarios (email, nombre, password_hash, rol) VALUES (?, 'Puma Code', ?, 'puma')", PUMA_EMAIL.toLowerCase(), bcrypt.hashSync(PUMA_PASSWORD, 12))
+  }
+
+  if (!q.uno('SELECT 1 FROM zonas')) {
+    // Cuadrado de 6 ha alrededor del pin: es aproximado, se redibuja desde el panel
+    const [la, ln, a, b] = [-33.0178017, -68.7336303, 0.0011, 0.0013]
+    q.correr("INSERT INTO zonas (tipo, nombre, puntos) VALUES ('Finca', 'Finca Terranea (límite aproximado)', ?)",
+      JSON.stringify([[la + a, ln - b], [la + a, ln + b], [la - a, ln + b], [la - a, ln - b]]))
+  }
+
+  if (!q.uno("SELECT 1 FROM usuarios WHERE rol = 'propietario'")) {
+    const email = process.env.ADMIN_EMAIL || 'admin@terranea.local'
+    const clave = process.env.ADMIN_PASSWORD || randomBytes(9).toString('base64url')
+    q.correr('INSERT INTO usuarios (email, nombre, password_hash) VALUES (?, ?, ?)', email.toLowerCase(), 'Administrador', bcrypt.hashSync(clave, 12))
+    console.log(`Usuario del panel creado: ${email}`)
+    if (!process.env.ADMIN_PASSWORD) console.log(`Contraseña generada (guardala, no se vuelve a mostrar): ${clave}`)
+  }
+}
+sembrar()

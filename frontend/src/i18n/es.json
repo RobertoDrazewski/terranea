@@ -1,0 +1,332 @@
+{
+  "nav": {
+    "recorrido": "Recorrido",
+    "casa": "La casa",
+    "experiencias": "Experiencias",
+    "ubicacion": "Ubicación",
+    "reservar": "Reservar",
+    "nosotros": "Quiénes somos",
+    "servicios": "Servicios",
+    "finca": "La finca",
+    "contacto": "Contacto",
+    "admin": "Administración"
+  },
+  "portada": {
+    "titulo": "Desconectate para conectarte",
+    "texto": "Casa rural entre viñedos y olivos en Russell, Maipú. A 25 minutos de la ciudad de Mendoza.",
+    "entrar": "Recorrer la finca",
+    "reservar": "Consultar fechas"
+  },
+  "recorrido": {
+    "porton": {
+      "nombre": "El portón",
+      "texto": "Seis hectáreas de finca empiezan acá, sobre calle Espejo."
+    },
+    "casa": {
+      "nombre": "La casa",
+      "texto": "Más de 80 años de historia, reciclada a mano. 135 m² entre lavandas."
+    },
+    "estar": {
+      "nombre": "La sala",
+      "texto": "Espacios amplios y luminosos, con sofá cama, aire acondicionado y smart TV."
+    },
+    "chimenea": {
+      "nombre": "La chimenea",
+      "texto": "Para las noches de invierno, con juegos, libros y una botella abierta."
+    },
+    "cocina": {
+      "nombre": "La cocina",
+      "texto": "Equipada por completo, con barra desayunadora y equipo de mate."
+    },
+    "comedor": {
+      "nombre": "El comedor",
+      "texto": "Amplio y claro, pensado para sobremesas largas."
+    },
+    "bodega": {
+      "nombre": "La bodeguita",
+      "texto": "Vinos propios y etiquetas locales seleccionadas."
+    },
+    "dormitorio": {
+      "nombre": "Los dormitorios",
+      "texto": "Tres habitaciones de 16 m² con ropa de cama de campo."
+    },
+    "bano": {
+      "nombre": "El baño",
+      "texto": "Completo, con ducha, ropa blanca y artículos de aseo."
+    },
+    "desayuno": {
+      "nombre": "El desayuno",
+      "texto": "Incluido: frutas de estación, café, infusiones, mermeladas y tostadas de campo."
+    },
+    "olivar": {
+      "nombre": "El olivar",
+      "texto": "Caminá o pedaleá entre los olivos que dan el aceite de la casa."
+    },
+    "vinedo": {
+      "nombre": "El viñedo",
+      "texto": "Las hileras miran a la cordillera de los Andes."
+    },
+    "uvas": {
+      "nombre": "La cosecha",
+      "texto": "Uvas propias, que se pueden conocer en la planta."
+    },
+    "vino": {
+      "nombre": "Nuestro vino",
+      "texto": "Nuestro vino, nuestra historia."
+    },
+    "laguna": {
+      "nombre": "La laguna",
+      "texto": "Agua quieta y álamos al fondo."
+    },
+    "atardecer": {
+      "nombre": "El atardecer",
+      "texto": "El sol cae sobre el agua."
+    },
+    "noche": {
+      "nombre": "La noche",
+      "texto": "Cielo abierto, silencio y el jardín encendido."
+    },
+    "espejo": {
+      "nombre": "El espejo de agua",
+      "texto": "El cielo de Mendoza reflejado entre sauces y lavandas."
+    },
+    "completa": {
+      "nombre": "La casa completa",
+      "texto": "Cada rincón suma una parte. Esta es la casa que te espera."
+    }
+  },
+  "experiencias": {
+    "titulo": "Un chef cocina en la casa",
+    "texto": "Servicio opcional: la comida se prepara frente a vos, o aprendés a cocinar lo que elijas.",
+    "boton": "Consultar experiencias",
+    "detalle": "Una buena manera de conocer la cocina local sin salir de la finca, con la mesa puesta frente al paisaje."
+  },
+  "ubicacion": {
+    "titulo": "Cómo llegar",
+    "texto": "Espejo 5683, Russell, Maipú, Mendoza. A 25 minutos de la ciudad y a 40 del aeropuerto internacional (MDZ).",
+    "nota": "4,8 en Google, 33 opiniones",
+    "ver": "Ver en Google Maps",
+    "llegar": "Desde Ruta 40 (Acceso Sur), tomá la Ruta 60 hacia el este. Pasada la segunda rotonda, junto a Bodega Vistandes, doblá al norte por Castro Barros y luego al este por Espejo. La finca está a 800 metros, sobre la vereda sur."
+  },
+  "reserva": {
+    "titulo": "Reservá tu estadía",
+    "texto": "Elegí llegada y salida en el calendario. Entrada desde las {{entrada}}, salida hasta las {{salida}}.",
+    "entrada": "Llegada",
+    "salida": "Salida",
+    "huespedes": "Huéspedes",
+    "elegir": "elegí en el calendario",
+    "noches": "Alojamiento, {{n}} noches",
+    "limpieza": "Limpieza",
+    "sena": "Seña",
+    "boton": "Reservar y pagar la seña",
+    "pagar": "Pago de prueba con Mercado Pago",
+    "pagarPrueba": "Simular pago aprobado",
+    "pagada": "Reserva señada",
+    "recibida": "Recibimos tu reserva, te contactamos para coordinar la seña",
+    "pdf": "Descargar comprobante",
+    "mensaje": "Hola Terranea, quiero consultar disponibilidad del {{entrada}} al {{salida}} para {{huespedes}} huéspedes.",
+    "errores": {
+      "ocupado": "Esas fechas ya están ocupadas. Elegí otras.",
+      "minimo": "La estadía mínima es de {{minimo}} noches.",
+      "fechas": "Revisá las fechas elegidas.",
+      "datos": "Revisá tus datos.",
+      "red": "No pudimos conectar. Escribinos por WhatsApp."
+    }
+  },
+  "nosotros": {
+    "titulo": "Quiénes somos",
+    "p1": "Somos una pareja joven que valora el contacto con lo local, la charla con las personas y el momento de conexión. Valoramos la calidez del trato, el silencio, las vistas y los aromas.",
+    "p2": "Terranea fue nuestra casa de campo. Hoy la abrimos para que te alojes, disfrutes el vino que hacemos con nuestras uvas y vivas una experiencia de vuelta a las raíces. Somos parte de Colonia El Zorzal, una comunidad de productores."
+  },
+  "servicios": {
+    "titulo": "Todo lo que incluye tu estadía",
+    "habitaciones": {
+      "nombre": "Habitaciones",
+      "texto": "Tres de 16 m². Una con cama queen y dos con dos camas twin, escritorio, ropa de cama y guardarropas de campo."
+    },
+    "estar": {
+      "nombre": "Sala de estar",
+      "texto": "Chimenea, aire acondicionado, sofá cama, material de lectura y smart TV."
+    },
+    "bano": {
+      "nombre": "Baño",
+      "texto": "Completo, con ducha, bidet manual, ropa blanca y artículos de aseo."
+    },
+    "cocina": {
+      "nombre": "Cocina",
+      "texto": "Heladera, microondas, vajilla, cafetera, tostadora, pava eléctrica, equipo de mate y barra."
+    },
+    "comedor": {
+      "nombre": "Comedor",
+      "texto": "Amplio y luminoso, con bodeguita de vinos propios y locales."
+    },
+    "jardines": {
+      "nombre": "Jardines",
+      "texto": "Dos áreas de estar al aire libre con vista a jardines, viñedos y olivos."
+    },
+    "desayuno": {
+      "nombre": "Desayuno incluido",
+      "texto": "Frutas de estación, café e infusiones, mermeladas y tostadas de campo."
+    },
+    "wifi": {
+      "nombre": "Wifi gratuito",
+      "texto": "Internet inalámbrico en el lugar."
+    },
+    "parrilla": {
+      "nombre": "Churrasquera",
+      "texto": "Al aire libre, con parrilla y utensilios para el asado."
+    },
+    "chef": {
+      "nombre": "Chef privado",
+      "texto": "Opcional. Un cocinero prepara la comida frente a vos o te enseña a cocinarla."
+    },
+    "estacionamiento": {
+      "nombre": "Estacionamiento",
+      "texto": "Privado y sin cargo, dentro del establecimiento."
+    }
+  },
+  "lista": {
+    "titulo": "Experiencias en Mendoza",
+    "texto": "Te proponemos involucrarte, experimentar y vivir lo local.",
+    "bodegas": "Bodegas",
+    "gastronomia": "Gastronomía",
+    "vinedo": "Aprender del viñedo",
+    "aventura": "Aventura",
+    "cultura": "Cultura",
+    "city": "City tour"
+  },
+  "vino": {
+    "titulo": "Nuestro vino, nuestra historia",
+    "texto": "Hecho con uvas de la finca. Encontralo en la bodeguita del comedor, junto a etiquetas locales seleccionadas.",
+    "detalle": "Abrir una botella junto a la chimenea o en el jardín, sabiendo que la uva creció a pocos metros, es parte de la estadía."
+  },
+  "formulario": {
+    "nombre": "Nombre y apellido",
+    "email": "Email",
+    "telefono": "Teléfono",
+    "pais": "País",
+    "mensaje": "Mensaje"
+  },
+  "contacto": {
+    "titulo": "Escribinos",
+    "texto": "Contanos qué necesitás y te respondemos.",
+    "boton": "Enviar consulta",
+    "enviado": "Recibimos tu consulta.",
+    "fallo": "No se pudo enviar. Escribinos a info@terraneacasarural.com."
+  },
+  "finca": {
+    "titulo": "La finca, por partes",
+    "texto": "Seis hectáreas en Russell, con riego automático y paneles solares.",
+    "laguna": {
+      "nombre": "La laguna",
+      "texto": "Un espejo de agua con muelle propio, rodeado de álamos y sauces.",
+      "detalle": "Álamos y sauces la rodean y el muelle permite sentarse sobre el agua. Los patos la recorren durante el día y al atardecer el cielo se refleja por completo."
+    },
+    "vinedos": {
+      "nombre": "Los viñedos",
+      "texto": "Malbec y un blend hechos con uvas de la finca.",
+      "detalle": "El viñedo se puede caminar entre las hileras. En verano maduran los racimos, entre febrero y marzo llega la vendimia y en otoño las hojas se vuelven rojas y doradas."
+    },
+    "olivar": {
+      "nombre": "El olivar",
+      "texto": "Olivos propios, de donde sale el aceite de la casa.",
+      "detalle": "Los olivos se extienden en hileras amplias que invitan a caminar o pedalear. De sus aceitunas sale el aceite que acompaña la mesa de la casa."
+    },
+    "frutales": {
+      "nombre": "Frutales y huerta",
+      "texto": "La fruta de estación llega a la mesa del desayuno.",
+      "detalle": "Lo que da cada estación se disfruta en la finca: la fruta aparece en el desayuno, junto a las mermeladas y las tostadas de campo."
+    }
+  },
+  "proceso": {
+    "titulo": "De la cosecha a la botella",
+    "uva": {
+      "nombre": "La uva",
+      "texto": "Los racimos maduran en la finca, bajo el sol de Maipú."
+    },
+    "vendimia": {
+      "nombre": "La vendimia",
+      "texto": "La cosecha se hace a mano, entre las hileras."
+    },
+    "cajones": {
+      "nombre": "Los cajones",
+      "texto": "La uva sale del viñedo en cajones."
+    },
+    "embotellado": {
+      "nombre": "El embotellado",
+      "texto": "Fraccionamos nuestro blend, elaborado con uvas propias."
+    }
+  },
+  "extra": {
+    "mesAnterior": "Mes anterior",
+    "mesSiguiente": "Mes siguiente",
+    "mapa": "Mapa",
+    "total": "Total",
+    "titulo": "Terranea Casa Rural, Maipú, Mendoza",
+    "requisitoDocumento": "Documento o pasaporte del titular de la reserva.",
+    "requisitoSena": "La reserva se confirma con el pago de la seña."
+  },
+  "pdf": {
+    "reserva": "Reserva",
+    "huesped": "Huésped",
+    "contacto": "Contacto",
+    "llegada": "Llegada",
+    "salida": "Salida",
+    "huespedes": "Huéspedes",
+    "total": "Total",
+    "sena": "Seña",
+    "saldo": "Saldo"
+  },
+  "intro": {
+    "titulo": "Una casa rural con historia",
+    "p1": "Terranea es una casa de campo de más de 80 años que reciclamos con nuestras manos. Son 135 m² de espacios amplios y luminosos, con tres habitaciones, chimenea, cocina completa y jardines propios, para hasta 7 huéspedes.",
+    "p2": "Está en una finca de seis hectáreas en Russell, Maipú, entre viñedos, olivos y una laguna. A la mañana se escuchan los pájaros, a la tarde el sol cae sobre el agua y de noche el cielo queda entero a la vista. Es un lugar pensado para adultos mayores, familias con hijos adultos, parejas y grupos de amigos."
+  },
+  "listaDesc": {
+    "bodegas": "Maipú es una de las zonas vitivinícolas tradicionales de Mendoza, con bodegas a pocos minutos.",
+    "gastronomia": "Sabores de la zona, parrilla al aire libre y chef en la casa a pedido.",
+    "vinedo": "Caminar entre las hileras y conocer el ciclo de la vid en nuestra finca.",
+    "aventura": "La cordillera de los Andes queda a mano para salidas de día.",
+    "cultura": "Olivícolas, museos y la historia agrícola de Maipú.",
+    "city": "La ciudad de Mendoza, sus plazas y paseos, a 25 minutos."
+  },
+  "eco": {
+    "titulo": "Una finca ecológica",
+    "texto": "Buscamos que la estadía conviva con la tierra: aprovechamos el sol, cuidamos el agua y ponemos en la mesa lo que la finca produce.",
+    "energia": {
+      "nombre": "Energía solar",
+      "texto": "Paneles solares instalados en la finca."
+    },
+    "riego": {
+      "nombre": "Riego automático",
+      "texto": "El agua llega a cada sector en el momento y la medida que necesita."
+    },
+    "agua": {
+      "nombre": "Agua de pozo",
+      "texto": "La finca cuenta con agua de pozo, además de la red."
+    },
+    "huerta": {
+      "nombre": "Huerta y frutales",
+      "texto": "Producción propia de estación, a pasos de la casa."
+    },
+    "aceite": {
+      "nombre": "Aceite propio",
+      "texto": "Elaborado a partir de los olivos de la finca."
+    },
+    "casa": {
+      "nombre": "Casa recuperada",
+      "texto": "Una construcción de más de 80 años que volvió a la vida en lugar de demolerse."
+    }
+  },
+  "chat": {
+    "titulo": "Asistente de Terranea",
+    "saludo": "Hola, puedo ayudarte con fechas, precios y tu reserva, o llevarte a cualquier parte de la finca.",
+    "escribir": "Escribí tu consulta",
+    "enviar": "Enviar",
+    "cerrar": "Cerrar",
+    "fallo": "No pude responder ahora. Escribinos por WhatsApp.",
+    "s1": "¿Hay fechas libres?",
+    "s2": "¿Qué incluye la estadía?",
+    "s3": "¿Cómo llego?"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "nav": {
+    "recorrido": "Visite",
+    "casa": "La maison",
+    "experiencias": "Expériences",
+    "ubicacion": "Accès",
+    "reservar": "Réserver",
+    "nosotros": "Qui sommes-nous",
+    "servicios": "Services",
+    "finca": "Le domaine",
+    "contacto": "Contact",
+    "admin": "Administration"
+  },
+  "portada": {
+    "titulo": "Déconnectez pour vous reconnecter",
+    "texto": "Une maison de campagne entre vignes et oliviers à Russell, Maipú. À 25 minutes de la ville de Mendoza.",
+    "entrar": "Visiter le domaine",
+    "reservar": "Voir les dates"
+  },
+  "recorrido": {
+    "porton": {
+      "nombre": "Le portail",
+      "texto": "Six hectares de terres agricoles commencent ici, rue Espejo."
+    },
+    "casa": {
+      "nombre": "La maison",
+      "texto": "Plus de 80 ans d'histoire, restaurée à la main. 135 m² parmi les lavandes."
+    },
+    "estar": {
+      "nombre": "Le salon",
+      "texto": "Des espaces vastes et lumineux, avec canapé-lit, climatisation et smart TV."
+    },
+    "chimenea": {
+      "nombre": "La cheminée",
+      "texto": "Pour les soirées d'hiver, avec jeux, livres et une bouteille ouverte."
+    },
+    "cocina": {
+      "nombre": "La cuisine",
+      "texto": "Entièrement équipée, avec comptoir petit-déjeuner et nécessaire à maté."
+    },
+    "comedor": {
+      "nombre": "La salle à manger",
+      "texto": "Spacieuse et claire, faite pour les longues conversations à table."
+    },
+    "bodega": {
+      "nombre": "Le coin cave",
+      "texto": "Nos vins et des cuvées locales sélectionnées."
+    },
+    "dormitorio": {
+      "nombre": "Les chambres",
+      "texto": "Trois chambres de 16 m² au linge de style campagnard."
+    },
+    "bano": {
+      "nombre": "La salle de bain",
+      "texto": "Complète, avec douche, linge et produits de toilette."
+    },
+    "desayuno": {
+      "nombre": "Le petit-déjeuner",
+      "texto": "Inclus : fruits de saison, café, infusions, confitures et pain de campagne grillé."
+    },
+    "olivar": {
+      "nombre": "L'oliveraie",
+      "texto": "Promenez-vous à pied ou à vélo parmi les oliviers qui donnent l'huile de la maison."
+    },
+    "vinedo": {
+      "nombre": "Le vignoble",
+      "texto": "Les rangs font face à la cordillère des Andes."
+    },
+    "uvas": {
+      "nombre": "La vendange",
+      "texto": "Nos propres raisins, à découvrir sur pied."
+    },
+    "vino": {
+      "nombre": "Notre vin",
+      "texto": "Notre vin, notre histoire."
+    },
+    "laguna": {
+      "nombre": "La lagune",
+      "texto": "Une eau paisible et des peupliers au fond."
+    },
+    "atardecer": {
+      "nombre": "Le coucher du soleil",
+      "texto": "Le soleil descend sur l'eau."
+    },
+    "noche": {
+      "nombre": "La nuit",
+      "texto": "Ciel ouvert, silence et jardin illuminé."
+    },
+    "espejo": {
+      "nombre": "Le miroir d'eau",
+      "texto": "Le ciel de Mendoza reflété entre saules et lavandes."
+    },
+    "completa": {
+      "nombre": "La maison au complet",
+      "texto": "Chaque recoin ajoute sa part. Voici la maison qui vous attend."
+    }
+  },
+  "experiencias": {
+    "titulo": "Un chef cuisine à la maison",
+    "texto": "Service en option : le repas est préparé devant vous, ou vous apprenez à cuisiner le plat de votre choix.",
+    "boton": "Demander des informations",
+    "detalle": "Une belle façon de découvrir la cuisine locale sans quitter le domaine, la table dressée face au paysage."
+  },
+  "ubicacion": {
+    "titulo": "Comment venir",
+    "texto": "Espejo 5683, Russell, Maipú, Mendoza. À 25 minutes de la ville et à 40 de l'aéroport international (MDZ).",
+    "nota": "4,8 sur Google, 33 avis",
+    "ver": "Voir sur Google Maps",
+    "llegar": "Depuis la Route 40 (Acceso Sur), prenez la Route 60 vers l'est. Après le deuxième rond-point, près de la Bodega Vistandes, tournez au nord sur Castro Barros puis à l'est sur Espejo. Le domaine est à 800 mètres, côté sud."
+  },
+  "reserva": {
+    "titulo": "Réservez votre séjour",
+    "texto": "Choisissez l'arrivée et le départ sur le calendrier. Arrivée à partir de {{entrada}}, départ avant {{salida}}.",
+    "entrada": "Arrivée",
+    "salida": "Départ",
+    "huespedes": "Voyageurs",
+    "elegir": "choisissez sur le calendrier",
+    "noches": "Hébergement, {{n}} nuits",
+    "limpieza": "Ménage",
+    "sena": "Acompte",
+    "boton": "Réserver et payer l'acompte",
+    "pagar": "Paiement d'essai avec Mercado Pago",
+    "pagarPrueba": "Simuler un paiement accepté",
+    "pagada": "Réservation confirmée par acompte",
+    "recibida": "Nous avons reçu votre réservation et vous contacterons pour l'acompte",
+    "pdf": "Télécharger le reçu",
+    "mensaje": "Bonjour Terranea, je souhaite connaître vos disponibilités du {{entrada}} au {{salida}} pour {{huespedes}} personnes.",
+    "errores": {
+      "ocupado": "Ces dates sont déjà prises. Choisissez-en d'autres.",
+      "minimo": "Le séjour minimum est de {{minimo}} nuits.",
+      "fechas": "Vérifiez les dates choisies.",
+      "datos": "Vérifiez vos informations.",
+      "red": "Connexion impossible. Écrivez-nous sur WhatsApp."
+    }
+  },
+  "nosotros": {
+    "titulo": "Qui sommes-nous",
+    "p1": "Nous sommes un jeune couple attaché à la vie locale, à la conversation et aux vrais moments de partage. Nous aimons l'accueil chaleureux, le silence, les paysages et les parfums.",
+    "p2": "Terranea était notre maison de campagne. Nous l'ouvrons aujourd'hui pour que vous y séjourniez, goûtiez le vin de nos raisins et reveniez à l'essentiel. Nous faisons partie de Colonia El Zorzal, une communauté de producteurs."
+  },
+  "servicios": {
+    "titulo": "Tout ce que comprend votre séjour",
+    "habitaciones": {
+      "nombre": "Chambres",
+      "texto": "Trois chambres de 16 m². Une avec lit queen et deux avec lits jumeaux, bureau, linge de lit et armoires rustiques."
+    },
+    "estar": {
+      "nombre": "Salon",
+      "texto": "Cheminée, climatisation, canapé-lit, lecture et smart TV."
+    },
+    "bano": {
+      "nombre": "Salle de bain",
+      "texto": "Complète, avec douche, douchette hygiénique, linge et produits de toilette."
+    },
+    "cocina": {
+      "nombre": "Cuisine",
+      "texto": "Réfrigérateur, micro-ondes, vaisselle, cafetière, grille-pain, bouilloire, nécessaire à maté et comptoir."
+    },
+    "comedor": {
+      "nombre": "Salle à manger",
+      "texto": "Spacieuse et lumineuse, avec nos vins et des vins locaux."
+    },
+    "jardines": {
+      "nombre": "Jardins",
+      "texto": "Deux espaces de détente en plein air avec vue sur les jardins, les vignes et les oliviers."
+    },
+    "desayuno": {
+      "nombre": "Petit-déjeuner inclus",
+      "texto": "Fruits de saison, café et infusions, confitures et pain de campagne grillé."
+    },
+    "wifi": {
+      "nombre": "Wifi gratuit",
+      "texto": "Internet sans fil sur place."
+    },
+    "parrilla": {
+      "nombre": "Barbecue extérieur",
+      "texto": "En plein air, avec grille et ustensiles."
+    },
+    "chef": {
+      "nombre": "Chef privé",
+      "texto": "En option. Un cuisinier prépare le repas devant vous ou vous apprend à le faire."
+    },
+    "estacionamiento": {
+      "nombre": "Parking",
+      "texto": "Privé et gratuit, sur la propriété."
+    }
+  },
+  "lista": {
+    "titulo": "Expériences à Mendoza",
+    "texto": "Participez, essayez et vivez comme les gens d'ici.",
+    "bodegas": "Caves",
+    "gastronomia": "Gastronomie",
+    "vinedo": "Découvrir la vigne",
+    "aventura": "Aventure",
+    "cultura": "Culture",
+    "city": "Visite de la ville"
+  },
+  "vino": {
+    "titulo": "Notre vin, notre histoire",
+    "texto": "Élaboré avec les raisins du domaine. Vous le trouverez au coin cave de la salle à manger, avec des cuvées locales sélectionnées.",
+    "detalle": "Ouvrir une bouteille près de la cheminée ou au jardin, en sachant que le raisin a poussé à quelques mètres, fait partie du séjour."
+  },
+  "formulario": {
+    "nombre": "Nom complet",
+    "email": "E-mail",
+    "telefono": "Téléphone",
+    "pais": "Pays",
+    "mensaje": "Message"
+  },
+  "contacto": {
+    "titulo": "Écrivez-nous",
+    "texto": "Dites-nous ce qu'il vous faut et nous vous répondrons.",
+    "boton": "Envoyer",
+    "enviado": "Nous avons reçu votre message.",
+    "fallo": "L'envoi a échoué. Écrivez à info@terraneacasarural.com."
+  },
+  "finca": {
+    "titulo": "Le domaine, pas à pas",
+    "texto": "Six hectares à Russell, avec irrigation automatique et panneaux solaires.",
+    "laguna": {
+      "nombre": "La lagune",
+      "texto": "Un plan d'eau avec son ponton, entouré de peupliers et de saules.",
+      "detalle": "Peupliers et saules l'entourent, et le ponton permet de s'asseoir au-dessus de l'eau. Les canards la traversent le jour et au couchant le ciel s'y reflète tout entier."
+    },
+    "vinedos": {
+      "nombre": "Les vignes",
+      "texto": "Un Malbec et un assemblage issus des raisins du domaine.",
+      "detalle": "On peut marcher entre les rangs. Les grappes mûrissent en été, la vendange arrive entre février et mars et en automne les feuilles deviennent rouges et dorées."
+    },
+    "olivar": {
+      "nombre": "L'oliveraie",
+      "texto": "Nos oliviers, d'où vient l'huile de la maison.",
+      "detalle": "Les oliviers s'alignent en larges rangées qui invitent à marcher ou pédaler. Leurs olives donnent l'huile de la table de la maison."
+    },
+    "frutales": {
+      "nombre": "Verger et potager",
+      "texto": "Les fruits de saison arrivent à la table du petit-déjeuner.",
+      "detalle": "Les produits de chaque saison se dégustent sur place : les fruits arrivent au petit-déjeuner, avec confitures et pain grillé."
+    }
+  },
+  "proceso": {
+    "titulo": "De la vendange à la bouteille",
+    "uva": {
+      "nombre": "Le raisin",
+      "texto": "Les grappes mûrissent au domaine, sous le soleil de Maipú."
+    },
+    "vendimia": {
+      "nombre": "La vendange",
+      "texto": "La récolte se fait à la main, entre les rangs."
+    },
+    "cajones": {
+      "nombre": "Les caisses",
+      "texto": "Le raisin quitte la vigne en caisses."
+    },
+    "embotellado": {
+      "nombre": "La mise en bouteille",
+      "texto": "Nous mettons en bouteille notre assemblage, élaboré avec nos raisins."
+    }
+  },
+  "extra": {
+    "mesAnterior": "Mois précédent",
+    "mesSiguiente": "Mois suivant",
+    "mapa": "Carte",
+    "total": "Total",
+    "titulo": "Terranea Casa Rural, Maipú, Mendoza",
+    "requisitoDocumento": "Pièce d'identité ou passeport du titulaire de la réservation.",
+    "requisitoSena": "La réservation est confirmée au paiement de l'acompte."
+  },
+  "pdf": {
+    "reserva": "Réservation",
+    "huesped": "Voyageur",
+    "contacto": "Contact",
+    "llegada": "Arrivée",
+    "salida": "Départ",
+    "huespedes": "Voyageurs",
+    "total": "Total",
+    "sena": "Acompte",
+    "saldo": "Solde"
+  },
+  "intro": {
+    "titulo": "Une maison de campagne chargée d'histoire",
+    "p1": "Terranea est une maison de campagne de plus de 80 ans que nous avons restaurée de nos mains. Elle offre 135 m² d'espaces vastes et lumineux, avec trois chambres, une cheminée, une cuisine complète et des jardins privés, pour 7 personnes au maximum.",
+    "p2": "Elle se trouve sur un domaine de six hectares à Russell, Maipú, entre vignes, oliviers et une lagune. Le matin on entend les oiseaux, le soir le soleil descend sur l'eau et la nuit le ciel se découvre tout entier. Elle convient aux seniors, aux familles avec de grands enfants, aux couples et aux groupes d'amis."
+  },
+  "listaDesc": {
+    "bodegas": "Maipú est l'une des régions viticoles traditionnelles de Mendoza, avec des caves à quelques minutes.",
+    "gastronomia": "Saveurs locales, barbecue en plein air et chef à domicile sur demande.",
+    "vinedo": "Marchez entre les rangs et découvrez le cycle de la vigne sur notre domaine.",
+    "aventura": "La cordillère des Andes est à portée pour des excursions à la journée.",
+    "cultura": "Moulins à huile, musées et histoire agricole de Maipú.",
+    "city": "La ville de Mendoza, ses places et ses promenades, à 25 minutes."
+  },
+  "eco": {
+    "titulo": "Un domaine écologique",
+    "texto": "Nous voulons que le séjour vive avec la terre : nous utilisons le soleil, préservons l'eau et servons ce que le domaine produit.",
+    "energia": {
+      "nombre": "Énergie solaire",
+      "texto": "Des panneaux solaires installés sur le domaine."
+    },
+    "riego": {
+      "nombre": "Irrigation automatique",
+      "texto": "L'eau arrive à chaque parcelle au bon moment et en bonne quantité."
+    },
+    "agua": {
+      "nombre": "Eau de puits",
+      "texto": "Le domaine dispose d'eau de puits, en plus du réseau."
+    },
+    "huerta": {
+      "nombre": "Potager et verger",
+      "texto": "Une production de saison, à deux pas de la maison."
+    },
+    "aceite": {
+      "nombre": "Notre huile",
+      "texto": "Élaborée avec les oliviers du domaine."
+    },
+    "casa": {
+      "nombre": "Une maison sauvée",
+      "texto": "Une bâtisse de plus de 80 ans, restaurée plutôt que démolie."
+    }
+  },
+  "chat": {
+    "titulo": "Assistant Terranea",
+    "saludo": "Bonjour, je peux vous aider pour les dates, les prix et votre réservation, ou vous guider dans le domaine.",
+    "escribir": "Écrivez votre question",
+    "enviar": "Envoyer",
+    "cerrar": "Fermer",
+    "fallo": "Je ne peux pas répondre pour le moment. Écrivez-nous sur WhatsApp.",
+    "s1": "Des dates disponibles ?",
+    "s2": "Que comprend le séjour ?",
+    "s3": "Comment venir ?"
+  }
+}

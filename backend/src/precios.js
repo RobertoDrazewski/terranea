@@ -1,0 +1,36 @@
+import { q, ajustes } from './db.js'
+
+const DIA = 86_400_000
+export const esFecha = (f) => /^\d{4}-\d{2}-\d{2}$/.test(f) && !Number.isNaN(Date.parse(f)) && new Date(f).toISOString().startsWith(f)
+export const hoy = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })
+
+// Cada noche toma el precio de su mes, así una estadía puede cruzar dos tarifas
+export function cotizar(entrada, salida) {
+  const a = ajustes()
+  const noches = []
+  for (let t = Date.parse(entrada); t < Date.parse(salida); t += DIA) {
+    const f = new Date(t)
+    const tarifa = q.uno('SELECT * FROM tarifas WHERE anio = ? AND mes = ?', f.getUTCFullYear(), f.getUTCMonth() + 1)
+    noches.push({ precio: tarifa?.precio_usd ?? Number(a.precio_base_usd), minimo: tarifa?.min_noches ?? Number(a.min_noches) })
+  }
+  const alojamiento = noches.reduce((s, n) => s + n.precio, 0)
+  const promo = q.uno('SELECT * FROM promos WHERE activa = 1 AND descuento_pct > 0 AND desde <= ? AND hasta >= ? ORDER BY descuento_pct DESC', entrada, entrada)
+  const descuento = promo ? Math.round(alojamiento * promo.descuento_pct) / 100 : 0
+  const limpieza = Number(a.limpieza_usd)
+  const total = alojamiento - descuento + limpieza
+  const sena = Math.round(total * Number(a.sena_pct)) / 100
+  return {
+    noches: noches.length, alojamiento, descuento, promo: promo?.titulo || null, limpieza, total, sena,
+    cotizacion: Number(a.cotizacion), senaArs: Math.round(sena * Number(a.cotizacion)),
+    minimo: Math.max(1, ...noches.map((n) => n.minimo)),
+  }
+}
+
+// Bloquean: reservas pagadas o cargadas, y pendientes web de los últimos 30 minutos
+const OCUPA = `(estado IN ('señada','confirmada') OR (estado = 'pendiente' AND creada_en > datetime('now','-30 minutes')))`
+
+export const hayCruce = (entrada, salida, excepto = 0) =>
+  !!q.uno(`SELECT 1 FROM reservas WHERE ${OCUPA} AND entrada < ? AND salida > ? AND id <> ?`, salida, entrada, excepto)
+
+export const ocupadas = () =>
+  q.todos(`SELECT entrada, salida FROM reservas WHERE ${OCUPA} AND salida >= ? ORDER BY entrada`, hoy())

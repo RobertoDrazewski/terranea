@@ -1,0 +1,332 @@
+{
+  "nav": {
+    "recorrido": "Rundgang",
+    "casa": "Das Haus",
+    "experiencias": "Erlebnisse",
+    "ubicacion": "Anfahrt",
+    "reservar": "Buchen",
+    "nosotros": "Über uns",
+    "servicios": "Leistungen",
+    "finca": "Das Gut",
+    "contacto": "Kontakt",
+    "admin": "Verwaltung"
+  },
+  "portada": {
+    "titulo": "Abschalten, um anzukommen",
+    "texto": "Ein Landhaus zwischen Weinbergen und Olivenhainen in Russell, Maipú. 25 Minuten von der Stadt Mendoza.",
+    "entrar": "Das Gut erkunden",
+    "reservar": "Termine prüfen"
+  },
+  "recorrido": {
+    "porton": {
+      "nombre": "Das Tor",
+      "texto": "Hier an der Calle Espejo beginnen sechs Hektar Land."
+    },
+    "casa": {
+      "nombre": "Das Haus",
+      "texto": "Über 80 Jahre Geschichte, von Hand restauriert. 135 m² zwischen Lavendel."
+    },
+    "estar": {
+      "nombre": "Das Wohnzimmer",
+      "texto": "Weite, helle Räume mit Schlafsofa, Klimaanlage und Smart-TV."
+    },
+    "chimenea": {
+      "nombre": "Der Kamin",
+      "texto": "Für Winterabende mit Spielen, Büchern und einer offenen Flasche."
+    },
+    "cocina": {
+      "nombre": "Die Küche",
+      "texto": "Voll ausgestattet, mit Frühstückstheke und Mate-Set."
+    },
+    "comedor": {
+      "nombre": "Das Esszimmer",
+      "texto": "Großzügig und hell, gemacht für lange Gespräche am Tisch."
+    },
+    "bodega": {
+      "nombre": "Die Weinecke",
+      "texto": "Eigene Weine und ausgewählte regionale Etiketten."
+    },
+    "dormitorio": {
+      "nombre": "Die Schlafzimmer",
+      "texto": "Drei Zimmer mit 16 m² und ländlicher Bettwäsche."
+    },
+    "bano": {
+      "nombre": "Das Bad",
+      "texto": "Vollbad mit Dusche, Handtüchern und Pflegeartikeln."
+    },
+    "desayuno": {
+      "nombre": "Das Frühstück",
+      "texto": "Inklusive: Obst der Saison, Kaffee, Tee, Marmeladen und Landtoast."
+    },
+    "olivar": {
+      "nombre": "Der Olivenhain",
+      "texto": "Zu Fuß oder mit dem Rad zwischen den Bäumen, die unser Hausöl liefern."
+    },
+    "vinedo": {
+      "nombre": "Der Weinberg",
+      "texto": "Die Rebzeilen blicken auf die Anden."
+    },
+    "uvas": {
+      "nombre": "Die Ernte",
+      "texto": "Eigene Trauben, die Sie am Stock erleben können."
+    },
+    "vino": {
+      "nombre": "Unser Wein",
+      "texto": "Unser Wein, unsere Geschichte."
+    },
+    "laguna": {
+      "nombre": "Die Lagune",
+      "texto": "Stilles Wasser mit Pappeln im Hintergrund."
+    },
+    "atardecer": {
+      "nombre": "Der Sonnenuntergang",
+      "texto": "Die Sonne sinkt über dem Wasser."
+    },
+    "noche": {
+      "nombre": "Die Nacht",
+      "texto": "Weiter Himmel, Stille und der beleuchtete Garten."
+    },
+    "espejo": {
+      "nombre": "Der Wasserspiegel",
+      "texto": "Der Himmel von Mendoza zwischen Weiden und Lavendel gespiegelt."
+    },
+    "completa": {
+      "nombre": "Das ganze Haus",
+      "texto": "Jeder Winkel fügt ein Stück hinzu. Dieses Haus erwartet Sie."
+    }
+  },
+  "experiencias": {
+    "titulo": "Ein Koch kocht im Haus",
+    "texto": "Optional: Das Essen wird vor Ihren Augen zubereitet, oder Sie lernen, Ihr Wunschgericht zu kochen.",
+    "boton": "Erlebnisse anfragen",
+    "detalle": "Eine schöne Art, die regionale Küche kennenzulernen, ohne das Gut zu verlassen, mit Blick in die Landschaft."
+  },
+  "ubicacion": {
+    "titulo": "So finden Sie uns",
+    "texto": "Espejo 5683, Russell, Maipú, Mendoza. 25 Minuten von der Stadt und 40 vom internationalen Flughafen (MDZ).",
+    "nota": "4,8 auf Google, 33 Bewertungen",
+    "ver": "In Google Maps öffnen",
+    "llegar": "Von der Route 40 (Acceso Sur) auf die Route 60 Richtung Osten. Nach dem zweiten Kreisverkehr, bei der Bodega Vistandes, nach Norden auf Castro Barros und dann nach Osten auf Espejo. Das Gut liegt nach 800 Metern auf der Südseite."
+  },
+  "reserva": {
+    "titulo": "Buchen Sie Ihren Aufenthalt",
+    "texto": "Wählen Sie An- und Abreise im Kalender. Check-in ab {{entrada}}, Check-out bis {{salida}}.",
+    "entrada": "Anreise",
+    "salida": "Abreise",
+    "huespedes": "Gäste",
+    "elegir": "im Kalender wählen",
+    "noches": "Unterkunft, {{n}} Nächte",
+    "limpieza": "Endreinigung",
+    "sena": "Anzahlung",
+    "boton": "Buchen und anzahlen",
+    "pagar": "Testzahlung mit Mercado Pago",
+    "pagarPrueba": "Genehmigte Zahlung simulieren",
+    "pagada": "Buchung mit Anzahlung bestätigt",
+    "recibida": "Wir haben Ihre Buchung erhalten und melden uns wegen der Anzahlung",
+    "pdf": "Beleg herunterladen",
+    "mensaje": "Hallo Terranea, ich möchte die Verfügbarkeit vom {{entrada}} bis {{salida}} für {{huespedes}} Gäste anfragen.",
+    "errores": {
+      "ocupado": "Diese Termine sind belegt. Bitte wählen Sie andere.",
+      "minimo": "Der Mindestaufenthalt beträgt {{minimo}} Nächte.",
+      "fechas": "Bitte prüfen Sie die Daten.",
+      "datos": "Bitte prüfen Sie Ihre Angaben.",
+      "red": "Keine Verbindung. Schreiben Sie uns per WhatsApp."
+    }
+  },
+  "nosotros": {
+    "titulo": "Über uns",
+    "p1": "Wir sind ein junges Paar, dem das Leben vor Ort, gute Gespräche und echte Begegnungen wichtig sind. Wir schätzen Herzlichkeit, Stille, Ausblicke und Düfte.",
+    "p2": "Terranea war unser eigenes Landhaus. Heute öffnen wir es, damit Sie hier wohnen, den Wein aus unseren Trauben genießen und zu den Wurzeln zurückfinden. Wir gehören zur Colonia El Zorzal, einer Gemeinschaft von Erzeugern."
+  },
+  "servicios": {
+    "titulo": "Alles, was Ihr Aufenthalt umfasst",
+    "habitaciones": {
+      "nombre": "Schlafzimmer",
+      "texto": "Drei mit 16 m². Eines mit Queen-Bett und zwei mit je zwei Einzelbetten, Schreibtisch, Bettwäsche und Landhausschränken."
+    },
+    "estar": {
+      "nombre": "Wohnzimmer",
+      "texto": "Kamin, Klimaanlage, Schlafsofa, Lesestoff und Smart-TV."
+    },
+    "bano": {
+      "nombre": "Bad",
+      "texto": "Vollbad mit Dusche, Handbrause am WC, Handtüchern und Pflegeartikeln."
+    },
+    "cocina": {
+      "nombre": "Küche",
+      "texto": "Kühlschrank, Mikrowelle, Geschirr, Kaffeemaschine, Toaster, Wasserkocher, Mate-Set und Theke."
+    },
+    "comedor": {
+      "nombre": "Esszimmer",
+      "texto": "Großzügig und hell, mit eigenen und regionalen Weinen."
+    },
+    "jardines": {
+      "nombre": "Gärten",
+      "texto": "Zwei Sitzbereiche im Freien mit Blick auf Gärten, Reben und Olivenbäume."
+    },
+    "desayuno": {
+      "nombre": "Frühstück inklusive",
+      "texto": "Obst der Saison, Kaffee und Tee, Marmeladen und Landtoast."
+    },
+    "wifi": {
+      "nombre": "Kostenloses WLAN",
+      "texto": "Drahtloses Internet auf dem Gelände."
+    },
+    "parrilla": {
+      "nombre": "Grillplatz",
+      "texto": "Im Freien, mit Grill und Zubehör."
+    },
+    "chef": {
+      "nombre": "Privatkoch",
+      "texto": "Optional. Ein Koch bereitet das Essen vor Ihnen zu oder bringt es Ihnen bei."
+    },
+    "estacionamiento": {
+      "nombre": "Parkplatz",
+      "texto": "Privat und kostenlos, auf dem Grundstück."
+    }
+  },
+  "lista": {
+    "titulo": "Erlebnisse in Mendoza",
+    "texto": "Machen Sie mit, probieren Sie aus und leben Sie wie die Einheimischen.",
+    "bodegas": "Weingüter",
+    "gastronomia": "Gastronomie",
+    "vinedo": "Den Weinbau kennenlernen",
+    "aventura": "Abenteuer",
+    "cultura": "Kultur",
+    "city": "Stadtrundfahrt"
+  },
+  "vino": {
+    "titulo": "Unser Wein, unsere Geschichte",
+    "texto": "Aus den Trauben des Guts. Sie finden ihn in der Weinecke des Esszimmers, neben ausgewählten regionalen Etiketten.",
+    "detalle": "Eine Flasche am Kamin oder im Garten zu öffnen, deren Trauben wenige Meter entfernt wuchsen, gehört zum Aufenthalt."
+  },
+  "formulario": {
+    "nombre": "Vor- und Nachname",
+    "email": "E-Mail",
+    "telefono": "Telefon",
+    "pais": "Land",
+    "mensaje": "Nachricht"
+  },
+  "contacto": {
+    "titulo": "Schreiben Sie uns",
+    "texto": "Sagen Sie uns, was Sie brauchen, und wir antworten.",
+    "boton": "Nachricht senden",
+    "enviado": "Wir haben Ihre Nachricht erhalten.",
+    "fallo": "Senden fehlgeschlagen. Schreiben Sie an info@terraneacasarural.com."
+  },
+  "finca": {
+    "titulo": "Das Gut, Stück für Stück",
+    "texto": "Sechs Hektar in Russell, mit automatischer Bewässerung und Solarmodulen.",
+    "laguna": {
+      "nombre": "Die Lagune",
+      "texto": "Eine Wasserfläche mit eigenem Steg, umgeben von Pappeln und Weiden.",
+      "detalle": "Pappeln und Weiden umgeben sie, und der Steg lädt ein, direkt über dem Wasser zu sitzen. Tagsüber ziehen Enten ihre Bahnen, abends spiegelt sich der ganze Himmel."
+    },
+    "vinedos": {
+      "nombre": "Die Weinberge",
+      "texto": "Ein Malbec und eine Cuvée aus Trauben des Guts.",
+      "detalle": "Man kann zwischen den Rebzeilen spazieren. Im Sommer reifen die Trauben, zwischen Februar und März folgt die Lese, im Herbst werden die Blätter rot und golden."
+    },
+    "olivar": {
+      "nombre": "Der Olivenhain",
+      "texto": "Eigene Olivenbäume, aus denen das Öl des Hauses stammt.",
+      "detalle": "Die Olivenbäume stehen in weiten Reihen, ideal zum Spazieren oder Radfahren. Aus ihren Oliven stammt das Öl auf dem Tisch des Hauses."
+    },
+    "frutales": {
+      "nombre": "Obst- und Gemüsegarten",
+      "texto": "Obst der Saison kommt direkt auf den Frühstückstisch.",
+      "detalle": "Was jede Jahreszeit schenkt, wird auf dem Gut genossen: Das Obst kommt zum Frühstück, mit Marmeladen und Landtoast."
+    }
+  },
+  "proceso": {
+    "titulo": "Von der Lese bis zur Flasche",
+    "uva": {
+      "nombre": "Die Traube",
+      "texto": "Die Trauben reifen auf dem Gut unter der Sonne von Maipú."
+    },
+    "vendimia": {
+      "nombre": "Die Lese",
+      "texto": "Geerntet wird von Hand, zwischen den Rebzeilen."
+    },
+    "cajones": {
+      "nombre": "Die Kisten",
+      "texto": "Die Trauben verlassen den Weinberg in Kisten."
+    },
+    "embotellado": {
+      "nombre": "Die Abfüllung",
+      "texto": "Wir füllen unsere Cuvée aus eigenen Trauben ab."
+    }
+  },
+  "extra": {
+    "mesAnterior": "Voriger Monat",
+    "mesSiguiente": "Nächster Monat",
+    "mapa": "Karte",
+    "total": "Gesamt",
+    "titulo": "Terranea Casa Rural, Maipú, Mendoza",
+    "requisitoDocumento": "Ausweis oder Reisepass der buchenden Person.",
+    "requisitoSena": "Die Buchung ist mit Zahlung der Anzahlung bestätigt."
+  },
+  "pdf": {
+    "reserva": "Buchung",
+    "huesped": "Gast",
+    "contacto": "Kontakt",
+    "llegada": "Anreise",
+    "salida": "Abreise",
+    "huespedes": "Gäste",
+    "total": "Gesamt",
+    "sena": "Anzahlung",
+    "saldo": "Restbetrag"
+  },
+  "intro": {
+    "titulo": "Ein Landhaus mit Geschichte",
+    "p1": "Terranea ist ein über 80 Jahre altes Landhaus, das wir selbst restauriert haben. Es bietet 135 m² weite, helle Räume mit drei Schlafzimmern, Kamin, voll ausgestatteter Küche und eigenen Gärten für bis zu 7 Gäste.",
+    "p2": "Es liegt auf einem sechs Hektar großen Gut in Russell, Maipú, zwischen Weinbergen, Olivenbäumen und einer Lagune. Morgens singen die Vögel, abends sinkt die Sonne über dem Wasser und nachts liegt der ganze Himmel offen. Ideal für ältere Gäste, Familien mit erwachsenen Kindern, Paare und Freundesgruppen."
+  },
+  "listaDesc": {
+    "bodegas": "Maipú ist eine der traditionellen Weinregionen Mendozas, mit Weingütern nur wenige Minuten entfernt.",
+    "gastronomia": "Regionale Aromen, Grill im Freien und auf Wunsch ein Koch im Haus.",
+    "vinedo": "Spazieren Sie zwischen den Reben und lernen Sie den Jahreslauf des Weins auf unserem Gut kennen.",
+    "aventura": "Die Anden sind für Tagesausflüge gut erreichbar.",
+    "cultura": "Ölmühlen, Museen und die Agrargeschichte von Maipú.",
+    "city": "Die Stadt Mendoza mit ihren Plätzen und Promenaden, 25 Minuten entfernt."
+  },
+  "eco": {
+    "titulo": "Ein ökologisches Gut",
+    "texto": "Ihr Aufenthalt soll im Einklang mit dem Land stehen: Wir nutzen die Sonne, achten auf das Wasser und servieren, was das Gut hervorbringt.",
+    "energia": {
+      "nombre": "Solarenergie",
+      "texto": "Auf dem Gut installierte Solarmodule."
+    },
+    "riego": {
+      "nombre": "Automatische Bewässerung",
+      "texto": "Das Wasser erreicht jeden Bereich zur richtigen Zeit und in der richtigen Menge."
+    },
+    "agua": {
+      "nombre": "Brunnenwasser",
+      "texto": "Neben dem Netz verfügt das Gut über eigenes Brunnenwasser."
+    },
+    "huerta": {
+      "nombre": "Gemüse- und Obstgarten",
+      "texto": "Eigene Ernte der Saison, wenige Schritte vom Haus."
+    },
+    "aceite": {
+      "nombre": "Eigenes Öl",
+      "texto": "Aus den Olivenbäumen des Guts."
+    },
+    "casa": {
+      "nombre": "Gerettetes Haus",
+      "texto": "Ein über 80 Jahre alter Bau, restauriert statt abgerissen."
+    }
+  },
+  "chat": {
+    "titulo": "Terranea-Assistent",
+    "saludo": "Hallo, ich helfe bei Terminen, Preisen und Ihrer Buchung oder führe Sie über das Gut.",
+    "escribir": "Ihre Frage eingeben",
+    "enviar": "Senden",
+    "cerrar": "Schließen",
+    "fallo": "Ich kann gerade nicht antworten. Schreiben Sie uns per WhatsApp.",
+    "s1": "Gibt es freie Termine?",
+    "s2": "Was ist inbegriffen?",
+    "s3": "Wie komme ich hin?"
+  }
+}

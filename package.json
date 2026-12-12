@@ -1,0 +1,13 @@
+{
+  "name": "terranea",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "instalar": "npm ci --prefix backend && npm ci --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm start --prefix backend",
+    "vista": "npm run vista --prefix frontend"
+  }
+}

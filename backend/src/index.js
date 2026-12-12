@@ -1,0 +1,34 @@
+import express from 'express'
+import { existsSync } from 'node:fs'
+import { publicas } from './rutas/publicas.js'
+import { admin } from './rutas/admin.js'
+import { nodo } from './rutas/nodo.js'
+import { sincronizar } from './servicios/ical.js'
+
+const app = express()
+app.set('trust proxy', 1)
+app.disable('x-powered-by')
+app.use(express.json({ limit: '4mb' }))
+
+app.use('/api/nodo', nodo)
+app.use('/api/admin', admin)
+app.use('/api', publicas)
+app.use('/api', (req, res) => res.status(404).json({ error: 'No existe' }))
+
+const web = new URL('../../frontend/dist', import.meta.url).pathname
+if (existsSync(web)) {
+  // La demostración con pagos simulados no debe aparecer en Google; el panel nunca
+  app.use((req, res, next) => {
+    if (process.env.PAGOS_SIMULADOS === 'true' || req.path.startsWith('/panel')) res.set('X-Robots-Tag', 'noindex')
+    next()
+  })
+  app.use(express.static(web, { extensions: ['html'], redirect: false }))
+  app.use('/panel', (req, res) => res.sendFile(`${web}/panel.html`))
+  app.use((req, res) => res.status(404).sendFile(`${web}/index.html`))
+}
+
+const puerto = process.env.PORT || 3000
+app.listen(puerto, () => console.log(`Terranea en http://localhost:${puerto}`))
+
+sincronizar()
+setInterval(sincronizar, 30 * 60_000).unref()

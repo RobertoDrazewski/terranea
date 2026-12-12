@@ -1,0 +1,321 @@
+{
+  "nav": {
+    "recorrido": "漫游",
+    "casa": "住宅",
+    "experiencias": "体验",
+    "ubicacion": "位置",
+    "reservar": "预订",
+    "nosotros": "关于我们",
+    "servicios": "服务",
+    "finca": "庄园",
+    "contacto": "联系",
+    "admin": "管理后台"
+  },
+  "portada": {
+    "titulo": "远离喧嚣，重新连接",
+    "texto": "位于迈普鲁塞尔、葡萄园与橄榄树之间的乡村别墅。距门多萨市区25分钟。",
+    "entrar": "走进庄园",
+    "reservar": "查询日期"
+  },
+  "recorrido": {
+    "porton": {
+      "nombre": "庄园大门",
+      "texto": "六公顷的农庄从埃斯佩霍街这里开始。"
+    },
+    "casa": {
+      "nombre": "住宅",
+      "texto": "八十多年历史，亲手翻修。135平方米，薰衣草环绕。"
+    },
+    "estar": {
+      "nombre": "客厅",
+      "texto": "宽敞明亮，配有沙发床、空调和智能电视。"
+    },
+    "chimenea": {
+      "nombre": "壁炉",
+      "texto": "冬夜里有游戏、书籍和一瓶开启的酒。"
+    },
+    "cocina": {
+      "nombre": "厨房",
+      "texto": "设备齐全，配有早餐吧台和马黛茶具。"
+    },
+    "comedor": {
+      "nombre": "餐厅",
+      "texto": "宽敞明亮，适合饭后长谈。"
+    },
+    "bodega": {
+      "nombre": "酒角",
+      "texto": "自家葡萄酒与精选本地酒款。"
+    },
+    "dormitorio": {
+      "nombre": "卧室",
+      "texto": "三间16平方米的卧室，配乡村风格寝具。"
+    },
+    "bano": {
+      "nombre": "浴室",
+      "texto": "设施齐全，配淋浴、毛巾和洗浴用品。"
+    },
+    "desayuno": {
+      "nombre": "早餐",
+      "texto": "含：时令水果、咖啡、茶饮、果酱和乡村烤面包。"
+    },
+    "olivar": {
+      "nombre": "橄榄园",
+      "texto": "步行或骑行于橄榄树间，本庄橄榄油正出自这里。"
+    },
+    "vinedo": {
+      "nombre": "葡萄园",
+      "texto": "一排排葡萄藤面向安第斯山脉。"
+    },
+    "uvas": {
+      "nombre": "收获",
+      "texto": "自家葡萄，可在藤上亲眼看到。"
+    },
+    "vino": {
+      "nombre": "我们的葡萄酒",
+      "texto": "我们的酒，我们的故事。"
+    },
+    "laguna": {
+      "nombre": "湖泊",
+      "texto": "静水与远处的白杨。"
+    },
+    "atardecer": {
+      "nombre": "日落",
+      "texto": "夕阳落在水面上。"
+    },
+    "noche": {
+      "nombre": "夜晚",
+      "texto": "开阔星空、宁静与灯光下的花园。"
+    },
+    "espejo": {
+      "nombre": "水镜",
+      "texto": "柳树与薰衣草间倒映着门多萨的天空。"
+    },
+    "completa": {
+      "nombre": "完整的家",
+      "texto": "每个角落拼成一部分，这就是等候您的房子。"
+    }
+  },
+  "experiencias": {
+    "titulo": "厨师上门烹饪",
+    "texto": "可选服务：厨师在您面前备餐，或教您做想学的菜。",
+    "boton": "咨询体验项目",
+    "detalle": "不出庄园即可品味当地美食，餐桌正对田园风光。"
+  },
+  "ubicacion": {
+    "titulo": "如何抵达",
+    "texto": "Espejo 5683, Russell, Maipú, Mendoza。距市区25分钟，距国际机场（MDZ）40分钟。",
+    "nota": "谷歌评分4.8，33条评价",
+    "ver": "在谷歌地图中打开",
+    "llegar": "从40号公路（Acceso Sur）转60号公路向东。过第二个环岛，在Bodega Vistandes酒庄旁向北驶入Castro Barros，再向东驶入Espejo。前行800米，庄园在南侧。"
+  },
+  "reserva": {
+    "titulo": "预订住宿",
+    "texto": "在日历上选择入住和退房日期。入住时间{{entrada}}起，退房时间{{salida}}前。",
+    "entrada": "入住",
+    "salida": "退房",
+    "huespedes": "人数",
+    "elegir": "请在日历上选择",
+    "noches": "住宿费，{{n}}晚",
+    "limpieza": "清洁费",
+    "sena": "订金",
+    "boton": "预订并支付订金",
+    "pagar": "Mercado Pago 测试支付",
+    "pagarPrueba": "模拟支付成功",
+    "pagada": "已付订金，预订确认",
+    "recibida": "已收到您的预订，我们将就订金与您联系",
+    "pdf": "下载收据",
+    "mensaje": "您好 Terranea，我想咨询{{entrada}}至{{salida}}、{{huespedes}}人的空房情况。",
+    "errores": {
+      "ocupado": "所选日期已被预订，请另选。",
+      "minimo": "最少入住{{minimo}}晚。",
+      "fechas": "请检查所选日期。",
+      "datos": "请检查您的信息。",
+      "red": "无法连接，请通过 WhatsApp 联系我们。"
+    }
+  },
+  "nosotros": {
+    "titulo": "关于我们",
+    "p1": "我们是一对年轻夫妇，珍视本地生活、与人交谈和真诚相处的时光。我们看重温暖的接待、宁静、风景与芬芳。",
+    "p2": "Terranea 曾是我们自己的乡间住宅。如今我们向您开放，欢迎您入住、品尝用自家葡萄酿的酒，回归本真。我们是生产者社区 Colonia El Zorzal 的成员。"
+  },
+  "servicios": {
+    "titulo": "住宿包含的全部内容",
+    "habitaciones": {
+      "nombre": "卧室",
+      "texto": "三间，各16平方米。一间大床房，两间双床房，配书桌、寝具和乡村衣柜。"
+    },
+    "estar": {
+      "nombre": "起居室",
+      "texto": "壁炉、空调、沙发床、读物和智能电视。"
+    },
+    "bano": {
+      "nombre": "浴室",
+      "texto": "配淋浴、手持冲洗器、毛巾和洗浴用品。"
+    },
+    "cocina": {
+      "nombre": "厨房",
+      "texto": "冰箱、微波炉、餐具、咖啡机、烤面包机、电水壶、马黛茶具和吧台。"
+    },
+    "comedor": {
+      "nombre": "餐厅",
+      "texto": "宽敞明亮，备有自家及本地葡萄酒。"
+    },
+    "jardines": {
+      "nombre": "花园",
+      "texto": "两处户外休息区，可观花园、葡萄园和橄榄树。"
+    },
+    "desayuno": {
+      "nombre": "含早餐",
+      "texto": "时令水果、咖啡与茶饮、果酱和乡村烤面包。"
+    },
+    "wifi": {
+      "nombre": "免费无线网络",
+      "texto": "庄园内提供无线上网。"
+    },
+    "parrilla": {
+      "nombre": "户外烧烤",
+      "texto": "露天烧烤架及全套用具。"
+    },
+    "chef": {
+      "nombre": "私人厨师",
+      "texto": "可选。厨师在您面前备餐或教您烹饪。"
+    },
+    "estacionamiento": {
+      "nombre": "停车场",
+      "texto": "庄园内免费私人停车位。"
+    }
+  },
+  "lista": {
+    "titulo": "门多萨体验",
+    "texto": "欢迎参与、尝试，像当地人一样生活。",
+    "bodegas": "酒庄",
+    "gastronomia": "美食",
+    "vinedo": "了解葡萄园",
+    "aventura": "探险",
+    "cultura": "文化",
+    "city": "城市观光"
+  },
+  "vino": {
+    "titulo": "我们的酒，我们的故事",
+    "texto": "以庄园葡萄酿制。可在餐厅酒角找到它，与精选本地酒款并列。",
+    "detalle": "在壁炉旁或花园里开一瓶酒，想到葡萄就长在几米之外，也是住宿体验的一部分。"
+  },
+  "formulario": {
+    "nombre": "姓名",
+    "email": "电子邮箱",
+    "telefono": "电话",
+    "pais": "国家",
+    "mensaje": "留言"
+  },
+  "contacto": {
+    "titulo": "给我们留言",
+    "texto": "告诉我们您的需求，我们会回复您。",
+    "boton": "发送",
+    "enviado": "已收到您的留言。",
+    "fallo": "发送失败，请发邮件至 info@terraneacasarural.com。"
+  },
+  "finca": {
+    "titulo": "逐一探索庄园",
+    "texto": "位于鲁塞尔的六公顷土地，配备自动灌溉和太阳能板。",
+    "laguna": {
+      "nombre": "湖泊",
+      "texto": "带专属码头的水面，白杨与垂柳环绕。",
+      "detalle": "白杨与垂柳环绕湖水，可在码头上临水而坐。白天野鸭游过，日落时整片天空倒映其中。"
+    },
+    "vinedos": {
+      "nombre": "葡萄园",
+      "texto": "用庄园葡萄酿制的马尔贝克和混酿。",
+      "detalle": "您可以漫步在藤行之间。夏季果串成熟，二月至三月迎来采收，秋天叶片转为红色与金色。"
+    },
+    "olivar": {
+      "nombre": "橄榄园",
+      "texto": "自有橄榄树，本庄橄榄油的来源。",
+      "detalle": "橄榄树排列宽阔，适合散步或骑行。橄榄榨出的油端上本庄的餐桌。"
+    },
+    "frutales": {
+      "nombre": "果园与菜园",
+      "texto": "时令水果直接端上早餐桌。",
+      "detalle": "四季出产在庄园里享用：时令水果和果酱、乡村烤面包一起出现在早餐中。"
+    }
+  },
+  "proceso": {
+    "titulo": "从采收到装瓶",
+    "uva": {
+      "nombre": "葡萄",
+      "texto": "果串在迈普的阳光下于庄园中成熟。"
+    },
+    "vendimia": {
+      "nombre": "采收",
+      "texto": "在藤行间手工采摘。"
+    },
+    "cajones": {
+      "nombre": "果筐",
+      "texto": "葡萄装筐运出葡萄园。"
+    },
+    "embotellado": {
+      "nombre": "装瓶",
+      "texto": "我们将自家葡萄酿成的混酿装瓶。"
+    }
+  },
+  "extra": {
+    "mesAnterior": "上个月",
+    "mesSiguiente": "下个月",
+    "mapa": "地图",
+    "total": "合计",
+    "titulo": "Terranea 乡村别墅，门多萨迈普",
+    "requisitoDocumento": "预订人的身份证件或护照。",
+    "requisitoSena": "支付订金后预订生效。"
+  },
+  "intro": {
+    "titulo": "一座有故事的乡村别墅",
+    "p1": "Terranea 是一座八十多年历史的农舍，由我们亲手翻修。135平方米的宽敞明亮空间，设有三间卧室、壁炉、齐全的厨房和私家花园，最多可住7人。",
+    "p2": "它坐落在迈普鲁塞尔一处六公顷的庄园里，四周是葡萄园、橄榄树和一片湖水。清晨听鸟鸣，傍晚看夕阳落水，夜晚满天星空。适合年长宾客、携成年子女的家庭、情侣和朋友结伴。"
+  },
+  "listaDesc": {
+    "bodegas": "迈普是门多萨的传统葡萄酒产区之一，酒庄距此仅数分钟。",
+    "gastronomia": "当地风味、户外烧烤，还可预约厨师上门。",
+    "vinedo": "在我们的庄园漫步藤间，了解葡萄树的生长周期。",
+    "aventura": "安第斯山脉近在咫尺，适合一日游。",
+    "cultura": "橄榄油坊、博物馆与迈普的农业历史。",
+    "city": "门多萨市区的广场与步行街，距此25分钟。"
+  },
+  "eco": {
+    "titulo": "生态庄园",
+    "texto": "我们希望住宿与土地和谐共处：利用阳光、珍惜用水，把庄园的出产端上餐桌。",
+    "energia": {
+      "nombre": "太阳能",
+      "texto": "庄园内装有太阳能板。"
+    },
+    "riego": {
+      "nombre": "自动灌溉",
+      "texto": "按时按量向各区域供水。"
+    },
+    "agua": {
+      "nombre": "井水",
+      "texto": "除市政供水外，庄园还有井水。"
+    },
+    "huerta": {
+      "nombre": "菜园与果园",
+      "texto": "自产时令蔬果，就在屋旁。"
+    },
+    "aceite": {
+      "nombre": "自产橄榄油",
+      "texto": "取自庄园的橄榄树。"
+    },
+    "casa": {
+      "nombre": "老屋新生",
+      "texto": "八十多年的老建筑经翻修重获生机，而非拆除。"
+    }
+  },
+  "chat": {
+    "titulo": "Terranea 助手",
+    "saludo": "您好，我可以协助查询日期、价格和预订，或带您浏览庄园各处。",
+    "escribir": "请输入问题",
+    "enviar": "发送",
+    "cerrar": "关闭",
+    "fallo": "暂时无法回答，请通过 WhatsApp 联系我们。",
+    "s1": "有空房日期吗？",
+    "s2": "住宿包含什么？",
+    "s3": "怎么去？"
+  }
+}
