@@ -55,12 +55,6 @@ function sembrar() {
   }
   for (const s of ['Viñedo', 'Olivar', 'Frutales y huerta', 'Jardines']) q.correr('INSERT OR IGNORE INTO riego (sector) VALUES (?)', s)
 
-  // Usuario del estudio: es el único que ve la capa de Maipú y el nodo de AgroTech
-  const { PUMA_EMAIL, PUMA_PASSWORD } = process.env
-  if (PUMA_EMAIL && PUMA_PASSWORD) {
-    q.correr("INSERT OR IGNORE INTO usuarios (email, nombre, password_hash, rol) VALUES (?, 'Puma Code', ?, 'puma')", PUMA_EMAIL.toLowerCase(), bcrypt.hashSync(PUMA_PASSWORD, 12))
-  }
-
   if (!q.uno('SELECT 1 FROM zonas')) {
     // Cuadrado de 6 ha alrededor del pin: es aproximado, se redibuja desde el panel
     const [la, ln, a, b] = [-33.0178017, -68.7336303, 0.0011, 0.0013]
@@ -68,12 +62,22 @@ function sembrar() {
       JSON.stringify([[la + a, ln - b], [la + a, ln + b], [la - a, ln + b], [la - a, ln - b]]))
   }
 
-  if (!q.uno("SELECT 1 FROM usuarios WHERE rol = 'propietario'")) {
-    const email = process.env.ADMIN_EMAIL || 'admin@terranea.local'
-    const clave = process.env.ADMIN_PASSWORD || randomBytes(9).toString('base64url')
-    q.correr('INSERT INTO usuarios (email, nombre, password_hash) VALUES (?, ?, ?)', email.toLowerCase(), 'Administrador', bcrypt.hashSync(clave, 12))
+  // La contraseña definida en el entorno vale en cada arranque, así se puede cambiar sin tocar la base
+  const fijar = (email, nombre, clave, rol) => q.correr(
+    'INSERT INTO usuarios (email, nombre, password_hash, rol) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash',
+    email.toLowerCase(), nombre, bcrypt.hashSync(clave, 12), rol)
+
+  // Usuario del estudio: es el único que ve la capa de Maipú y el nodo de AgroTech
+  const { PUMA_EMAIL, PUMA_PASSWORD, ADMIN_PASSWORD } = process.env
+  if (PUMA_EMAIL && PUMA_PASSWORD) fijar(PUMA_EMAIL, 'Puma Code', PUMA_PASSWORD, 'puma')
+
+  const email = process.env.ADMIN_EMAIL || 'admin@terranea.local'
+  if (ADMIN_PASSWORD) fijar(email, 'Administrador', ADMIN_PASSWORD, 'propietario')
+  else if (!q.uno("SELECT 1 FROM usuarios WHERE rol = 'propietario'")) {
+    const clave = randomBytes(9).toString('base64url')
+    fijar(email, 'Administrador', clave, 'propietario')
     console.log(`Usuario del panel creado: ${email}`)
-    if (!process.env.ADMIN_PASSWORD) console.log(`Contraseña generada (guardala, no se vuelve a mostrar): ${clave}`)
+    console.log(`Contraseña generada (guardala, no se vuelve a mostrar): ${clave}`)
   }
 }
 sembrar()

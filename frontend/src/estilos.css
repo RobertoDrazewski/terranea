@@ -197,17 +197,20 @@ footer li svg { color: var(--turquesa); }
 @media (min-width: 900px) { .eco .comodidades { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
 
 .chat-boton, .chat { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; }
-.chat-boton { width: 58px; height: 58px; border: 0; border-radius: 50%; background: var(--hondo); color: #fff; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.25); display: grid; place-items: center; }
+.chat-boton { width: 66px; height: 66px; padding: 6px; border: 1px solid var(--turquesa); border-radius: 50%; background: #fff; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 4px 16px rgba(0,0,0,.25); display: grid; place-items: center; }
+.chat-boton img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .chat { display: flex; flex-direction: column; width: min(23rem, calc(100vw - 2rem)); height: min(32rem, calc(100svh - 6rem)); background: #fff; border: 1px solid var(--turquesa); box-shadow: 0 10px 40px rgba(0,0,0,.18); }
-.chat header { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; background: var(--hondo); color: #fff; }
-.chat header button { border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; width: 36px; height: 36px; }
+.chat header { display: flex; align-items: center; gap: .75rem; cursor: move; touch-action: none; user-select: none; padding: .6rem 1rem; background: var(--hondo); color: #fff; }
+.chat header img { width: 48px; height: 40px; object-fit: contain; background: #fff; border-radius: 3px; padding: 2px; pointer-events: none; }
+.chat header button { margin-left: auto; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; width: 36px; height: 36px; }
 .chat-mensajes { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
 .chat-mensajes p { max-width: 88%; padding: .5rem .8rem; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-mensajes p.asistente { background: var(--bruma); color: var(--tinta); }
 .chat-mensajes p.visitante { align-self: flex-end; background: var(--hondo); color: #fff; }
 .chat-mensajes > button { border: 1px solid var(--turquesa); background: #fff; color: var(--hondo); padding: .45rem .8rem; border-radius: 3px; font: 400 .95rem var(--texto); cursor: pointer; text-align: left; }
 .chat form { display: flex; border-top: 1px solid var(--linea); }
-.chat form input { border: 0; }
+.chat form input { border: 0; flex: 1; min-width: 0; }
+.chat form input:focus-visible { outline-offset: -3px; }
 .chat form button { border: 0; background: none; color: var(--hondo); padding: 0 1rem; cursor: pointer; }
 footer { padding-bottom: 6rem; }
 
