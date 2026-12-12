@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import { q, ajustes, codigo } from '../db.js'
-import { firmar, soloAdmin, soloPuma, limite } from '../auth.js'
+import { firmar, soloAdmin, limite } from '../auth.js'
 import { esFecha, hayCruce, hoy, cotizar } from '../precios.js'
 import { enviar, hayCorreo } from '../servicios/correo.js'
 import { sincronizar } from '../servicios/ical.js'
@@ -38,7 +38,7 @@ admin.get('/datos', (req, res) => {
     correo: hayCorreo(),
   })
 })
-admin.get('/nodos', soloPuma, async (req, res) => {
+admin.get('/nodos', async (req, res) => {
   try { res.json(await nodos()) } catch (e) { res.status(502).json({ error: e.message }) }
 })
 

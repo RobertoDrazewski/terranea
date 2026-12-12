@@ -19,7 +19,6 @@ export default function Finca({ datos, pedir, token, api }) {
   const [nodos, setNodos] = useState([])
   const [errorNodos, setErrorNodos] = useState('')
   const capaMaipu = useRef(null)
-  const puma = datos.rol === 'puma'
 
   useEffect(() => {
     const m = L.map(caja.current).setView(CENTRO, 17)
@@ -27,23 +26,20 @@ export default function Finca({ datos, pedir, token, api }) {
       { maxZoom: 19, attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics' }).addTo(m)
     capas.current = L.layerGroup().addTo(m)
     capaMaipu.current = L.layerGroup()
-    if (puma) {
-      capaMaipu.current.addTo(m)
-      L.control.layers(null, { 'Finca Terranea': capas.current, 'Zona Maipú y nodo': capaMaipu.current }, { collapsed: false }).addTo(m)
-    }
+    capaMaipu.current.addTo(m)
+    L.control.layers(null, { 'Finca Terranea': capas.current, 'Zona Maipú y nodo': capaMaipu.current }, { collapsed: false }).addTo(m)
     m.on('click', (e) => setPuntos((p) => [...p, [e.latlng.lat, e.latlng.lng]]))
     mapa.current = m
     api('/admin/clima', { token }).then(setClima).catch(() => setClima([]))
     return () => m.remove()
-  }, [api, token, puma])
+  }, [api, token])
 
   useEffect(() => {
-    if (!puma) return
     const traer = () => api('/admin/nodos', { token }).then((n) => { setNodos(n); setErrorNodos('') }).catch((e) => setErrorNodos(e.message))
     traer()
     const cada = setInterval(traer, 20000)
     return () => clearInterval(cada)
-  }, [api, token, puma])
+  }, [api, token])
 
   useEffect(() => {
     capaMaipu.current.clearLayers()
@@ -71,7 +67,11 @@ export default function Finca({ datos, pedir, token, api }) {
     setNombre('')
   }
 
-  const ultima = datos.lecturas[0]
+  // Si el nodo de la finca todavía no envió nada, se muestra la lectura del nodo conectado a AgroTech
+  const propia = datos.lecturas[0]
+  const remoto = nodos.filter((n) => n.lectura).sort((a, b) => String(b.lectura.timestamp).localeCompare(String(a.lectura.timestamp)))[0]
+  const ultima = propia || remoto?.lectura
+  const cuando = (t) => new Date(/Z|[+-]\d\d:\d\d$/.test(t) ? t : `${t}Z`).toLocaleString('es-AR')
   const sensores = [['temp_aire', 'Temperatura del aire', '°C', Thermometer], ['humedad_aire', 'Humedad del aire', '%', Droplets],
     ['humedad_suelo', 'Humedad del suelo', '%', Sprout], ['presion_atm', 'Presión', 'hPa', Gauge], ['bateria_v', 'Batería del nodo', 'V', BatteryMedium]]
 
@@ -86,10 +86,10 @@ export default function Finca({ datos, pedir, token, api }) {
         <button className="boton borde" disabled={!puntos.length} onClick={() => setPuntos(puntos.slice(0, -1))}><Undo2 size={18} />Deshacer</button>
       </div>
       <div ref={caja} className="mapa" />
-      {puma && <button className="boton borde" onClick={() => {
+      <button className="boton borde" onClick={() => {
         const todo = L.latLngBounds([CENTRO, ...nodos.flatMap((n) => n.geocerca)])
         mapa.current.fitBounds(todo)
-      }}>Ver todo Maipú</button>}
+      }}>Ver todo Maipú</button>
       <ul className="fichas">
         {datos.zonas.map((z) => (
           <li key={z.id}><MapPin style={{ color: COLORES[z.tipo] }} /><div><strong>{z.nombre}</strong><p>{z.tipo}, {hectareas(z.puntos)} ha</p>
@@ -97,22 +97,11 @@ export default function Finca({ datos, pedir, token, api }) {
         ))}
       </ul>
 
-      {puma && (
-        <>
-          <h3>Mi nodo en AgroTech</h3>
-          {errorNodos && <p className="error">No se pudo leer AgroTech: {errorNodos}</p>}
-          <ul className="fichas">
-            {nodos.map((n) => (
-              <li key={n.id}><Radio style={{ color: COLOR_MAIPU }} /><div><strong>{n.nombre || n.id}</strong>
-                <p>{n.lectura ? `${n.lectura.temp_aire} °C, humedad ${n.lectura.humedad_aire}%, ${n.lectura.presion_atm} hPa` : 'Sin lecturas'}</p>
-                {n.lectura && <p>{new Date(n.lectura.timestamp + 'Z').toLocaleString('es-AR')}</p>}</div></li>
-            ))}
-          </ul>
-        </>
-      )}
-
       <h3>Nodo de la finca</h3>
-      <p>{ultima ? `Última lectura de ${ultima.node_id || ultima.vinedo_id}: ${new Date(ultima.leido_en + 'Z').toLocaleString('es-AR')}` : 'Todavía no llegó ninguna lectura del nodo. Los valores aparecen cuando se conecte.'}</p>
+      <p>{propia ? `Última lectura de ${propia.node_id || propia.vinedo_id}: ${cuando(propia.leido_en)}`
+        : remoto ? `Lectura del nodo de prueba en AgroTech (${remoto.nombre || remoto.id}): ${cuando(remoto.lectura.timestamp)}`
+          : 'Todavía no llegó ninguna lectura del nodo. Los valores aparecen cuando se conecte.'}</p>
+      {errorNodos && <p className="error">No se pudo leer AgroTech: {errorNodos}</p>}
       <ul className="fichas">
         {sensores.map(([c, n, u, Icono]) => (
           <li key={c}><Icono /><div><strong>{ultima?.[c] != null ? `${ultima[c]} ${u}` : 'Sin dato'}</strong><p>{n}</p></div></li>
