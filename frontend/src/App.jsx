@@ -8,6 +8,9 @@ import { idiomas, rutaDe } from './i18n'
 import { foto, logo } from './fotos'
 import Recorrido from './componentes/Recorrido'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
+import Portada from './componentes/Portada'
+import Sunsets from './componentes/Sunsets'
+import { Eventos, ChefPrivado, Instagram } from './componentes/Eventos'
 
 const servicios = [['habitaciones', BedDouble], ['estar', Sofa], ['bano', Bath], ['cocina', CookingPot], ['comedor', Utensils],
   ['jardines', Trees], ['desayuno', Coffee], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat], ['estacionamiento', Car]]
@@ -38,7 +41,7 @@ export default function App() {
       <header className="cabecera">
         <img src={logo} alt="Terranea Casa Rural" />
         <nav>
-          {['recorrido', 'finca', 'nosotros', 'servicios', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s} className="seccion">{t(`nav.${s}`)}</Enlace>)}
+          {['recorrido', 'finca', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s} className="seccion">{t(`nav.${s}`)}</Enlace>)}
           <label className="idiomas">
             <Globe size={18} aria-hidden="true" />
             <select aria-label="Language" value={i18n.language} onChange={(e) => cambiarIdioma(e.target.value)}>
@@ -50,20 +53,7 @@ export default function App() {
       </header>
 
       <main>
-        <section className="portada">
-          <picture>
-            <source media="(max-width: 700px)" srcSet={foto('hero-m')} />
-            <img src={foto('hero')} alt="" />
-          </picture>
-          <div>
-            <h1>{t('portada.titulo')}</h1>
-            <p>{t('portada.texto')}</p>
-            <div className="acciones">
-              <Enlace a="recorrido" className="boton">{t('portada.entrar')}</Enlace>
-              <Enlace a="reservar" className="boton claro">{t('portada.reservar')}</Enlace>
-            </div>
-          </div>
-        </section>
+        <Portada Enlace={Enlace} />
 
         <section id="casa" className="intro">
           <h2>{t('intro.titulo')}</h2>
@@ -113,6 +103,10 @@ export default function App() {
           </ul>
         </section>
 
+        <Sunsets />
+        <Eventos />
+        <ChefPrivado />
+
         <section className="proceso">
           <h2>{t('proceso.titulo')}</h2>
           <ol>
@@ -142,15 +136,7 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="experiencias" className="experiencias">
-          <img src={foto('chef')} alt="" loading="lazy" />
-          <div>
-            <h2>{t('experiencias.titulo')}</h2>
-            <p>{t('experiencias.texto')}</p>
-            <p>{t('experiencias.detalle')}</p>
-            <a className="boton" target="_blank" rel="noreferrer" href={`https://wa.me/${WHATSAPP}`}>{t('experiencias.boton')}</a>
-          </div>
-        </section>
+        <Instagram />
 
         <section id="ubicacion" className="bloque ubicacion">
           <div>

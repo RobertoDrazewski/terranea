@@ -29,6 +29,7 @@ admin.get('/datos', (req, res) => {
     promos: q.todos('SELECT * FROM promos ORDER BY id DESC'),
     requisitos: q.todos('SELECT * FROM requisitos ORDER BY id'),
     calendarios: q.todos('SELECT * FROM calendarios'),
+    sunsets: q.todos('SELECT * FROM sunsets ORDER BY fecha'),
     usuarios: q.todos("SELECT id, email, nombre FROM usuarios WHERE rol = 'propietario' OR ? = 'puma'", req.usuario.rol),
     rol: req.usuario.rol,
     zonas: q.todos('SELECT * FROM zonas').map((z) => ({ ...z, puntos: JSON.parse(z.puntos) })),
@@ -77,6 +78,7 @@ const TABLAS = {
   promos: ['titulo', 'texto', 'descuento_pct', 'desde', 'hasta', 'activa'],
   requisitos: ['texto_es', 'texto_en'],
   calendarios: ['nombre', 'url'],
+  sunsets: ['fecha', 'menu', 'maridaje', 'publicado'],
   zonas: ['tipo', 'nombre', 'puntos'],
   presupuestos: ['nombre', 'email', 'telefono', 'items', 'total_usd', 'notas', 'valido_hasta'],
 }
@@ -85,6 +87,7 @@ const valor = (v) => (v === undefined ? null : typeof v === 'object' && v !== nu
 for (const [tabla, campos] of Object.entries(TABLAS)) {
   admin.post(`/${tabla}`, (req, res) => {
     if (tabla === 'calendarios' && !String(req.body.url).startsWith('https://')) return mal(res, 'El enlace iCal tiene que empezar con https://')
+    if (tabla === 'sunsets' && !esFecha(req.body.fecha)) return mal(res, 'Elegí una fecha.')
     const r = q.correr(`INSERT INTO ${tabla} (${campos.join(', ')}) VALUES (${campos.map(() => '?').join(', ')})`, ...campos.map((c) => valor(req.body[c])))
     res.json({ id: Number(r.lastInsertRowid) })
   })
@@ -95,20 +98,33 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
     res.json({ ok: true })
   })
 }
+admin.put('/sunsets/:id', (req, res) => {
+  q.correr('UPDATE sunsets SET publicado = ? WHERE id = ?', Number(!!req.body.publicado), Number(req.params.id))
+  res.json({ ok: true })
+})
 admin.post('/sincronizar', async (req, res) => { await sincronizar(); res.json({ ok: true }) })
 
 admin.put('/tarifas', (req, res) => {
-  const { anio, mes, precio_usd, min_noches } = req.body
-  if (!(anio >= 2026 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)) return mal(res, 'Tarifa no válida.')
-  q.correr('INSERT INTO tarifas VALUES (?, ?, ?, ?) ON CONFLICT (anio, mes) DO UPDATE SET precio_usd = excluded.precio_usd, min_noches = excluded.min_noches', anio, mes, precio_usd, min_noches)
+  const lista = Array.isArray(req.body) ? req.body : [req.body]
+  const valida = lista.length > 0 && lista.every(({ anio, mes, precio_usd, min_noches }) => anio >= 2026 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)
+  if (!valida) return mal(res, 'Revisá los precios: tienen que ser números mayores a cero.')
+  for (const { anio, mes, precio_usd, min_noches } of lista) {
+    q.correr('INSERT INTO tarifas VALUES (?, ?, ?, ?) ON CONFLICT (anio, mes) DO UPDATE SET precio_usd = excluded.precio_usd, min_noches = excluded.min_noches', anio, mes, precio_usd, min_noches)
+  }
   res.json({ ok: true })
 })
 admin.put('/ajustes', (req, res) => {
   const actuales = ajustes()
+  const { limpieza_usd: l, sena_pct: sp } = req.body
+  if ((l !== undefined && !(Number(l) >= 0)) || (sp !== undefined && !(Number(sp) >= 1 && Number(sp) <= 100))) return mal(res, 'Revisá la limpieza y el porcentaje de seña.')
   for (const [k, v] of Object.entries(req.body)) if (k in actuales) q.correr('UPDATE ajustes SET valor = ? WHERE clave = ?', String(v), k)
   res.json({ ok: true })
 })
 
+admin.put('/mensajes/:id', (req, res) => {
+  q.correr("UPDATE mensajes SET estado = 'respondido' WHERE id = ?", Number(req.params.id))
+  res.json({ ok: true })
+})
 admin.post('/mensajes/:id/responder', async (req, res) => {
   const m = q.uno('SELECT * FROM mensajes WHERE id = ?', Number(req.params.id))
   const respuesta = String(req.body.respuesta || '').trim()

@@ -9,7 +9,9 @@
     "servicios": "Serviços",
     "finca": "A fazenda",
     "contacto": "Contato",
-    "admin": "Administração"
+    "admin": "Administração",
+    "sunsets": "Sunsets",
+    "eventos": "Eventos"
   },
   "portada": {
     "titulo": "Desconecte para se conectar",
@@ -131,7 +133,10 @@
       "fechas": "Confira as datas escolhidas.",
       "datos": "Confira seus dados.",
       "red": "Não foi possível conectar. Escreva pelo WhatsApp."
-    }
+    },
+    "libre": "Livre",
+    "ocupado": "Ocupado",
+    "elegido": "Sua escolha"
   },
   "nosotros": {
     "titulo": "Quem somos",
@@ -328,5 +333,43 @@
     "s1": "Há datas livres?",
     "s2": "O que a estadia inclui?",
     "s3": "Como chego?"
+  },
+  "sol": {
+    "mover": "Mova o sol e veja como a luz da fazenda muda.",
+    "ocaso": "Hoje o sol se põe às {{hora}} na fazenda.",
+    "dorada": "A hora dourada começa às {{hora}}.",
+    "hora": "Hora do dia"
+  },
+  "sunsets": {
+    "titulo": "Temporada de sunsets",
+    "texto": "Entardeceres entre os vinhedos durante todo o verão, até o fim da vindima. Cada data tem seu menu com harmonização e, na fazenda, serve-se somente vinho Terranea.",
+    "vacio": "As datas da temporada serão anunciadas em breve. Escreva-nos e avisaremos você primeiro.",
+    "aviso": "Quero ser avisado",
+    "ocaso": "O sol se põe às {{hora}}",
+    "menu": "Menu",
+    "maridaje": "Harmonização",
+    "consultar": "Consultar esta data"
+  },
+  "eventos": {
+    "titulo": "Jantares e eventos na fazenda",
+    "texto": "A fazenda recebe eventos de 2 a 20 convidados, com a cozinha do Private Chef Mendoza, entre vinhedos e oliveiras.",
+    "mas20": "Para mais de 20 pessoas consultamos antes a disponibilidade e os preços, pois é preciso contratar buffet, mesas e cadeiras.",
+    "casa": "Os eventos acontecem na fazenda. A casa de aluguel não é utilizada.",
+    "fecha": "Data estimada",
+    "personas": "Número de pessoas",
+    "mensaje": "Conte-nos o que você tem em mente",
+    "enviar": "Consultar um evento"
+  },
+  "chef": {
+    "titulo": "Chef privado",
+    "texto": "Jantares privados na fazenda, com menus sazonais e harmonização com os vinhos Terranea.",
+    "disponibilidad": "Se você se hospedar na Terranea, pode ver a disponibilidade do chef nas datas da sua estadia.",
+    "web": "Ver disponibilidade",
+    "ig": "Instagram do chef"
+  },
+  "instagram": {
+    "titulo": "Terranea no Instagram",
+    "texto": "Siga-nos para ver a fazenda em cada estação e os vídeos dos jantares com o chef.",
+    "reel": "Reel em breve"
   }
 }

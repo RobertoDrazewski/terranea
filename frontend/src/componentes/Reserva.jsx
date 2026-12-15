@@ -98,7 +98,8 @@ export default function Reserva({ sitio }) {
         </div>
       ) : (
         <div className="reserva-columnas">
-          <Calendario ocupadas={sitio?.ocupadas || []} seleccion={fechas} alElegir={elegir} idioma={i18n.language} textos={[t('extra.mesAnterior'), t('extra.mesSiguiente')]} />
+          <div><Calendario ocupadas={sitio?.ocupadas || []} seleccion={fechas} alElegir={elegir} idioma={i18n.language} textos={[t('extra.mesAnterior'), t('extra.mesSiguiente')]} />
+          <p className="leyenda"><span><i />{t('reserva.libre')}</span><span><i className="o" />{t('reserva.ocupado')}</span><span><i className="e" />{t('reserva.elegido')}</span></p></div>
           <form onSubmit={reservar}>
             <p><strong>{t('reserva.entrada')}:</strong> {fecha(fechas.entrada) || t('reserva.elegir')}<br />
               <strong>{t('reserva.salida')}:</strong> {fecha(fechas.salida) || t('reserva.elegir')}</p>

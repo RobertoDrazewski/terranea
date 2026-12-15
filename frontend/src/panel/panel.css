@@ -33,3 +33,31 @@ code { overflow-wrap: anywhere; }
 }
 .leaflet-control-layers input { width: auto; min-height: 0; margin-right: .4rem; }
 .leaflet-control-layers label { display: block; }
+
+/* Panel simple: letra grande, botones grandes y una sola cosa por tarjeta */
+.panel { font-size: 1.125rem; }
+.panel > nav button { font-size: 1.15rem; padding: 1rem 1.1rem; }
+.panel > nav .volver { padding: 1rem 1.1rem; color: var(--gris); text-decoration: none; white-space: nowrap; }
+.panel h2 { font-size: 2.4rem; margin-bottom: 1rem; }
+.tarjeta { background: #fff; border: 1px solid #e3e8e8; padding: 1.25rem; }
+.boton.grande { min-height: 56px; font-size: 1.1rem; margin: .5rem 0 1rem; }
+.formulario { display: grid; gap: 1rem; max-width: 34rem; margin-bottom: 1.5rem; }
+.reservas { display: grid; gap: .9rem; margin: 1rem 0; max-width: 46rem; }
+.reservas .tarjeta { display: grid; gap: 1rem; }
+.reservas .pasada { opacity: .6; }
+.reservas strong { font-size: 1.25rem; color: var(--tinta); }
+.acciones-reserva { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.texto-consulta { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vacio { color: var(--gris); }
+.calendario-panel { max-width: 32rem; }
+.detalle { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e3e8e8; }
+.pasos { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; max-width: 40rem; list-style: decimal; padding-left: 1.5rem; }
+.pasos code { display: block; margin: .5rem 0; padding: .6rem; background: #fff; border: 1px solid #e3e8e8; }
+.panel .error { font-size: 1.05rem; }
+
+.dolar { display: flex; gap: 1rem; align-items: flex-start; max-width: 46rem; margin: 1rem 0; }
+.dolar svg { flex: none; color: var(--hondo); }
+.precios { max-width: 46rem; }
+.precio-mes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+.precio-mes > strong { grid-column: 1 / -1; }
+.precio-mes .aprox { grid-column: 1 / -1; color: var(--gris); margin: 0; }

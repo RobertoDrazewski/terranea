@@ -11,6 +11,9 @@ export const publicas = Router()
 const texto = (v, n = 200) => String(v ?? '').trim().slice(0, n)
 const esCorreo = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
+// Solo las fechas que la finca autorizó y que todavía no pasaron
+publicas.get('/sunsets', (req, res) => res.json(q.todos('SELECT fecha, menu, maridaje FROM sunsets WHERE publicado = 1 AND fecha >= ? ORDER BY fecha', hoy())))
+
 publicas.get('/sitio', (req, res) => {
   const a = ajustes()
   res.json({

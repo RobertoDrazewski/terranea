@@ -9,7 +9,9 @@
     "servicios": "Udogodnienia",
     "finca": "Gospodarstwo",
     "contacto": "Kontakt",
-    "admin": "Administracja"
+    "admin": "Administracja",
+    "sunsets": "Sunsets",
+    "eventos": "Wydarzenia"
   },
   "portada": {
     "titulo": "Odłącz się, by się połączyć",
@@ -131,7 +133,10 @@
       "fechas": "Sprawdź wybrane daty.",
       "datos": "Sprawdź swoje dane.",
       "red": "Brak połączenia. Napisz do nas na WhatsApp."
-    }
+    },
+    "libre": "Wolne",
+    "ocupado": "Zajęte",
+    "elegido": "Twój wybór"
   },
   "nosotros": {
     "titulo": "O nas",
@@ -317,5 +322,43 @@
     "s1": "Czy są wolne terminy?",
     "s2": "Co obejmuje pobyt?",
     "s3": "Jak dojechać?"
+  },
+  "sol": {
+    "mover": "Przesuń słońce i zobacz, jak zmienia się światło na farmie.",
+    "ocaso": "Dziś słońce zachodzi na farmie o {{hora}}.",
+    "dorada": "Złota godzina zaczyna się o {{hora}}.",
+    "hora": "Pora dnia"
+  },
+  "sunsets": {
+    "titulo": "Sezon zachodów słońca",
+    "texto": "Zachody słońca wśród winnic przez całe lato, aż do końca winobrania. Każdy termin ma własne menu z dopasowanym winem, a na farmie serwowane jest wyłącznie wino Terranea.",
+    "vacio": "Terminy sezonu ogłosimy wkrótce. Napisz do nas, a damy Ci znać jako pierwszemu.",
+    "aviso": "Powiadom mnie",
+    "ocaso": "Słońce zachodzi o {{hora}}",
+    "menu": "Menu",
+    "maridaje": "Dobór win",
+    "consultar": "Zapytaj o ten termin"
+  },
+  "eventos": {
+    "titulo": "Kolacje i wydarzenia na farmie",
+    "texto": "Farma przyjmuje wydarzenia dla 2–20 osób, z kuchnią Private Chef Mendoza, wśród winorośli i drzew oliwnych.",
+    "mas20": "Przy ponad 20 osobach najpierw sprawdzamy dostępność i ceny, bo trzeba zorganizować catering, stoły i krzesła.",
+    "casa": "Wydarzenia odbywają się na farmie. Dom do wynajęcia nie jest wykorzystywany.",
+    "fecha": "Przybliżona data",
+    "personas": "Liczba osób",
+    "mensaje": "Opowiedz, co masz na myśli",
+    "enviar": "Zapytaj o wydarzenie"
+  },
+  "chef": {
+    "titulo": "Szef kuchni na zamówienie",
+    "texto": "Prywatne kolacje na farmie, z menu sezonowym i winami Terranea.",
+    "disponibilidad": "Jeśli mieszkasz w Terranea, możesz sprawdzić dostępność szefa kuchni w terminie swojego pobytu.",
+    "web": "Zobacz dostępność",
+    "ig": "Instagram szefa kuchni"
+  },
+  "instagram": {
+    "titulo": "Terranea na Instagramie",
+    "texto": "Obserwuj nas, aby zobaczyć farmę o każdej porze roku i filmy z kolacji z szefem kuchni.",
+    "reel": "Reel wkrótce"
   }
 }

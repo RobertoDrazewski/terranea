@@ -9,7 +9,9 @@
     "servicios": "Servizi",
     "finca": "La tenuta",
     "contacto": "Contatti",
-    "admin": "Amministrazione"
+    "admin": "Amministrazione",
+    "sunsets": "Sunsets",
+    "eventos": "Eventi"
   },
   "portada": {
     "titulo": "Stacca per ritrovarti",
@@ -131,7 +133,10 @@
       "fechas": "Controlla le date scelte.",
       "datos": "Controlla i tuoi dati.",
       "red": "Connessione non riuscita. Scrivici su WhatsApp."
-    }
+    },
+    "libre": "Libero",
+    "ocupado": "Occupato",
+    "elegido": "La tua scelta"
   },
   "nosotros": {
     "titulo": "Chi siamo",
@@ -328,5 +333,43 @@
     "s1": "Ci sono date libere?",
     "s2": "Cosa include il soggiorno?",
     "s3": "Come arrivo?"
+  },
+  "sol": {
+    "mover": "Muovi il sole e guarda come cambia la luce della tenuta.",
+    "ocaso": "Oggi il sole tramonta alle {{hora}} nella tenuta.",
+    "dorada": "L'ora d'oro inizia alle {{hora}}.",
+    "hora": "Ora del giorno"
+  },
+  "sunsets": {
+    "titulo": "Stagione dei sunset",
+    "texto": "Tramonti tra i vigneti per tutta l'estate, fino alla fine della vendemmia. Ogni data ha il suo menu con abbinamento e nella tenuta si serve solo vino Terranea.",
+    "vacio": "Le date della stagione saranno annunciate presto. Scrivici e ti avviseremo per primo.",
+    "aviso": "Avvisatemi",
+    "ocaso": "Il sole tramonta alle {{hora}}",
+    "menu": "Menu",
+    "maridaje": "Abbinamento",
+    "consultar": "Chiedi di questa data"
+  },
+  "eventos": {
+    "titulo": "Cene ed eventi nella tenuta",
+    "texto": "La tenuta ospita eventi da 2 a 20 commensali, con la cucina di Private Chef Mendoza, tra vigneti e ulivi.",
+    "mas20": "Per più di 20 persone verifichiamo prima disponibilità e prezzi, perché bisogna organizzare catering, tavoli e sedie.",
+    "casa": "Gli eventi si svolgono nella tenuta. La casa in affitto non viene utilizzata.",
+    "fecha": "Data indicativa",
+    "personas": "Numero di persone",
+    "mensaje": "Raccontaci cosa hai in mente",
+    "enviar": "Richiedi un evento"
+  },
+  "chef": {
+    "titulo": "Chef privato",
+    "texto": "Cene private nella tenuta, con menu di stagione e abbinamento ai vini di Terranea.",
+    "disponibilidad": "Se soggiorni a Terranea, puoi vedere la disponibilità dello chef per le date del tuo soggiorno.",
+    "web": "Vedi disponibilità",
+    "ig": "Instagram dello chef"
+  },
+  "instagram": {
+    "titulo": "Terranea su Instagram",
+    "texto": "Seguici per vedere la tenuta in ogni stagione e i video delle cene con lo chef.",
+    "reel": "Reel in arrivo"
   }
 }

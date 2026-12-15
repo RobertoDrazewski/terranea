@@ -9,7 +9,9 @@
     "servicios": "Servicios",
     "finca": "La finca",
     "contacto": "Contacto",
-    "admin": "Administración"
+    "admin": "Administración",
+    "sunsets": "Sunsets",
+    "eventos": "Eventos"
   },
   "portada": {
     "titulo": "Desconectate para conectarte",
@@ -131,7 +133,10 @@
       "fechas": "Revisá las fechas elegidas.",
       "datos": "Revisá tus datos.",
       "red": "No pudimos conectar. Escribinos por WhatsApp."
-    }
+    },
+    "libre": "Libre",
+    "ocupado": "Ocupado",
+    "elegido": "Tu elección"
   },
   "nosotros": {
     "titulo": "Quiénes somos",
@@ -328,5 +333,43 @@
     "s1": "¿Hay fechas libres?",
     "s2": "¿Qué incluye la estadía?",
     "s3": "¿Cómo llego?"
+  },
+  "sol": {
+    "mover": "Mové el sol y mirá cómo cambia la luz de la finca.",
+    "ocaso": "Hoy el sol se pone a las {{hora}} en la finca.",
+    "dorada": "La hora dorada empieza a las {{hora}}.",
+    "hora": "Hora del día"
+  },
+  "sunsets": {
+    "titulo": "Temporada de sunsets",
+    "texto": "Atardeceres entre viñedos durante todo el verano, hasta el fin de la vendimia. Cada fecha tiene su menú con maridaje y en la finca se sirve únicamente vino de Terranea.",
+    "vacio": "Las fechas de la temporada se anuncian pronto. Escribinos y te avisamos primero.",
+    "aviso": "Quiero que me avisen",
+    "ocaso": "El sol se pone a las {{hora}}",
+    "menu": "Menú",
+    "maridaje": "Maridaje",
+    "consultar": "Consultar esta fecha"
+  },
+  "eventos": {
+    "titulo": "Cenas y eventos en la finca",
+    "texto": "La finca recibe eventos de 2 a 20 comensales, con la cocina de Private Chef Mendoza, entre viñedos y olivos.",
+    "mas20": "Para más de 20 personas consultamos antes la disponibilidad y los precios, porque hay que sumar catering, mesas y sillas.",
+    "casa": "Los eventos se hacen en la finca. La casa de alquiler no se utiliza.",
+    "fecha": "Fecha estimada",
+    "personas": "Cantidad de personas",
+    "mensaje": "Contanos qué tenés en mente",
+    "enviar": "Consultar un evento"
+  },
+  "chef": {
+    "titulo": "Chef privado",
+    "texto": "Cenas privadas en la finca, con menús de estación y maridaje de los vinos de Terranea.",
+    "disponibilidad": "Si te alojás en Terranea, podés ver la disponibilidad del chef para las fechas de tu estadía.",
+    "web": "Ver disponibilidad",
+    "ig": "Instagram del chef"
+  },
+  "instagram": {
+    "titulo": "Terranea en Instagram",
+    "texto": "Seguinos para ver la finca en cada estación y los videos de las cenas con el chef.",
+    "reel": "Reel próximamente"
   }
 }

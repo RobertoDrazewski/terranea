@@ -4,6 +4,7 @@ import { publicas } from './rutas/publicas.js'
 import { admin } from './rutas/admin.js'
 import { nodo } from './rutas/nodo.js'
 import { sincronizar } from './servicios/ical.js'
+import { actualizarDolar } from './servicios/dolar.js'
 
 const app = express()
 app.set('trust proxy', 1)
@@ -32,3 +33,6 @@ app.listen(puerto, () => console.log(`Terranea en http://localhost:${puerto}`))
 
 sincronizar()
 setInterval(sincronizar, 30 * 60_000).unref()
+
+actualizarDolar()
+setInterval(actualizarDolar, 60 * 60_000).unref()

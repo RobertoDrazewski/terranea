@@ -9,7 +9,9 @@
     "servicios": "Leistungen",
     "finca": "Das Gut",
     "contacto": "Kontakt",
-    "admin": "Verwaltung"
+    "admin": "Verwaltung",
+    "sunsets": "Sunsets",
+    "eventos": "Events"
   },
   "portada": {
     "titulo": "Abschalten, um anzukommen",
@@ -131,7 +133,10 @@
       "fechas": "Bitte prüfen Sie die Daten.",
       "datos": "Bitte prüfen Sie Ihre Angaben.",
       "red": "Keine Verbindung. Schreiben Sie uns per WhatsApp."
-    }
+    },
+    "libre": "Frei",
+    "ocupado": "Belegt",
+    "elegido": "Ihre Auswahl"
   },
   "nosotros": {
     "titulo": "Über uns",
@@ -328,5 +333,43 @@
     "s1": "Gibt es freie Termine?",
     "s2": "Was ist inbegriffen?",
     "s3": "Wie komme ich hin?"
+  },
+  "sol": {
+    "mover": "Bewegen Sie die Sonne und sehen Sie, wie sich das Licht auf dem Gut verändert.",
+    "ocaso": "Heute geht die Sonne auf dem Gut um {{hora}} unter.",
+    "dorada": "Die goldene Stunde beginnt um {{hora}}.",
+    "hora": "Tageszeit"
+  },
+  "sunsets": {
+    "titulo": "Sunset-Saison",
+    "texto": "Sonnenuntergänge zwischen den Weinbergen den ganzen Sommer über, bis zum Ende der Weinlese. Jeder Termin hat sein Menü mit Weinbegleitung, und auf dem Gut wird ausschließlich Terranea-Wein serviert.",
+    "vacio": "Die Termine der Saison werden bald bekannt gegeben. Schreiben Sie uns, wir informieren Sie als Erste.",
+    "aviso": "Bitte benachrichtigen",
+    "ocaso": "Sonnenuntergang um {{hora}}",
+    "menu": "Menü",
+    "maridaje": "Weinbegleitung",
+    "consultar": "Diesen Termin anfragen"
+  },
+  "eventos": {
+    "titulo": "Dinner und Events auf dem Gut",
+    "texto": "Das Gut empfängt Veranstaltungen mit 2 bis 20 Gästen, mit der Küche von Private Chef Mendoza, zwischen Reben und Olivenbäumen.",
+    "mas20": "Bei mehr als 20 Personen klären wir zuerst Verfügbarkeit und Preise, da Catering, Tische und Stühle organisiert werden müssen.",
+    "casa": "Die Events finden auf dem Gut statt. Das Ferienhaus wird nicht genutzt.",
+    "fecha": "Voraussichtliches Datum",
+    "personas": "Anzahl der Personen",
+    "mensaje": "Erzählen Sie uns, was Sie planen",
+    "enviar": "Event anfragen"
+  },
+  "chef": {
+    "titulo": "Privatkoch",
+    "texto": "Private Dinner auf dem Gut, mit Saisonmenüs und Begleitung durch die Weine von Terranea.",
+    "disponibilidad": "Wenn Sie in Terranea übernachten, können Sie die Verfügbarkeit des Kochs für Ihren Aufenthalt einsehen.",
+    "web": "Verfügbarkeit ansehen",
+    "ig": "Instagram des Kochs"
+  },
+  "instagram": {
+    "titulo": "Terranea auf Instagram",
+    "texto": "Folgen Sie uns, um das Gut zu jeder Jahreszeit und die Videos der Dinner mit dem Koch zu sehen.",
+    "reel": "Reel in Kürze"
   }
 }

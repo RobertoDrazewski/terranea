@@ -9,7 +9,9 @@
     "servicios": "服务",
     "finca": "庄园",
     "contacto": "联系",
-    "admin": "管理后台"
+    "admin": "管理后台",
+    "sunsets": "日落",
+    "eventos": "活动"
   },
   "portada": {
     "titulo": "远离喧嚣，重新连接",
@@ -131,7 +133,10 @@
       "fechas": "请检查所选日期。",
       "datos": "请检查您的信息。",
       "red": "无法连接，请通过 WhatsApp 联系我们。"
-    }
+    },
+    "libre": "可预订",
+    "ocupado": "已订",
+    "elegido": "您的选择"
   },
   "nosotros": {
     "titulo": "关于我们",
@@ -317,5 +322,43 @@
     "s1": "有空房日期吗？",
     "s2": "住宿包含什么？",
     "s3": "怎么去？"
+  },
+  "sol": {
+    "mover": "移动太阳，看庄园的光线如何变化。",
+    "ocaso": "今天庄园的日落时间是 {{hora}}。",
+    "dorada": "黄金时刻从 {{hora}} 开始。",
+    "hora": "一天中的时间"
+  },
+  "sunsets": {
+    "titulo": "日落季",
+    "texto": "整个夏天，直到葡萄采收结束，在葡萄园间欣赏日落。每个日期都有专属菜单与配酒，庄园内只供应 Terranea 的葡萄酒。",
+    "vacio": "本季日期即将公布。请联系我们，我们会第一时间通知您。",
+    "aviso": "请通知我",
+    "ocaso": "日落时间 {{hora}}",
+    "menu": "菜单",
+    "maridaje": "配酒",
+    "consultar": "咨询此日期"
+  },
+  "eventos": {
+    "titulo": "庄园晚宴与活动",
+    "texto": "庄园可承办 2 至 20 位宾客的活动，由 Private Chef Mendoza 掌厨，置身葡萄园与橄榄树之间。",
+    "mas20": "超过 20 人时，我们会先确认档期和价格，因为需要安排餐饮、桌椅。",
+    "casa": "活动在庄园内举行，不使用出租的房屋。",
+    "fecha": "预计日期",
+    "personas": "人数",
+    "mensaje": "告诉我们您的想法",
+    "enviar": "咨询活动"
+  },
+  "chef": {
+    "titulo": "私厨",
+    "texto": "在庄园举办私人晚宴，应季菜单，搭配 Terranea 的葡萄酒。",
+    "disponibilidad": "如果您入住 Terranea，可以查看主厨在您住宿期间的档期。",
+    "web": "查看档期",
+    "ig": "主厨的 Instagram"
+  },
+  "instagram": {
+    "titulo": "Terranea 的 Instagram",
+    "texto": "关注我们，看庄园的四季，以及与主厨共度晚宴的视频。",
+    "reel": "视频即将上线"
   }
 }

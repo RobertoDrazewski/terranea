@@ -9,7 +9,9 @@
     "servicios": "Services",
     "finca": "The estate",
     "contacto": "Contact",
-    "admin": "Admin"
+    "admin": "Admin",
+    "sunsets": "Sunsets",
+    "eventos": "Events"
   },
   "portada": {
     "titulo": "Disconnect to reconnect",
@@ -131,7 +133,10 @@
       "fechas": "Please check your dates.",
       "datos": "Please check your details.",
       "red": "We could not connect. Write to us on WhatsApp."
-    }
+    },
+    "libre": "Available",
+    "ocupado": "Booked",
+    "elegido": "Your choice"
   },
   "nosotros": {
     "titulo": "About us",
@@ -328,5 +333,43 @@
     "s1": "Any free dates?",
     "s2": "What does the stay include?",
     "s3": "How do I get there?"
+  },
+  "sol": {
+    "mover": "Move the sun and watch the light change over the estate.",
+    "ocaso": "Today the sun sets at {{hora}} at the estate.",
+    "dorada": "Golden hour begins at {{hora}}.",
+    "hora": "Time of day"
+  },
+  "sunsets": {
+    "titulo": "Sunset season",
+    "texto": "Sunsets among the vineyards all summer, until the end of the grape harvest. Each date has its own menu with wine pairing, and only Terranea wine is served at the estate.",
+    "vacio": "Season dates will be announced soon. Write to us and we will tell you first.",
+    "aviso": "Let me know",
+    "ocaso": "Sun sets at {{hora}}",
+    "menu": "Menu",
+    "maridaje": "Pairing",
+    "consultar": "Ask about this date"
+  },
+  "eventos": {
+    "titulo": "Dinners and events at the estate",
+    "texto": "The estate hosts events for 2 to 20 guests, with the cuisine of Private Chef Mendoza, among vines and olive trees.",
+    "mas20": "For more than 20 guests we first check availability and prices, because catering, tables and chairs have to be arranged.",
+    "casa": "Events take place at the estate. The rental house is never used.",
+    "fecha": "Estimated date",
+    "personas": "Number of guests",
+    "mensaje": "Tell us what you have in mind",
+    "enviar": "Ask about an event"
+  },
+  "chef": {
+    "titulo": "Private chef",
+    "texto": "Private dinners at the estate, with seasonal menus and pairings of Terranea wines.",
+    "disponibilidad": "If you stay at Terranea, you can check the chef's availability for the dates of your stay.",
+    "web": "See availability",
+    "ig": "Chef's Instagram"
+  },
+  "instagram": {
+    "titulo": "Terranea on Instagram",
+    "texto": "Follow us to see the estate in every season and the videos of the dinners with the chef.",
+    "reel": "Reel coming soon"
   }
 }

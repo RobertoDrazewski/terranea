@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS presupuestos (id INTEGER PRIMARY KEY, nombre TEXT, em
 CREATE TABLE IF NOT EXISTS promos (id INTEGER PRIMARY KEY, titulo TEXT, texto TEXT, descuento_pct REAL DEFAULT 0, desde TEXT, hasta TEXT, activa INTEGER DEFAULT 1);
 CREATE TABLE IF NOT EXISTS requisitos (id INTEGER PRIMARY KEY, texto_es TEXT, texto_en TEXT);
 CREATE TABLE IF NOT EXISTS calendarios (id INTEGER PRIMARY KEY, nombre TEXT, url TEXT, ultima_sync TEXT, error TEXT);
+CREATE TABLE IF NOT EXISTS sunsets (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL, menu TEXT, maridaje TEXT, publicado INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS zonas (id INTEGER PRIMARY KEY, tipo TEXT, nombre TEXT, puntos TEXT);
 CREATE TABLE IF NOT EXISTS lecturas (id INTEGER PRIMARY KEY, vinedo_id TEXT, node_id TEXT, source TEXT, temp_aire REAL, humedad_aire REAL, presion_atm REAL,
   humedad_suelo REAL, temp_suelo REAL, bateria_v REAL, rssi INTEGER, lat REAL, lon REAL, leido_en TEXT DEFAULT CURRENT_TIMESTAMP);
@@ -38,7 +39,7 @@ export const codigo = () => `TR-${randomBytes(5).toString('hex').toUpperCase()}`
 
 function sembrar() {
   // Valores de ejemplo, editables desde el panel
-  const iniciales = { precio_base_usd: '150', min_noches: '2', limpieza_usd: '40', sena_pct: '30', cotizacion: '1450',
+  const iniciales = { precio_base_usd: '150', min_noches: '2', limpieza_usd: '40', sena_pct: '30', cotizacion: '1450', cotizacion_fecha: '',
     checkin: '14:00', checkout: '10:00', capacidad: '7', validez_dias: '7' }
   for (const [k, v] of Object.entries(iniciales)) q.correr('INSERT OR IGNORE INTO ajustes VALUES (?, ?)', k, v)
 
