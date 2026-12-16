@@ -302,15 +302,26 @@ h3 { font-weight: 500; font-size: 1.2rem; letter-spacing: 0; }
 @media (min-width: 900px) { .sunsets-lista li { grid-template-columns: 18rem 1fr auto; gap: 3rem; } }
 
 /* Eventos y chef */
-.eventos { display: grid; gap: 3rem; padding: var(--aire) 1.25rem; max-width: 76rem; margin: 0 auto; align-items: start; }
-.eventos > img { width: calc(100% - 24px); aspect-ratio: 4 / 5; object-fit: cover; display: block; outline: 1px solid var(--turquesa); outline-offset: 12px; margin: 12px; }
-.datos { display: grid; gap: 1.1rem; margin: 1.5rem 0 2rem; }
-.datos li { display: flex; gap: 1rem; align-items: flex-start; }
-.datos svg { flex: none; color: var(--turquesa); margin-top: .15rem; }
-.eventos form { display: grid; gap: 1rem; }
+/* Cenas y eventos: misma estructura que Sunsets, sobre fondo blanco */
+.eventos { padding: var(--aire) 1.25rem; }
+.eventos > * { width: 100%; max-width: 70rem; margin-inline: auto; }
+.eventos-cabeza { display: flex; gap: 1.25rem; align-items: flex-start; }
+.eventos-cabeza > svg { flex: none; color: var(--turquesa); margin-top: .6rem; }
+.eventos-foto { margin-top: 2.5rem; margin-bottom: 0; }
+.eventos-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 62%; }
+.eventos-datos { display: grid; gap: 1.5rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+.eventos-datos li { display: flex; gap: 1rem; align-items: flex-start; }
+.eventos-datos svg { flex: none; color: var(--turquesa); margin-top: .1rem; }
+.eventos-consulta { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+.eventos form { display: grid; gap: 1rem; max-width: 48rem; }
 .eventos .boton { justify-self: start; }
-@media (min-width: 700px) { .eventos form { grid-template-columns: 1fr 1fr; } .eventos .ancho, .eventos .boton { grid-column: 1 / -1; } }
-@media (min-width: 1000px) { .eventos { grid-template-columns: 26rem 1fr; gap: 6rem; } }
+@media (min-width: 700px) {
+  .eventos-foto img { aspect-ratio: 16 / 9; }
+  .eventos-datos { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  .eventos form { grid-template-columns: 1fr 1fr; }
+  .eventos .ancho, .eventos .boton { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) { .eventos-datos { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
 .chef { display: grid; gap: 2.5rem; justify-items: start; align-items: center; padding: var(--aire) 1.25rem; max-width: 62rem; margin: 0 auto; border-top: 1px solid var(--linea); }
 .placa { background: transparent; }
 .placa img { display: block; width: min(260px, 64vw); height: auto; }

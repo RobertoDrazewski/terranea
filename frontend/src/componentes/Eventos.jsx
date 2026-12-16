@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Users, Info, ShieldCheck, Leaf, Send, Camera, ExternalLink } from 'lucide-react'
+import { Users, Info, ShieldCheck, Leaf, Wine, Send, Camera, ExternalLink } from 'lucide-react'
 import { api } from '../api'
 import { foto } from '../fotos'
 
@@ -23,15 +23,20 @@ export function Eventos() {
   }
   return (
     <section id="eventos" className="eventos">
-      <img src={foto('atardecer')} alt="" loading="lazy" />
-      <div className="eventos-texto">
+      <div className="eventos-cabeza">
+        <Wine size={44} strokeWidth={1.2} aria-hidden="true" />
         <h2>{t('eventos.titulo')}</h2>
-        <ul className="datos">
-          <li><Users size={26} strokeWidth={1.4} /><p>{t('eventos.texto')}</p></li>
-          <li><Info size={26} strokeWidth={1.4} /><p>{t('eventos.mas20')}</p></li>
-          <li><ShieldCheck size={26} strokeWidth={1.4} /><p>{t('eventos.casa')}</p></li>
-          <li><Leaf size={26} strokeWidth={1.4} /><p>{t('eventos.tranquilidad')}</p></li>
-        </ul>
+      </div>
+      <figure className="eventos-foto">
+        <img src={foto('atardecer')} alt="" width="960" height="540" loading="lazy" />
+      </figure>
+      <ul className="eventos-datos">
+        <li><Users size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.texto')}</p></li>
+        <li><Info size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
+        <li><ShieldCheck size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.casa')}</p></li>
+        <li><Leaf size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.tranquilidad')}</p></li>
+      </ul>
+      <div className="eventos-consulta">
         <form onSubmit={enviar}>
           <label>{t('formulario.nombre')}<input name="nombre" required /></label>
           <label>{t('formulario.email')}<input name="email" type="email" required /></label>
