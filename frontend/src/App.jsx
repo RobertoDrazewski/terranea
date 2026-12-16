@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Lock, Globe, Sun, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Camera, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
+import { Lock, Globe, Sun, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import Chat from './componentes/Chat'
@@ -10,7 +10,9 @@ import Recorrido from './componentes/Recorrido'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
 import Sunsets from './componentes/Sunsets'
-import { Eventos, ChefPrivado, Instagram } from './componentes/Eventos'
+import SunsetsPromo from './componentes/SunsetsPromo'
+import { Eventos, ChefPrivado } from './componentes/Eventos'
+import IconoInstagram from './componentes/Icono'
 
 const servicios = [['habitaciones', BedDouble], ['estar', Sofa], ['bano', Bath], ['cocina', CookingPot], ['comedor', Utensils],
   ['jardines', Trees], ['desayuno', Coffee], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat], ['estacionamiento', Car]]
@@ -103,6 +105,7 @@ export default function App() {
           </ul>
         </section>
 
+        <SunsetsPromo />
         <Sunsets />
         <Eventos />
         <ChefPrivado />
@@ -136,8 +139,6 @@ export default function App() {
           </ul>
         </section>
 
-        <Instagram />
-
         <section id="ubicacion" className="bloque ubicacion">
           <div>
             <h2>{t('ubicacion.titulo')}</h2>
@@ -160,8 +161,8 @@ export default function App() {
           <li><Phone size={18} /><a href="tel:+5492615708475">+54 9 261 5708475</a></li>
           <li><Phone size={18} /><a href="tel:+5492615023320">+54 9 261 5023320</a></li>
           <li><Mail size={18} /><a href="mailto:info@terraneacasarural.com">info@terraneacasarural.com</a></li>
-          <li><Camera size={18} /><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer">@terraneacasarural</a></li>
         </ul>
+        <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a></p>
         <a className="acceso" href="/panel"><Lock size={16} />{t('nav.admin')}</a>
         <p className="firma">Powered by <a href="https://puma-code.com" target="_blank" rel="noreferrer">Puma Code</a></p>
       </footer>

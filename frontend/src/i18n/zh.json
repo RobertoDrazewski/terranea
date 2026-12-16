@@ -136,7 +136,8 @@
     },
     "libre": "可预订",
     "ocupado": "已订",
-    "elegido": "您的选择"
+    "elegido": "您的选择",
+    "maximo": "最多可住 {{n}} 位客人。"
   },
   "nosotros": {
     "titulo": "关于我们",
@@ -337,24 +338,34 @@
     "ocaso": "日落时间 {{hora}}",
     "menu": "菜单",
     "maridaje": "配酒",
-    "consultar": "咨询此日期"
+    "consultar": "咨询此日期",
+    "alt": "特拉内亚泻湖的日落，栈桥上有DJ，宾客环绕水边",
+    "proximamente": "敬请期待",
+    "estacionamiento": "贵宾停车位，前往活动现场便捷。",
+    "banos": "场地内设有移动洗手间。",
+    "degustacion": "品鉴套餐，搭配庄园自产葡萄酒。",
+    "dj": "门多萨地下音乐圈DJ现场表演。",
+    "organizando": "我们正在筹备整个夏季，直至采收季结束。请关注我们的社交媒体，了解每场活动的日期。",
+    "instagram": "在 Instagram 关注我们"
   },
   "eventos": {
     "titulo": "庄园晚宴与活动",
     "texto": "庄园可承办 2 至 20 位宾客的活动，由 Private Chef Mendoza 掌厨，置身葡萄园与橄榄树之间。",
     "mas20": "超过 20 人时，我们会先确认档期和价格，因为需要安排餐饮、桌椅。",
-    "casa": "活动在庄园内举行，不使用出租的房屋。",
+    "casa": "晚宴和活动绝不会与主屋的预订冲突：它们在庄园内举行，不使用主屋，也不占用主屋日历。",
     "fecha": "预计日期",
     "personas": "人数",
     "mensaje": "告诉我们您的想法",
-    "enviar": "咨询活动"
+    "enviar": "咨询活动",
+    "tranquilidad": "活动不会影响预订住宿的客人：我们保障他们的休息，以及可持续农业旅游的体验。"
   },
   "chef": {
     "titulo": "私厨",
     "texto": "在庄园举办私人晚宴，应季菜单，搭配 Terranea 的葡萄酒。",
     "disponibilidad": "如果您入住 Terranea，可以查看主厨在您住宿期间的档期。",
     "web": "查看档期",
-    "ig": "主厨的 Instagram"
+    "ig": "主厨的 Instagram",
+    "capacidad": "主厨可轻松为房屋满员的 {{n}} 位客人备餐。"
   },
   "instagram": {
     "titulo": "Terranea 的 Instagram",

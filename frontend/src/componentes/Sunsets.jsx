@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MessageCircle, Sunset, Wine, Utensils } from 'lucide-react'
+import { MessageCircle, Wine, Utensils } from 'lucide-react'
 import { api } from '../api'
 import { hora, tramos } from '../sol'
 import { WHATSAPP } from './Reserva'
@@ -12,16 +12,9 @@ export default function Sunsets() {
   const dia = (f) => new Date(`${f}T12:00:00`).toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' })
   const escribir = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
 
+  if (!fechas.length) return null
   return (
-    <section id="sunsets" className="sunsets">
-      <div className="sunsets-cabeza">
-        <Sunset size={44} strokeWidth={1.2} aria-hidden="true" />
-        <div>
-          <h2>{t('sunsets.titulo')}</h2>
-          <p>{t('sunsets.texto')}</p>
-        </div>
-      </div>
-      {fechas.length ? (
+    <section id="sunsets-fechas" className="sunsets">
         <ul className="sunsets-lista">
           {fechas.map((s) => (
             <li key={s.fecha}>
@@ -37,12 +30,6 @@ export default function Sunsets() {
             </li>
           ))}
         </ul>
-      ) : (
-        <div className="sunsets-vacio">
-          <p>{t('sunsets.vacio')}</p>
-          <a className="boton claro" target="_blank" rel="noreferrer" href={escribir(t('sunsets.aviso'))}><MessageCircle size={18} />{t('sunsets.aviso')}</a>
-        </div>
-      )}
     </section>
   )
 }

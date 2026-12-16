@@ -107,6 +107,7 @@ export default function Reserva({ sitio }) {
               <select value={huespedes} onChange={(e) => setHuespedes(Number(e.target.value))}>
                 {Array.from({ length: sitio?.capacidad || 7 }, (_, i) => <option key={i}>{i + 1}</option>)}
               </select>
+              <small className="nota">{t('reserva.maximo', { n: sitio?.capacidad || 7 })}</small>
             </label>
             {precio && (
               <dl className="precio">

@@ -136,7 +136,8 @@
     },
     "libre": "Libero",
     "ocupado": "Occupato",
-    "elegido": "La tua scelta"
+    "elegido": "La tua scelta",
+    "maximo": "Capacità massima per dormire: {{n}} ospiti."
   },
   "nosotros": {
     "titulo": "Chi siamo",
@@ -348,24 +349,34 @@
     "ocaso": "Il sole tramonta alle {{hora}}",
     "menu": "Menu",
     "maridaje": "Abbinamento",
-    "consultar": "Chiedi di questa data"
+    "consultar": "Chiedi di questa data",
+    "alt": "Tramonto sulla laguna di Terranea con un DJ sul molo e ospiti intorno all'acqua",
+    "proximamente": "Prossimamente",
+    "estacionamiento": "Parcheggio VIP con facile accesso all'evento.",
+    "banos": "Bagni chimici all'interno della proprietà.",
+    "degustacion": "Menu degustazione con abbinamento dei vini della tenuta.",
+    "dj": "Allestimento scenico con un DJ dell'underground di Mendoza.",
+    "organizando": "Stiamo organizzando tutta la stagione estiva, fino alla fine della vendemmia. Seguici sui social per conoscere le date di ogni lancio.",
+    "instagram": "Seguici su Instagram"
   },
   "eventos": {
     "titulo": "Cene ed eventi nella tenuta",
     "texto": "La tenuta ospita eventi da 2 a 20 commensali, con la cucina di Private Chef Mendoza, tra vigneti e ulivi.",
     "mas20": "Per più di 20 persone verifichiamo prima disponibilità e prezzi, perché bisogna organizzare catering, tavoli e sedie.",
-    "casa": "Gli eventi si svolgono nella tenuta. La casa in affitto non viene utilizzata.",
+    "casa": "Cene ed eventi non si sovrappongono mai alle prenotazioni della casa principale: si svolgono nella tenuta e non usano né la casa né il suo calendario.",
     "fecha": "Data indicativa",
     "personas": "Numero di persone",
     "mensaje": "Raccontaci cosa hai in mente",
-    "enviar": "Richiedi un evento"
+    "enviar": "Richiedi un evento",
+    "tranquilidad": "Gli eventi non interferiscono con il soggiorno di chi prenota la casa: tuteliamo il loro riposo e la loro esperienza di agriturismo sostenibile."
   },
   "chef": {
     "titulo": "Chef privato",
     "texto": "Cene private nella tenuta, con menu di stagione e abbinamento ai vini di Terranea.",
     "disponibilidad": "Se soggiorni a Terranea, puoi vedere la disponibilità dello chef per le date del tuo soggiorno.",
     "web": "Vedi disponibilità",
-    "ig": "Instagram dello chef"
+    "ig": "Instagram dello chef",
+    "capacidad": "Lo chef cucina senza problemi per la capacità massima della casa, {{n}} ospiti."
   },
   "instagram": {
     "titulo": "Terranea su Instagram",

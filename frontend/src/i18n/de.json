@@ -136,7 +136,8 @@
     },
     "libre": "Frei",
     "ocupado": "Belegt",
-    "elegido": "Ihre Auswahl"
+    "elegido": "Ihre Auswahl",
+    "maximo": "Maximale Schlafplatzkapazität: {{n}} Gäste."
   },
   "nosotros": {
     "titulo": "Über uns",
@@ -348,24 +349,34 @@
     "ocaso": "Sonnenuntergang um {{hora}}",
     "menu": "Menü",
     "maridaje": "Weinbegleitung",
-    "consultar": "Diesen Termin anfragen"
+    "consultar": "Diesen Termin anfragen",
+    "alt": "Sonnenuntergang an der Lagune von Terranea mit einem DJ auf dem Steg und Gästen rund um das Wasser",
+    "proximamente": "Demnächst",
+    "estacionamiento": "VIP-Parkplatz mit einfachem Zugang zur Veranstaltung.",
+    "banos": "Mobile Toiletten auf dem Gelände.",
+    "degustacion": "Degustationsmenü mit den Weinen des Weinguts.",
+    "dj": "Bühnenshow mit einem DJ aus der Underground-Szene von Mendoza.",
+    "organizando": "Wir planen die gesamte Sommersaison bis zum Ende der Weinlese. Folgen Sie uns in den sozialen Netzwerken, um die Termine der einzelnen Starts zu erfahren.",
+    "instagram": "Folgen Sie uns auf Instagram"
   },
   "eventos": {
     "titulo": "Dinner und Events auf dem Gut",
     "texto": "Das Gut empfängt Veranstaltungen mit 2 bis 20 Gästen, mit der Küche von Private Chef Mendoza, zwischen Reben und Olivenbäumen.",
     "mas20": "Bei mehr als 20 Personen klären wir zuerst Verfügbarkeit und Preise, da Catering, Tische und Stühle organisiert werden müssen.",
-    "casa": "Die Events finden auf dem Gut statt. Das Ferienhaus wird nicht genutzt.",
+    "casa": "Abendessen und Veranstaltungen überschneiden sich nie mit den Buchungen des Haupthauses: Sie finden auf dem Anwesen statt und nutzen weder das Haus noch seinen Kalender.",
     "fecha": "Voraussichtliches Datum",
     "personas": "Anzahl der Personen",
     "mensaje": "Erzählen Sie uns, was Sie planen",
-    "enviar": "Event anfragen"
+    "enviar": "Event anfragen",
+    "tranquilidad": "Veranstaltungen stören den Aufenthalt der Gäste, die das Haus buchen, nicht: Wir schützen ihre Ruhe und ihr Erlebnis im nachhaltigen Agrotourismus."
   },
   "chef": {
     "titulo": "Privatkoch",
     "texto": "Private Dinner auf dem Gut, mit Saisonmenüs und Begleitung durch die Weine von Terranea.",
     "disponibilidad": "Wenn Sie in Terranea übernachten, können Sie die Verfügbarkeit des Kochs für Ihren Aufenthalt einsehen.",
     "web": "Verfügbarkeit ansehen",
-    "ig": "Instagram des Kochs"
+    "ig": "Instagram des Kochs",
+    "capacidad": "Der Koch kocht problemlos für die volle Kapazität des Hauses, {{n}} Gäste."
   },
   "instagram": {
     "titulo": "Terranea auf Instagram",

@@ -136,7 +136,8 @@
     },
     "libre": "Wolne",
     "ocupado": "Zajęte",
-    "elegido": "Twój wybór"
+    "elegido": "Twój wybór",
+    "maximo": "Maksymalna liczba miejsc do spania: {{n}} gości."
   },
   "nosotros": {
     "titulo": "O nas",
@@ -337,24 +338,34 @@
     "ocaso": "Słońce zachodzi o {{hora}}",
     "menu": "Menu",
     "maridaje": "Dobór win",
-    "consultar": "Zapytaj o ten termin"
+    "consultar": "Zapytaj o ten termin",
+    "alt": "Zachód słońca nad laguną Terranea z DJ-em na pomoście i gośćmi wokół wody",
+    "proximamente": "Wkrótce",
+    "estacionamiento": "Parking VIP z łatwym dojazdem na wydarzenie.",
+    "banos": "Toalety przenośne na terenie posiadłości.",
+    "degustacion": "Menu degustacyjne z winami z posiadłości.",
+    "dj": "Oprawa sceniczna z DJ-em z podziemnej sceny Mendozy.",
+    "organizando": "Przygotowujemy cały letni sezon, do końca winobrania. Obserwuj nas w mediach społecznościowych, aby poznać terminy kolejnych wydarzeń.",
+    "instagram": "Obserwuj nas na Instagramie"
   },
   "eventos": {
     "titulo": "Kolacje i wydarzenia na farmie",
     "texto": "Farma przyjmuje wydarzenia dla 2–20 osób, z kuchnią Private Chef Mendoza, wśród winorośli i drzew oliwnych.",
     "mas20": "Przy ponad 20 osobach najpierw sprawdzamy dostępność i ceny, bo trzeba zorganizować catering, stoły i krzesła.",
-    "casa": "Wydarzenia odbywają się na farmie. Dom do wynajęcia nie jest wykorzystywany.",
+    "casa": "Kolacje i wydarzenia nigdy nie nakładają się na rezerwacje głównego domu: odbywają się na terenie posiadłości i nie korzystają z domu ani jego kalendarza.",
     "fecha": "Przybliżona data",
     "personas": "Liczba osób",
     "mensaje": "Opowiedz, co masz na myśli",
-    "enviar": "Zapytaj o wydarzenie"
+    "enviar": "Zapytaj o wydarzenie",
+    "tranquilidad": "Wydarzenia nie zakłócają pobytu osób rezerwujących dom: dbamy o ich wypoczynek i doświadczenie zrównoważonej agroturystyki."
   },
   "chef": {
     "titulo": "Szef kuchni na zamówienie",
     "texto": "Prywatne kolacje na farmie, z menu sezonowym i winami Terranea.",
     "disponibilidad": "Jeśli mieszkasz w Terranea, możesz sprawdzić dostępność szefa kuchni w terminie swojego pobytu.",
     "web": "Zobacz dostępność",
-    "ig": "Instagram szefa kuchni"
+    "ig": "Instagram szefa kuchni",
+    "capacidad": "Szef kuchni bez problemu gotuje dla maksymalnej liczby gości domu, czyli {{n}} osób."
   },
   "instagram": {
     "titulo": "Terranea na Instagramie",

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Users, Info, ShieldCheck, Send, Camera, ExternalLink } from 'lucide-react'
+import { Users, Info, ShieldCheck, Leaf, Send, Camera, ExternalLink } from 'lucide-react'
 import { api } from '../api'
 import { foto } from '../fotos'
 
@@ -30,6 +30,7 @@ export function Eventos() {
           <li><Users size={26} strokeWidth={1.4} /><p>{t('eventos.texto')}</p></li>
           <li><Info size={26} strokeWidth={1.4} /><p>{t('eventos.mas20')}</p></li>
           <li><ShieldCheck size={26} strokeWidth={1.4} /><p>{t('eventos.casa')}</p></li>
+          <li><Leaf size={26} strokeWidth={1.4} /><p>{t('eventos.tranquilidad')}</p></li>
         </ul>
         <form onSubmit={enviar}>
           <label>{t('formulario.nombre')}<input name="nombre" required /></label>
@@ -56,27 +57,12 @@ export function ChefPrivado() {
         <h2>{t('chef.titulo')}</h2>
         <p>{t('chef.texto')}</p>
         <p>{t('chef.disponibilidad')}</p>
+        <p>{t('chef.capacidad', { n: 7 })}</p>
         <div className="acciones">
           <a className="boton" href={CHEF} target="_blank" rel="noreferrer"><ExternalLink size={18} />{t('chef.web')}</a>
           <a className="boton borde" href={CHEF_IG} target="_blank" rel="noreferrer"><Camera size={18} />{t('chef.ig')}</a>
         </div>
       </div>
-    </section>
-  )
-}
-
-export function Instagram() {
-  const { t } = useTranslation()
-  return (
-    <section id="instagram" className="instagram">
-      <div>
-        <h2>{t('instagram.titulo')}</h2>
-        <p>{t('instagram.texto')}</p>
-        <a className="boton" href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer"><Camera size={18} />@terraneacasarural</a>
-      </div>
-      <ul className="reels">
-        {[0, 1, 2].map((i) => <li key={i}><Camera size={28} strokeWidth={1.2} /><span>{t('instagram.reel')}</span></li>)}
-      </ul>
     </section>
   )
 }

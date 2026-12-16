@@ -136,7 +136,8 @@
     },
     "libre": "Libre",
     "ocupado": "Occupé",
-    "elegido": "Votre choix"
+    "elegido": "Votre choix",
+    "maximo": "Capacité maximale de couchage : {{n}} personnes."
   },
   "nosotros": {
     "titulo": "Qui sommes-nous",
@@ -348,24 +349,34 @@
     "ocaso": "Le soleil se couche à {{hora}}",
     "menu": "Menu",
     "maridaje": "Accord",
-    "consultar": "Se renseigner sur cette date"
+    "consultar": "Se renseigner sur cette date",
+    "alt": "Coucher de soleil sur la lagune de Terranea, avec un DJ sur le ponton et des invités autour de l'eau",
+    "proximamente": "Prochainement",
+    "estacionamiento": "Parking VIP avec accès facile à l'événement.",
+    "banos": "Toilettes chimiques dans l'enceinte du domaine.",
+    "degustacion": "Menu dégustation accompagné des vins du domaine.",
+    "dj": "Mise en scène avec un DJ de la scène underground de Mendoza.",
+    "organizando": "Nous préparons toute la saison d'été, jusqu'à la fin des vendanges. Suivez-nous sur les réseaux sociaux pour connaître les dates de chaque lancement.",
+    "instagram": "Suivez-nous sur Instagram"
   },
   "eventos": {
     "titulo": "Dîners et événements au domaine",
     "texto": "Le domaine accueille des événements de 2 à 20 convives, avec la cuisine de Private Chef Mendoza, entre vignes et oliviers.",
     "mas20": "Au-delà de 20 personnes, nous vérifions d'abord la disponibilité et les prix, car il faut prévoir traiteur, tables et chaises.",
-    "casa": "Les événements ont lieu au domaine. La maison de location n'est pas utilisée.",
+    "casa": "Les dîners et événements ne chevauchent jamais les réservations de la maison principale : ils ont lieu dans le domaine et n'utilisent ni la maison ni son calendrier.",
     "fecha": "Date estimée",
     "personas": "Nombre de personnes",
     "mensaje": "Dites-nous ce que vous imaginez",
-    "enviar": "Demander un événement"
+    "enviar": "Demander un événement",
+    "tranquilidad": "Les événements n'interfèrent pas avec le séjour des personnes qui réservent la maison : nous protégeons leur repos et leur expérience d'agrotourisme durable."
   },
   "chef": {
     "titulo": "Chef privé",
     "texto": "Dîners privés au domaine, avec des menus de saison et l'accord des vins de Terranea.",
     "disponibilidad": "Si vous séjournez à Terranea, vous pouvez consulter la disponibilité du chef pour les dates de votre séjour.",
     "web": "Voir la disponibilité",
-    "ig": "Instagram du chef"
+    "ig": "Instagram du chef",
+    "capacidad": "Le chef cuisine sans difficulté pour la capacité maximale de la maison, soit {{n}} personnes."
   },
   "instagram": {
     "titulo": "Terranea sur Instagram",

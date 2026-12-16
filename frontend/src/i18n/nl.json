@@ -136,7 +136,8 @@
     },
     "libre": "Vrij",
     "ocupado": "Bezet",
-    "elegido": "Uw keuze"
+    "elegido": "Uw keuze",
+    "maximo": "Maximale slaapcapaciteit: {{n}} gasten."
   },
   "nosotros": {
     "titulo": "Over ons",
@@ -348,24 +349,34 @@
     "ocaso": "De zon gaat onder om {{hora}}",
     "menu": "Menu",
     "maridaje": "Wijnpairing",
-    "consultar": "Vraag naar deze datum"
+    "consultar": "Vraag naar deze datum",
+    "alt": "Zonsondergang bij de lagune van Terranea met een dj op de steiger en gasten rond het water",
+    "proximamente": "Binnenkort",
+    "estacionamiento": "VIP-parkeren met gemakkelijke toegang tot het evenement.",
+    "banos": "Chemische toiletten op het terrein.",
+    "degustacion": "Proefmenu met wijnen van het landgoed.",
+    "dj": "Geënsceneerd optreden met een dj uit de underground van Mendoza.",
+    "organizando": "We bereiden het hele zomerseizoen voor, tot het einde van de oogst. Volg ons op social media voor de data van elke lancering.",
+    "instagram": "Volg ons op Instagram"
   },
   "eventos": {
     "titulo": "Diners en evenementen op het landgoed",
     "texto": "Het landgoed ontvangt evenementen van 2 tot 20 gasten, met de keuken van Private Chef Mendoza, tussen wijnstokken en olijfbomen.",
     "mas20": "Voor meer dan 20 personen controleren we eerst beschikbaarheid en prijzen, omdat catering, tafels en stoelen geregeld moeten worden.",
-    "casa": "De evenementen vinden plaats op het landgoed. Het verhuurhuis wordt niet gebruikt.",
+    "casa": "Diners en evenementen overlappen nooit met boekingen van het hoofdhuis: ze vinden plaats op het landgoed en gebruiken noch het huis noch de agenda ervan.",
     "fecha": "Verwachte datum",
     "personas": "Aantal personen",
     "mensaje": "Vertel ons wat u in gedachten heeft",
-    "enviar": "Evenement aanvragen"
+    "enviar": "Evenement aanvragen",
+    "tranquilidad": "Evenementen storen het verblijf van gasten die het huis boeken niet: we beschermen hun rust en hun duurzame agritoerisme-ervaring."
   },
   "chef": {
     "titulo": "Privékok",
     "texto": "Privédiners op het landgoed, met seizoensmenu's en de wijnen van Terranea als begeleiding.",
     "disponibilidad": "Als u in Terranea verblijft, kunt u de beschikbaarheid van de kok voor uw verblijfsdata bekijken.",
     "web": "Beschikbaarheid bekijken",
-    "ig": "Instagram van de kok"
+    "ig": "Instagram van de kok",
+    "capacidad": "De chef kookt probleemloos voor de maximale capaciteit van het huis, {{n}} gasten."
   },
   "instagram": {
     "titulo": "Terranea op Instagram",

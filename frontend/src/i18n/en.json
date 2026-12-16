@@ -136,7 +136,8 @@
     },
     "libre": "Available",
     "ocupado": "Booked",
-    "elegido": "Your choice"
+    "elegido": "Your choice",
+    "maximo": "Maximum sleeping capacity: {{n}} guests."
   },
   "nosotros": {
     "titulo": "About us",
@@ -348,24 +349,34 @@
     "ocaso": "Sun sets at {{hora}}",
     "menu": "Menu",
     "maridaje": "Pairing",
-    "consultar": "Ask about this date"
+    "consultar": "Ask about this date",
+    "alt": "Sunset over the Terranea lagoon with a DJ on the jetty and guests around the water",
+    "proximamente": "Coming soon",
+    "estacionamiento": "VIP parking with easy access to the event.",
+    "banos": "Portable restrooms inside the grounds.",
+    "degustacion": "Tasting menu paired with the estate's wines.",
+    "dj": "Staged performance with a DJ from Mendoza's underground scene.",
+    "organizando": "We are planning the whole summer season, until the end of the harvest. Follow us on social media to learn the date of each launch.",
+    "instagram": "Follow us on Instagram"
   },
   "eventos": {
     "titulo": "Dinners and events at the estate",
     "texto": "The estate hosts events for 2 to 20 guests, with the cuisine of Private Chef Mendoza, among vines and olive trees.",
     "mas20": "For more than 20 guests we first check availability and prices, because catering, tables and chairs have to be arranged.",
-    "casa": "Events take place at the estate. The rental house is never used.",
+    "casa": "Dinners and events never overlap with bookings of the main house: they take place on the estate and use neither the house nor its calendar.",
     "fecha": "Estimated date",
     "personas": "Number of guests",
     "mensaje": "Tell us what you have in mind",
-    "enviar": "Ask about an event"
+    "enviar": "Ask about an event",
+    "tranquilidad": "Events never interfere with the stay of guests who book the house: we protect their rest and their sustainable agritourism experience."
   },
   "chef": {
     "titulo": "Private chef",
     "texto": "Private dinners at the estate, with seasonal menus and pairings of Terranea wines.",
     "disponibilidad": "If you stay at Terranea, you can check the chef's availability for the dates of your stay.",
     "web": "See availability",
-    "ig": "Chef's Instagram"
+    "ig": "Chef's Instagram",
+    "capacidad": "The chef cooks with no trouble for the house's full capacity of {{n}} guests."
   },
   "instagram": {
     "titulo": "Terranea on Instagram",
