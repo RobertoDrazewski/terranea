@@ -11,13 +11,15 @@
     "contacto": "Kontakt",
     "admin": "Administracja",
     "sunsets": "Sunsets",
-    "eventos": "Wydarzenia"
+    "eventos": "Wydarzenia",
+    "menu": "Menu",
+    "cerrar": "Zamknij menu"
   },
   "portada": {
     "titulo": "Odłącz się, by się połączyć",
     "texto": "Wiejski dom wśród winnic i gajów oliwnych w Russell, Maipú. 25 minut od miasta Mendoza.",
     "entrar": "Zwiedź gospodarstwo",
-    "reservar": "Sprawdź terminy"
+    "reservar": "Proszę sprawdzić terminy"
   },
   "recorrido": {
     "porton": {
@@ -94,12 +96,12 @@
     },
     "completa": {
       "nombre": "Cały dom",
-      "texto": "Każdy zakątek dokłada swoją część. Ten dom czeka na Ciebie."
+      "texto": "Każdy zakątek dokłada swoją część. Ten dom czeka na Państwa."
     }
   },
   "experiencias": {
     "titulo": "Kucharz gotuje w domu",
-    "texto": "Usługa dodatkowa: posiłek powstaje na Twoich oczach albo uczysz się gotować wybrane danie.",
+    "texto": "Usługa dodatkowa: posiłek powstaje na Państwa oczach albo można nauczyć się gotować wybrane danie.",
     "boton": "Zapytaj o atrakcje",
     "detalle": "Świetny sposób na poznanie lokalnej kuchni bez opuszczania posiadłości, ze stołem zwróconym ku krajobrazowi."
   },
@@ -111,16 +113,16 @@
     "llegar": "Z drogi nr 40 (Acceso Sur) zjedź w drogę nr 60 na wschód. Za drugim rondem, przy Bodega Vistandes, skręć na północ w Castro Barros, a potem na wschód w Espejo. Gospodarstwo jest po 800 metrach, po południowej stronie."
   },
   "reserva": {
-    "titulo": "Zarezerwuj pobyt",
-    "texto": "Wybierz przyjazd i wyjazd w kalendarzu. Zameldowanie od {{entrada}}, wymeldowanie do {{salida}}.",
+    "titulo": "Proszę zarezerwować pobyt",
+    "texto": "Proszę wybrać przyjazd i wyjazd w kalendarzu. Zameldowanie od {{entrada}}, wymeldowanie do {{salida}}.",
     "entrada": "Przyjazd",
     "salida": "Wyjazd",
     "huespedes": "Goście",
-    "elegir": "wybierz w kalendarzu",
+    "elegir": "proszę wybrać w kalendarzu",
     "noches": "Nocleg, liczba nocy: {{n}}",
     "limpieza": "Sprzątanie",
     "sena": "Zadatek",
-    "boton": "Zarezerwuj i wpłać zadatek",
+    "boton": "Rezerwacja i wpłata zadatku",
     "pagar": "Płatność testowa Mercado Pago",
     "pagarPrueba": "Symuluj zatwierdzoną płatność",
     "pagada": "Rezerwacja potwierdzona zadatkiem",
@@ -128,15 +130,15 @@
     "pdf": "Pobierz potwierdzenie",
     "mensaje": "Dzień dobry Terranea, proszę o informację o dostępności od {{entrada}} do {{salida}}, liczba gości: {{huespedes}}.",
     "errores": {
-      "ocupado": "Te terminy są zajęte. Wybierz inne.",
+      "ocupado": "Te terminy są zajęte. Proszę wybrać inne.",
       "minimo": "Minimalna liczba nocy: {{minimo}}.",
-      "fechas": "Sprawdź wybrane daty.",
-      "datos": "Sprawdź swoje dane.",
-      "red": "Brak połączenia. Napisz do nas na WhatsApp."
+      "fechas": "Proszę sprawdzić wybrane daty.",
+      "datos": "Proszę sprawdzić dane.",
+      "red": "Brak połączenia. Prosimy o wiadomość na WhatsApp."
     },
     "libre": "Wolne",
     "ocupado": "Zajęte",
-    "elegido": "Twój wybór",
+    "elegido": "Państwa wybór",
     "maximo": "Maksymalna liczba miejsc do spania: {{n}} gości."
   },
   "nosotros": {
@@ -184,7 +186,7 @@
     },
     "chef": {
       "nombre": "Prywatny kucharz",
-      "texto": "Opcjonalnie. Kucharz przygotuje posiłek przy Tobie lub nauczy Cię go robić."
+      "texto": "Opcjonalnie. Kucharz przygotuje posiłek na Państwa oczach lub nauczy go robić."
     },
     "estacionamiento": {
       "nombre": "Parking",
@@ -214,11 +216,11 @@
     "mensaje": "Wiadomość"
   },
   "contacto": {
-    "titulo": "Napisz do nas",
-    "texto": "Napisz, czego potrzebujesz, a odpowiemy.",
+    "titulo": "Prosimy o kontakt",
+    "texto": "Prosimy napisać, czego Państwo potrzebują, a odpowiemy.",
     "boton": "Wyślij wiadomość",
     "enviado": "Otrzymaliśmy Twoją wiadomość.",
-    "fallo": "Nie udało się wysłać. Napisz na info@terraneacasarural.com."
+    "fallo": "Nie udało się wysłać. Prosimy pisać na info@terraneacasarural.com."
   },
   "finca": {
     "titulo": "Gospodarstwo krok po kroku",
@@ -319,13 +321,13 @@
     "escribir": "Wpisz pytanie",
     "enviar": "Wyślij",
     "cerrar": "Zamknij",
-    "fallo": "Nie mogę teraz odpowiedzieć. Napisz do nas na WhatsApp.",
+    "fallo": "Nie mogę teraz odpowiedzieć. Prosimy o wiadomość na WhatsApp.",
     "s1": "Czy są wolne terminy?",
     "s2": "Co obejmuje pobyt?",
     "s3": "Jak dojechać?"
   },
   "sol": {
-    "mover": "Przesuń zegar i zobacz, jak posiadłość żyje w dzień i w nocy.",
+    "mover": "Proszę przesunąć zegar i zobaczyć, jak posiadłość żyje w dzień i w nocy.",
     "ocaso": "Dziś słońce zachodzi na farmie o {{hora}}.",
     "dorada": "Złota godzina zaczyna się o {{hora}}.",
     "hora": "Pora dnia"
@@ -333,7 +335,7 @@
   "sunsets": {
     "titulo": "Sezon zachodów słońca",
     "texto": "Zachody słońca wśród winnic przez całe lato, aż do końca winobrania. Każdy termin ma własne menu z dopasowanym winem, a na farmie serwowane jest wyłącznie wino Terranea.",
-    "vacio": "Terminy sezonu ogłosimy wkrótce. Napisz do nas, a damy Ci znać jako pierwszemu.",
+    "vacio": "Terminy sezonu ogłosimy wkrótce. Prosimy napisać, a damy Państwu znać jako pierwszym.",
     "aviso": "Powiadom mnie",
     "ocaso": "Słońce zachodzi o {{hora}}",
     "menu": "Menu",
@@ -355,7 +357,7 @@
     "casa": "Kolacje i wydarzenia nigdy nie nakładają się na rezerwacje głównego domu: odbywają się na terenie posiadłości i nie korzystają z domu ani jego kalendarza.",
     "fecha": "Przybliżona data",
     "personas": "Liczba osób",
-    "mensaje": "Opowiedz, co masz na myśli",
+    "mensaje": "Proszę opisać, co Państwo mają na myśli",
     "enviar": "Zapytaj o wydarzenie",
     "tranquilidad": "Wydarzenia nie zakłócają pobytu osób rezerwujących dom: dbamy o ich wypoczynek i doświadczenie zrównoważonej agroturystyki.",
     "alt": "Kolacja o zachodzie słońca nad laguną posiadłości, z nakrytymi stołami, gośćmi i obsługą"
@@ -364,7 +366,7 @@
     "titulo": "Szef kuchni na zamówienie",
     "texto": "Prywatne kolacje na farmie, z menu sezonowym i winami Terranea.",
     "disponibilidad": "Jeśli mieszkasz w Terranea, możesz sprawdzić dostępność szefa kuchni w terminie swojego pobytu.",
-    "web": "Zobacz dostępność",
+    "web": "Dostępność kucharza",
     "ig": "Instagram szefa kuchni",
     "capacidad": "Szef kuchni bez problemu gotuje dla maksymalnej liczby gości domu, czyli {{n}} osób."
   },

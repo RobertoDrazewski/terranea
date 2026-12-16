@@ -11,7 +11,9 @@
     "contacto": "Contact",
     "admin": "Administration",
     "sunsets": "Sunsets",
-    "eventos": "Événements"
+    "eventos": "Événements",
+    "menu": "Menu",
+    "cerrar": "Fermer le menu"
   },
   "portada": {
     "titulo": "Déconnectez pour vous reconnecter",

@@ -11,7 +11,9 @@
     "contacto": "Contact",
     "admin": "Admin",
     "sunsets": "Sunsets",
-    "eventos": "Events"
+    "eventos": "Events",
+    "menu": "Menu",
+    "cerrar": "Close menu"
   },
   "portada": {
     "titulo": "Disconnect to reconnect",

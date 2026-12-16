@@ -11,7 +11,9 @@
     "contacto": "お問い合わせ",
     "admin": "管理画面",
     "sunsets": "サンセット",
-    "eventos": "イベント"
+    "eventos": "イベント",
+    "menu": "メニュー",
+    "cerrar": "メニューを閉じる"
   },
   "portada": {
     "titulo": "日常を離れて、つながり直す",

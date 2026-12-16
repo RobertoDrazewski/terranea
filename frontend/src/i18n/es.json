@@ -11,10 +11,12 @@
     "contacto": "Contacto",
     "admin": "Administración",
     "sunsets": "Sunsets",
-    "eventos": "Eventos"
+    "eventos": "Eventos",
+    "menu": "Menú",
+    "cerrar": "Cerrar menú"
   },
   "portada": {
-    "titulo": "Desconectate para conectarte",
+    "titulo": "Desconéctese para conectarse",
     "texto": "Casa rural entre viñedos y olivos en Russell, Maipú. A 25 minutos de la ciudad de Mendoza.",
     "entrar": "Recorrer la finca",
     "reservar": "Consultar fechas"
@@ -62,7 +64,7 @@
     },
     "olivar": {
       "nombre": "El olivar",
-      "texto": "Caminá o pedaleá entre los olivos que dan el aceite de la casa."
+      "texto": "Camine o pedalee entre los olivos que dan el aceite de la casa."
     },
     "vinedo": {
       "nombre": "El viñedo",
@@ -94,12 +96,12 @@
     },
     "completa": {
       "nombre": "La casa completa",
-      "texto": "Cada rincón suma una parte. Esta es la casa que te espera."
+      "texto": "Cada rincón suma una parte. Esta es la casa que lo espera."
     }
   },
   "experiencias": {
     "titulo": "Un chef cocina en la casa",
-    "texto": "Servicio opcional: la comida se prepara frente a vos, o aprendés a cocinar lo que elijas.",
+    "texto": "Servicio opcional: la comida se prepara frente a usted, o aprende a cocinar lo que elija.",
     "boton": "Consultar experiencias",
     "detalle": "Una buena manera de conocer la cocina local sin salir de la finca, con la mesa puesta frente al paisaje."
   },
@@ -108,15 +110,15 @@
     "texto": "Espejo 5683, Russell, Maipú, Mendoza. A 25 minutos de la ciudad y a 40 del aeropuerto internacional (MDZ).",
     "nota": "4,8 en Google, 33 opiniones",
     "ver": "Ver en Google Maps",
-    "llegar": "Desde Ruta 40 (Acceso Sur), tomá la Ruta 60 hacia el este. Pasada la segunda rotonda, junto a Bodega Vistandes, doblá al norte por Castro Barros y luego al este por Espejo. La finca está a 800 metros, sobre la vereda sur."
+    "llegar": "Desde Ruta 40 (Acceso Sur), tome la Ruta 60 hacia el este. Pasada la segunda rotonda, junto a Bodega Vistandes, doble al norte por Castro Barros y luego al este por Espejo. La finca está a 800 metros, sobre la vereda sur."
   },
   "reserva": {
-    "titulo": "Reservá tu estadía",
-    "texto": "Elegí llegada y salida en el calendario. Entrada desde las {{entrada}}, salida hasta las {{salida}}.",
+    "titulo": "Reserve su estadía",
+    "texto": "Elija llegada y salida en el calendario. Entrada desde las {{entrada}}, salida hasta las {{salida}}.",
     "entrada": "Llegada",
     "salida": "Salida",
     "huespedes": "Huéspedes",
-    "elegir": "elegí en el calendario",
+    "elegir": "elija en el calendario",
     "noches": "Alojamiento, {{n}} noches",
     "limpieza": "Limpieza",
     "sena": "Seña",
@@ -124,28 +126,28 @@
     "pagar": "Pago de prueba con Mercado Pago",
     "pagarPrueba": "Simular pago aprobado",
     "pagada": "Reserva señada",
-    "recibida": "Recibimos tu reserva, te contactamos para coordinar la seña",
+    "recibida": "Recibimos su reserva, nos comunicaremos para coordinar la seña",
     "pdf": "Descargar comprobante",
     "mensaje": "Hola Terranea, quiero consultar disponibilidad del {{entrada}} al {{salida}} para {{huespedes}} huéspedes.",
     "errores": {
-      "ocupado": "Esas fechas ya están ocupadas. Elegí otras.",
+      "ocupado": "Esas fechas ya están ocupadas. Elija otras.",
       "minimo": "La estadía mínima es de {{minimo}} noches.",
-      "fechas": "Revisá las fechas elegidas.",
-      "datos": "Revisá tus datos.",
-      "red": "No pudimos conectar. Escribinos por WhatsApp."
+      "fechas": "Revise las fechas elegidas.",
+      "datos": "Revise sus datos.",
+      "red": "No pudimos conectar. Escríbanos por WhatsApp."
     },
     "libre": "Libre",
     "ocupado": "Ocupado",
-    "elegido": "Tu elección",
+    "elegido": "Su elección",
     "maximo": "Capacidad máxima para dormir: {{n}} huéspedes."
   },
   "nosotros": {
     "titulo": "Quiénes somos",
     "p1": "Somos una pareja joven que valora el contacto con lo local, la charla con las personas y el momento de conexión. Valoramos la calidez del trato, el silencio, las vistas y los aromas.",
-    "p2": "Terranea fue nuestra casa de campo. Hoy la abrimos para que te alojes, disfrutes el vino que hacemos con nuestras uvas y vivas una experiencia de vuelta a las raíces. Somos parte de Colonia El Zorzal, una comunidad de productores."
+    "p2": "Terranea fue nuestra casa de campo. Hoy la abrimos para que usted se aloje, disfrute el vino que hacemos con nuestras uvas y viva una experiencia de vuelta a las raíces. Somos parte de Colonia El Zorzal, una comunidad de productores."
   },
   "servicios": {
-    "titulo": "Todo lo que incluye tu estadía",
+    "titulo": "Todo lo que incluye su estadía",
     "habitaciones": {
       "nombre": "Habitaciones",
       "texto": "Tres de 16 m². Una con cama queen y dos con dos camas twin, escritorio, ropa de cama y guardarropas de campo."
@@ -184,7 +186,7 @@
     },
     "chef": {
       "nombre": "Chef privado",
-      "texto": "Opcional. Un cocinero prepara la comida frente a vos o te enseña a cocinarla."
+      "texto": "Opcional. Un cocinero prepara la comida frente a usted o le enseña a cocinarla."
     },
     "estacionamiento": {
       "nombre": "Estacionamiento",
@@ -193,7 +195,7 @@
   },
   "lista": {
     "titulo": "Experiencias en Mendoza",
-    "texto": "Te proponemos involucrarte, experimentar y vivir lo local.",
+    "texto": "Le proponemos involucrarse, experimentar y vivir lo local.",
     "bodegas": "Bodegas",
     "gastronomia": "Gastronomía",
     "vinedo": "Aprender del viñedo",
@@ -203,7 +205,7 @@
   },
   "vino": {
     "titulo": "Nuestro vino, nuestra historia",
-    "texto": "Hecho con uvas de la finca. Encontralo en la bodeguita del comedor, junto a etiquetas locales seleccionadas.",
+    "texto": "Hecho con uvas de la finca. Encuéntrelo en la bodeguita del comedor, junto a etiquetas locales seleccionadas.",
     "detalle": "Abrir una botella junto a la chimenea o en el jardín, sabiendo que la uva creció a pocos metros, es parte de la estadía."
   },
   "formulario": {
@@ -214,11 +216,11 @@
     "mensaje": "Mensaje"
   },
   "contacto": {
-    "titulo": "Escribinos",
-    "texto": "Contanos qué necesitás y te respondemos.",
+    "titulo": "Escríbanos",
+    "texto": "Cuéntenos qué necesita y le respondemos.",
     "boton": "Enviar consulta",
     "enviado": "Recibimos tu consulta.",
-    "fallo": "No se pudo enviar. Escribinos a info@terraneacasarural.com."
+    "fallo": "No se pudo enviar. Escríbanos a info@terraneacasarural.com."
   },
   "finca": {
     "titulo": "La finca, por partes",
@@ -326,17 +328,17 @@
   },
   "chat": {
     "titulo": "Asistente de Terranea",
-    "saludo": "Hola, puedo ayudarte con fechas, precios y tu reserva, o llevarte a cualquier parte de la finca.",
-    "escribir": "Escribí tu consulta",
+    "saludo": "Hola, puedo ayudarlo con fechas, precios y su reserva, o llevarlo a cualquier parte de la finca.",
+    "escribir": "Escriba su consulta",
     "enviar": "Enviar",
     "cerrar": "Cerrar",
-    "fallo": "No pude responder ahora. Escribinos por WhatsApp.",
+    "fallo": "No pude responder ahora. Escríbanos por WhatsApp.",
     "s1": "¿Hay fechas libres?",
     "s2": "¿Qué incluye la estadía?",
     "s3": "¿Cómo llego?"
   },
   "sol": {
-    "mover": "Mové el reloj y mirá cómo vive la finca durante el día y la noche.",
+    "mover": "Mueva el reloj y vea cómo vive la finca durante el día y la noche.",
     "ocaso": "Hoy el sol se pone a las {{hora}} en la finca.",
     "dorada": "La hora dorada empieza a las {{hora}}.",
     "hora": "Hora del día"
@@ -344,7 +346,7 @@
   "sunsets": {
     "titulo": "Temporada de sunsets",
     "texto": "Atardeceres entre viñedos durante todo el verano, hasta el fin de la vendimia. Cada fecha tiene su menú con maridaje y en la finca se sirve únicamente vino de Terranea.",
-    "vacio": "Las fechas de la temporada se anuncian pronto. Escribinos y te avisamos primero.",
+    "vacio": "Las fechas de la temporada se anuncian pronto. Escríbanos y le avisamos primero.",
     "aviso": "Quiero que me avisen",
     "ocaso": "El sol se pone a las {{hora}}",
     "menu": "Menú",
@@ -356,8 +358,8 @@
     "banos": "Baños químicos dentro del predio.",
     "degustacion": "Menú degustación con maridaje de los vinos de la finca.",
     "dj": "Puesta escénica con DJ del under mendocino.",
-    "organizando": "Nos estamos organizando para toda la temporada de verano, hasta fines de vendimia. Seguinos en nuestras redes para conocer las fechas de cada lanzamiento.",
-    "instagram": "Seguinos en Instagram"
+    "organizando": "Nos estamos organizando para toda la temporada de verano, hasta fines de vendimia. Síganos en nuestras redes para conocer las fechas de cada lanzamiento.",
+    "instagram": "Síganos en Instagram"
   },
   "eventos": {
     "titulo": "Cenas y eventos en la finca",
@@ -366,7 +368,7 @@
     "casa": "Las cenas y los eventos no se superponen con las reservas de la casona: se hacen en la finca y no usan la casona ni su calendario.",
     "fecha": "Fecha estimada",
     "personas": "Cantidad de personas",
-    "mensaje": "Contanos qué tenés en mente",
+    "mensaje": "Cuéntenos qué tiene en mente",
     "enviar": "Consultar un evento",
     "tranquilidad": "Los eventos no interfieren con la estadía de quienes reservan la casa: cuidamos su descanso y su experiencia de agroturismo sustentable.",
     "alt": "Cena al atardecer junto a la laguna de la finca, con mesas puestas, invitados y personal de servicio"
@@ -374,14 +376,14 @@
   "chef": {
     "titulo": "Chef privado",
     "texto": "Cenas privadas en la finca, con menús de estación y maridaje de los vinos de Terranea.",
-    "disponibilidad": "Si te alojás en Terranea, podés ver la disponibilidad del chef para las fechas de tu estadía.",
+    "disponibilidad": "Si se aloja en Terranea, puede ver la disponibilidad del chef para las fechas de su estadía.",
     "web": "Ver disponibilidad",
     "ig": "Instagram del chef",
     "capacidad": "El chef cocina sin problema para la capacidad máxima de la casa, {{n}} huéspedes."
   },
   "instagram": {
     "titulo": "Terranea en Instagram",
-    "texto": "Seguinos para ver la finca en cada estación y los videos de las cenas con el chef.",
+    "texto": "Síganos para ver la finca en cada estación y los videos de las cenas con el chef.",
     "reel": "Reel próximamente"
   }
 }

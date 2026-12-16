@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Lock, Globe, Sun, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Menu as IconoMenu, X, Lock, Globe, Sun, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import Chat from './componentes/Chat'
 import Contacto from './componentes/Contacto'
@@ -27,32 +27,72 @@ const irA = (id) => (e) => {
   e.preventDefault()
   document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
 }
-const Enlace = ({ a, children, ...resto }) => <a href={`#${a}`} onClick={irA(a)} {...resto}>{children}</a>
+
+let cerrarMenu = () => {}
+const Enlace = ({ a, children, ...resto }) => <a href={`#${a}`} onClick={(e) => { cerrarMenu(); irA(a)(e) }} {...resto}>{children}</a>
 
 export default function App() {
   const { t, i18n } = useTranslation()
+  const [menu, setMenu] = useState(false)
+  const [arriba, setArriba] = useState(true)
+  const cerrarRef = useRef(null)
+  useEffect(() => {
+    const ver = () => setArriba(window.scrollY < 60)
+    ver()
+    window.addEventListener('scroll', ver, { passive: true })
+    return () => window.removeEventListener('scroll', ver)
+  }, [])
+  useEffect(() => {
+    if (!menu) return
+    document.body.style.overflow = 'hidden'
+    cerrarRef.current?.focus()
+    const tecla = (e) => e.key === 'Escape' && setMenu(false)
+    window.addEventListener('keydown', tecla)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', tecla) }
+  }, [menu])
+  cerrarMenu = () => { document.body.style.overflow = ''; setMenu(false) }
   const [sitio, setSitio] = useState(null)
   useEffect(() => { document.title = `${t('extra.titulo')} | ${t('portada.titulo')}` }, [t])
   useEffect(() => { api('/sitio').then(setSitio).catch(() => {}) }, [])
+  const idioma = () => (
+    <label className="idiomas">
+      <Globe size={18} aria-hidden="true" />
+      <select aria-label="Language" value={i18n.language} onChange={(e) => cambiarIdioma(e.target.value)}>
+        {idiomas.map((l) => <option key={l} value={l}>{NOMBRES[l]}</option>)}
+      </select>
+    </label>
+  )
   const cambiarIdioma = (l) => {
     if (window.location.protocol === 'file:') return i18n.changeLanguage(l)
     window.location.assign(rutaDe(l) + window.location.hash)
   }
   return (
     <>
-      <header className="cabecera">
-        <img src={logo} alt="Terranea Casa Rural" />
-        <nav>
-          {['recorrido', 'finca', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s} className="seccion">{t(`nav.${s}`)}</Enlace>)}
-          <label className="idiomas">
-            <Globe size={18} aria-hidden="true" />
-            <select aria-label="Language" value={i18n.language} onChange={(e) => cambiarIdioma(e.target.value)}>
-              {idiomas.map((l) => <option key={l} value={l}>{NOMBRES[l]}</option>)}
-            </select>
-          </label>
+      <header className={`cabecera${arriba ? ' arriba' : ''}`}>
+        <button type="button" className="menu-abrir" onClick={() => setMenu(true)} aria-expanded={menu} aria-controls="menu">
+          <IconoMenu size={22} strokeWidth={1.4} aria-hidden="true" /><span>{t('nav.menu')}</span>
+        </button>
+        <a className="marca" href={rutaDe(i18n.language)} aria-label="Terranea Casa Rural"><img src={logo} alt="" /></a>
+        <div className="cab-der">
+          {idioma()}
           <Enlace a="reservar" className="boton">{t('nav.reservar')}</Enlace>
-        </nav>
+        </div>
       </header>
+
+      <div id="menu" className={`menu-pantalla${menu ? ' abierto' : ''}`} role="dialog" aria-modal="true" aria-label={t('nav.menu')} aria-hidden={!menu} inert={!menu}>
+        <div className="menu-cabeza">
+          <button type="button" className="menu-abrir" onClick={() => setMenu(false)} ref={cerrarRef}>
+            <X size={22} strokeWidth={1.4} aria-hidden="true" /><span>{t('nav.cerrar')}</span>
+          </button>
+          <img className="menu-logo" src={logo} alt="" />
+          <span />
+        </div>
+        <nav className="menu-enlaces">
+          {['recorrido', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
+          <Enlace a="reservar" className="menu-reservar">{t('nav.reservar')}</Enlace>
+        </nav>
+        <div className="menu-pie">{idioma()}</div>
+      </div>
 
       <main>
         <Portada Enlace={Enlace} />

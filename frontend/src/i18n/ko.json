@@ -11,7 +11,9 @@
     "contacto": "문의",
     "admin": "관리자",
     "sunsets": "선셋",
-    "eventos": "이벤트"
+    "eventos": "이벤트",
+    "menu": "메뉴",
+    "cerrar": "메뉴 닫기"
   },
   "portada": {
     "titulo": "잠시 끊고, 다시 연결되세요",

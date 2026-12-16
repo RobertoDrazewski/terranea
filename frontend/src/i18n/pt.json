@@ -11,7 +11,9 @@
     "contacto": "Contato",
     "admin": "Administração",
     "sunsets": "Sunsets",
-    "eventos": "Eventos"
+    "eventos": "Eventos",
+    "menu": "Menu",
+    "cerrar": "Fechar menu"
   },
   "portada": {
     "titulo": "Desconecte para se conectar",

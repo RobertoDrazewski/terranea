@@ -12,7 +12,7 @@ const ahoraEnMinutos = () => {
 }
 
 // La portada recorre el día de la finca: arranca en la hora real de quien visita y se puede mover
-export default function Portada({ Enlace }) {
+export default function Portada() {
   const { t, i18n } = useTranslation()
   const dia = tramos()
   const [min, setMin] = useState(ahoraEnMinutos)
@@ -33,11 +33,7 @@ export default function Portada({ Enlace }) {
       </div>
       <div className="portada-texto">
         <h1>{t('portada.titulo')}</h1>
-        <p>{t('portada.texto')}</p>
-        <div className="acciones">
-          <Enlace a="recorrido" className="boton claro">{t('portada.entrar')}</Enlace>
-          <Enlace a="reservar" className="boton">{t('portada.reservar')}</Enlace>
-        </div>
+        <p className="solo-lectores">{t('portada.texto')}</p>
       </div>
       <div className="sol">
         <svg viewBox="0 0 200 70" aria-hidden="true">

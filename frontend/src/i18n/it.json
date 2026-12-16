@@ -11,13 +11,15 @@
     "contacto": "Contatti",
     "admin": "Amministrazione",
     "sunsets": "Sunsets",
-    "eventos": "Eventi"
+    "eventos": "Eventi",
+    "menu": "Menu",
+    "cerrar": "Chiudi il menu"
   },
   "portada": {
     "titulo": "Stacca per ritrovarti",
     "texto": "Casa rurale tra vigneti e ulivi a Russell, Maipú. A 25 minuti dalla città di Mendoza.",
     "entrar": "Visita la tenuta",
-    "reservar": "Controlla le date"
+    "reservar": "Verifichi le date"
   },
   "recorrido": {
     "porton": {
@@ -62,7 +64,7 @@
     },
     "olivar": {
       "nombre": "L'uliveto",
-      "texto": "Cammina o pedala tra gli ulivi che danno l'olio di casa."
+      "texto": "Cammini o pedali tra gli ulivi che danno l'olio di casa."
     },
     "vinedo": {
       "nombre": "Il vigneto",
@@ -94,12 +96,12 @@
     },
     "completa": {
       "nombre": "La casa completa",
-      "texto": "Ogni angolo aggiunge un pezzo. Questa è la casa che ti aspetta."
+      "texto": "Ogni angolo aggiunge un pezzo. Questa è la casa che La aspetta."
     }
   },
   "experiencias": {
     "titulo": "Uno chef cucina in casa",
-    "texto": "Servizio facoltativo: il pasto viene preparato davanti a te, oppure impari a cucinare ciò che scegli.",
+    "texto": "Servizio facoltativo: il pasto viene preparato davanti a Lei, oppure può imparare a cucinare ciò che sceglie.",
     "boton": "Chiedi informazioni",
     "detalle": "Un bel modo di scoprire la cucina locale senza lasciare la tenuta, con la tavola apparecchiata davanti al paesaggio."
   },
@@ -111,12 +113,12 @@
     "llegar": "Dalla Statale 40 (Acceso Sur), prendi la Route 60 verso est. Dopo la seconda rotonda, vicino alla Bodega Vistandes, gira a nord in Castro Barros e poi a est in Espejo. La tenuta è a 800 metri, sul lato sud."
   },
   "reserva": {
-    "titulo": "Prenota il tuo soggiorno",
-    "texto": "Scegli arrivo e partenza sul calendario. Check-in dalle {{entrada}}, check-out entro le {{salida}}.",
+    "titulo": "Prenoti il suo soggiorno",
+    "texto": "Scelga arrivo e partenza sul calendario. Check-in dalle {{entrada}}, check-out entro le {{salida}}.",
     "entrada": "Arrivo",
     "salida": "Partenza",
     "huespedes": "Ospiti",
-    "elegir": "scegli sul calendario",
+    "elegir": "scelga sul calendario",
     "noches": "Alloggio, {{n}} notti",
     "limpieza": "Pulizia",
     "sena": "Caparra",
@@ -124,25 +126,25 @@
     "pagar": "Pagamento di prova con Mercado Pago",
     "pagarPrueba": "Simula pagamento approvato",
     "pagada": "Prenotazione confermata con caparra",
-    "recibida": "Abbiamo ricevuto la prenotazione e ti contatteremo per la caparra",
+    "recibida": "Abbiamo ricevuto la prenotazione e La contatteremo per la caparra",
     "pdf": "Scarica la ricevuta",
     "mensaje": "Ciao Terranea, vorrei sapere la disponibilità dal {{entrada}} al {{salida}} per {{huespedes}} ospiti.",
     "errores": {
       "ocupado": "Queste date sono già occupate. Scegline altre.",
       "minimo": "Il soggiorno minimo è di {{minimo}} notti.",
-      "fechas": "Controlla le date scelte.",
-      "datos": "Controlla i tuoi dati.",
-      "red": "Connessione non riuscita. Scrivici su WhatsApp."
+      "fechas": "Controlli le date scelte.",
+      "datos": "Controlli i suoi dati.",
+      "red": "Connessione non riuscita. Ci scriva su WhatsApp."
     },
     "libre": "Libero",
     "ocupado": "Occupato",
-    "elegido": "La tua scelta",
+    "elegido": "La sua scelta",
     "maximo": "Capacità massima per dormire: {{n}} ospiti."
   },
   "nosotros": {
     "titulo": "Chi siamo",
     "p1": "Siamo una giovane coppia che ama il territorio, le chiacchiere e i momenti di vera connessione. Teniamo all'accoglienza calorosa, al silenzio, ai panorami e ai profumi.",
-    "p2": "Terranea era la nostra casa di campagna. Oggi la apriamo perché tu possa soggiornare, gustare il vino delle nostre uve e tornare alle radici. Facciamo parte di Colonia El Zorzal, una comunità di produttori."
+    "p2": "Terranea era la nostra casa di campagna. Oggi la apriamo perché Lei possa soggiornare, gustare il vino delle nostre uve e tornare alle radici. Facciamo parte di Colonia El Zorzal, una comunità di produttori."
   },
   "servicios": {
     "titulo": "Tutto ciò che include il soggiorno",
@@ -184,7 +186,7 @@
     },
     "chef": {
       "nombre": "Chef privato",
-      "texto": "Facoltativo. Un cuoco prepara il pasto davanti a te o ti insegna a farlo."
+      "texto": "Facoltativo. Un cuoco prepara il pasto davanti a Lei o Le insegna a farlo."
     },
     "estacionamiento": {
       "nombre": "Parcheggio",
@@ -193,7 +195,7 @@
   },
   "lista": {
     "titulo": "Esperienze a Mendoza",
-    "texto": "Ti invitiamo a partecipare, provare e vivere il territorio.",
+    "texto": "La invitiamo a partecipare, provare e vivere il territorio.",
     "bodegas": "Cantine",
     "gastronomia": "Gastronomia",
     "vinedo": "Scoprire il vigneto",
@@ -214,10 +216,10 @@
     "mensaje": "Messaggio"
   },
   "contacto": {
-    "titulo": "Scrivici",
-    "texto": "Raccontaci di cosa hai bisogno e ti risponderemo.",
+    "titulo": "Ci scriva",
+    "texto": "Ci racconti di cosa ha bisogno e Le risponderemo.",
     "boton": "Invia messaggio",
-    "enviado": "Abbiamo ricevuto il tuo messaggio.",
+    "enviado": "Abbiamo ricevuto il suo messaggio.",
     "fallo": "Invio non riuscito. Scrivi a info@terraneacasarural.com."
   },
   "finca": {
@@ -291,7 +293,7 @@
   "listaDesc": {
     "bodegas": "Maipú è una delle zone vinicole tradizionali di Mendoza, con cantine a pochi minuti.",
     "gastronomia": "Sapori del territorio, barbecue all'aperto e chef in casa su richiesta.",
-    "vinedo": "Cammina tra i filari e scopri il ciclo della vite nella nostra tenuta.",
+    "vinedo": "Cammini tra i filari e scopra il ciclo della vite nella nostra tenuta.",
     "aventura": "La cordigliera delle Ande è a portata per gite in giornata.",
     "cultura": "Frantoi, musei e la storia agricola di Maipú.",
     "city": "La città di Mendoza, le sue piazze e passeggiate, a 25 minuti."
@@ -327,10 +329,10 @@
   "chat": {
     "titulo": "Assistente Terranea",
     "saludo": "Ciao, posso aiutarti con date, prezzi e prenotazione, o guidarti nella tenuta.",
-    "escribir": "Scrivi la tua domanda",
+    "escribir": "Scriva la sua domanda",
     "enviar": "Invia",
     "cerrar": "Chiudi",
-    "fallo": "Non riesco a rispondere ora. Scrivici su WhatsApp.",
+    "fallo": "Non riesco a rispondere ora. Ci scriva su WhatsApp.",
     "s1": "Ci sono date libere?",
     "s2": "Cosa include il soggiorno?",
     "s3": "Come arrivo?"
@@ -344,7 +346,7 @@
   "sunsets": {
     "titulo": "Stagione dei sunset",
     "texto": "Tramonti tra i vigneti per tutta l'estate, fino alla fine della vendemmia. Ogni data ha il suo menu con abbinamento e nella tenuta si serve solo vino Terranea.",
-    "vacio": "Le date della stagione saranno annunciate presto. Scrivici e ti avviseremo per primo.",
+    "vacio": "Le date della stagione saranno annunciate presto. Ci scriva e La avviseremo per primo.",
     "aviso": "Avvisatemi",
     "ocaso": "Il sole tramonta alle {{hora}}",
     "menu": "Menu",
@@ -356,8 +358,8 @@
     "banos": "Bagni chimici all'interno della proprietà.",
     "degustacion": "Menu degustazione con abbinamento dei vini della tenuta.",
     "dj": "Allestimento scenico con un DJ dell'underground di Mendoza.",
-    "organizando": "Stiamo organizzando tutta la stagione estiva, fino alla fine della vendemmia. Seguici sui social per conoscere le date di ogni lancio.",
-    "instagram": "Seguici su Instagram"
+    "organizando": "Stiamo organizzando tutta la stagione estiva, fino alla fine della vendemmia. Ci segua sui social per conoscere le date di ogni lancio.",
+    "instagram": "Ci segua su Instagram"
   },
   "eventos": {
     "titulo": "Cene ed eventi nella tenuta",
@@ -366,7 +368,7 @@
     "casa": "Cene ed eventi non si sovrappongono mai alle prenotazioni della casa principale: si svolgono nella tenuta e non usano né la casa né il suo calendario.",
     "fecha": "Data indicativa",
     "personas": "Numero di persone",
-    "mensaje": "Raccontaci cosa hai in mente",
+    "mensaje": "Ci racconti cosa ha in mente",
     "enviar": "Richiedi un evento",
     "tranquilidad": "Gli eventi non interferiscono con il soggiorno di chi prenota la casa: tuteliamo il loro riposo e la loro esperienza di agriturismo sostenibile.",
     "alt": "Cena al tramonto accanto alla laguna della tenuta, con tavoli apparecchiati, ospiti e personale di servizio"
@@ -374,14 +376,14 @@
   "chef": {
     "titulo": "Chef privato",
     "texto": "Cene private nella tenuta, con menu di stagione e abbinamento ai vini di Terranea.",
-    "disponibilidad": "Se soggiorni a Terranea, puoi vedere la disponibilità dello chef per le date del tuo soggiorno.",
+    "disponibilidad": "Se soggiorna a Terranea, può vedere la disponibilità dello chef per le date del suo soggiorno.",
     "web": "Vedi disponibilità",
     "ig": "Instagram dello chef",
     "capacidad": "Lo chef cucina senza problemi per la capacità massima della casa, {{n}} ospiti."
   },
   "instagram": {
     "titulo": "Terranea su Instagram",
-    "texto": "Seguici per vedere la tenuta in ogni stagione e i video delle cene con lo chef.",
+    "texto": "Ci segua per vedere la tenuta in ogni stagione e i video delle cene con lo chef.",
     "reel": "Reel in arrivo"
   }
 }
