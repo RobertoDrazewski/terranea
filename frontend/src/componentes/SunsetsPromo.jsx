@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CircleParking, Toilet, Wine, Disc3, Sunset } from 'lucide-react'
 import { foto } from '../fotos'
@@ -13,6 +14,15 @@ const items = [
 
 export default function SunsetsPromo() {
   const { t } = useTranslation()
+  const foto_ref = useRef(null)
+  const [enVista, setEnVista] = useState(false)
+  useEffect(() => {
+    const el = foto_ref.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setEnVista(true); o.disconnect() } }, { threshold: 0.35 })
+    o.observe(el)
+    return () => o.disconnect()
+  }, [])
   return (
     <section id="sunsets" className="lanza">
       <div className="lanza-cabeza">
@@ -22,8 +32,8 @@ export default function SunsetsPromo() {
           <p>{t('sunsets.texto')}</p>
         </div>
       </div>
-      <figure className="lanza-foto">
-        <img src={foto('sunset')} alt={t('sunsets.alt')} width="1344" height="756" loading="lazy" />
+      <figure ref={foto_ref} className={`lanza-foto${enVista ? ' en-vista' : ''}`}>
+        <img src={foto('sunset')} alt={t('sunsets.alt')} width="1152" height="864" loading="lazy" />
         <figcaption className="lanza-cartel">{t('sunsets.proximamente')}</figcaption>
       </figure>
       <ul className="lanza-datos">

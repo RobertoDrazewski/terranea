@@ -357,8 +357,11 @@ h3 { font-weight: 500; font-size: 1.2rem; letter-spacing: 0; }
 .lanza-cabeza { display: flex; gap: 1.25rem; align-items: flex-start; }
 .lanza-cabeza > svg { flex: none; color: #ffb04d; margin-top: .6rem; }
 .lanza-cabeza p { max-width: 40rem; }
-.lanza-foto { position: relative; margin-top: 2.5rem; margin-bottom: 0; }
-.lanza-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 72% 50%; }
+.lanza-foto { position: relative; overflow: hidden; margin-top: 2.5rem; margin-bottom: 0; }
+.lanza-foto img { transform-origin: 76% 52%; transition: transform 16s cubic-bezier(.22, .6, .2, 1); }
+.lanza-foto.en-vista img { transform: scale(1.2); }
+@media (prefers-reduced-motion: reduce) { .lanza-foto img { transition: none; } .lanza-foto.en-vista img { transform: none; } }
+.lanza-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 55%; }
 .lanza-cartel { position: absolute; top: 0; left: 0; padding: .7rem 1.25rem; background: #ffb04d; color: #1d474d; font: 600 1rem var(--cuerpo, inherit); letter-spacing: .02em; }
 .lanza-datos { display: grid; gap: 1.5rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgb(255 255 255 / .25); }
 .lanza-datos li { display: flex; gap: 1rem; align-items: flex-start; }
