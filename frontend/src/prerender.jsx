@@ -6,5 +6,6 @@ export { idiomas, rutaDe }
 export function pagina(idioma) {
   i18n.changeLanguage(idioma)
   const t = i18n.getFixedT(idioma)
-  return { titulo: `${t('extra.titulo')} | ${t('portada.titulo')}`, descripcion: t('portada.texto'), cuerpo: renderToString(<App />) }
+  const en = i18n.getFixedT('en')
+  return { titulo: `${en('extra.titulo')} | ${en('portada.titulo')}`, descripcion: en('portada.texto'), tituloLocal: `${t('extra.titulo')} | ${t('portada.titulo')}`, descripcionLocal: t('portada.texto'), cuerpo: renderToString(<App />) }
 }

@@ -7,8 +7,12 @@ const dist = new URL('../dist/', import.meta.url)
 const base = readFileSync(new URL('index.html', dist), 'utf8')
 const seguro = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
-const alternativas = [...idiomas.map((l) => [l, rutaDe(l)]), ['x-default', '/']]
+const alternativas = [...idiomas.map((l) => [l, rutaDe(l)]), ['x-default', '/en']]
 const enlaces = alternativas.map(([l, r]) => `<link rel="alternate" hreflang="${l}" href="${sitio}${r}" />`).join('\n    ')
+
+const hoy = new Date().toISOString().slice(0, 10)
+const LOCALES = { es: 'es_AR', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', pl: 'pl_PL', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR', ru: 'ru_RU' }
+const ALT_IMG = 'Breakfast on the terrace of Terranea Casa Rural, among lavender and the Andes'
 
 const negocio = JSON.stringify({
   '@context': 'https://schema.org',
@@ -35,10 +39,20 @@ for (const l of idiomas) {
     .replace('</head>', () => `  <link rel="canonical" href="${url}" />
     ${enlaces}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Terranea Casa Rural" />
+    <meta property="og:locale" content="${LOCALES[l]}" />
+    ${idiomas.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${LOCALES[x]}" />`).join('\n    ')}
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${seguro(titulo)}" />
     <meta property="og:description" content="${seguro(descripcion)}" />
     <meta property="og:image" content="${sitio}/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${ALT_IMG}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${seguro(titulo)}" />
+    <meta name="twitter:description" content="${seguro(descripcion)}" />
+    <meta name="twitter:image" content="${sitio}/og.jpg" />
     <script type="application/ld+json">${negocio}</script>
   </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${cuerpo}</div>`)
@@ -47,6 +61,7 @@ for (const l of idiomas) {
 
 const entradas = idiomas.map((l) => `  <url>
     <loc>${sitio}${rutaDe(l)}</loc>
+    <lastmod>${hoy}</lastmod>
 ${alternativas.map(([h, r]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${sitio}${r}" />`).join('\n')}
   </url>`).join('\n')
 writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>
