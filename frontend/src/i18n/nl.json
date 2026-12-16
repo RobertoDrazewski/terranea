@@ -336,7 +336,7 @@
     "s3": "Hoe kom ik er?"
   },
   "sol": {
-    "mover": "Verschuif de zon en zie hoe het licht op het landgoed verandert.",
+    "mover": "Verschuif de klok en zie het landgoed overdag en 's nachts.",
     "ocaso": "Vandaag gaat de zon om {{hora}} onder op het landgoed.",
     "dorada": "Het gouden uur begint om {{hora}}.",
     "hora": "Tijdstip"

@@ -325,7 +325,7 @@
     "s3": "Jak dojechać?"
   },
   "sol": {
-    "mover": "Przesuń słońce i zobacz, jak zmienia się światło na farmie.",
+    "mover": "Przesuń zegar i zobacz, jak posiadłość żyje w dzień i w nocy.",
     "ocaso": "Dziś słońce zachodzi na farmie o {{hora}}.",
     "dorada": "Złota godzina zaczyna się o {{hora}}.",
     "hora": "Pora dnia"

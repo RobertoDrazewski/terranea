@@ -336,7 +336,7 @@
     "s3": "How do I get there?"
   },
   "sol": {
-    "mover": "Move the sun and watch the light change over the estate.",
+    "mover": "Move the clock and watch the estate through the day and the night.",
     "ocaso": "Today the sun sets at {{hora}} at the estate.",
     "dorada": "Golden hour begins at {{hora}}.",
     "hora": "Time of day"

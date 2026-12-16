@@ -336,7 +336,7 @@
     "s3": "¿Cómo llego?"
   },
   "sol": {
-    "mover": "Mové el sol y mirá cómo cambia la luz de la finca.",
+    "mover": "Mové el reloj y mirá cómo vive la finca durante el día y la noche.",
     "ocaso": "Hoy el sol se pone a las {{hora}} en la finca.",
     "dorada": "La hora dorada empieza a las {{hora}}.",
     "hora": "Hora del día"

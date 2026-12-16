@@ -336,7 +336,7 @@
     "s3": "Comment venir ?"
   },
   "sol": {
-    "mover": "Déplacez le soleil et voyez la lumière du domaine changer.",
+    "mover": "Déplacez l'horloge et découvrez le domaine du jour à la nuit.",
     "ocaso": "Aujourd'hui, le soleil se couche à {{hora}} sur le domaine.",
     "dorada": "L'heure dorée commence à {{hora}}.",
     "hora": "Heure du jour"
