@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Users, Info, ShieldCheck, Leaf, Wine, Send, Camera, ExternalLink } from 'lucide-react'
 import { api } from '../api'
@@ -9,6 +9,15 @@ const CHEF_IG = 'https://www.instagram.com/privatechefmendoza/'
 
 export function Eventos() {
   const { t } = useTranslation()
+  const fotoRef = useRef(null)
+  const [enVista, setEnVista] = useState(false)
+  useEffect(() => {
+    const el = fotoRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setEnVista(true); o.disconnect() } }, { threshold: 0.35 })
+    o.observe(el)
+    return () => o.disconnect()
+  }, [])
   const [estado, setEstado] = useState('')
   const enviar = async (e) => {
     e.preventDefault()
@@ -27,8 +36,8 @@ export function Eventos() {
         <Wine size={44} strokeWidth={1.2} aria-hidden="true" />
         <h2>{t('eventos.titulo')}</h2>
       </div>
-      <figure className="eventos-foto">
-        <img src={foto('atardecer')} alt="" width="960" height="540" loading="lazy" />
+      <figure ref={fotoRef} className={`eventos-foto${enVista ? ' en-vista' : ''}`}>
+        <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
       </figure>
       <ul className="eventos-datos">
         <li><Users size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.texto')}</p></li>
