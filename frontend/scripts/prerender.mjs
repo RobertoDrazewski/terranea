@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { idiomas, rutaDe, pagina } from '../.ssr/prerender.js'
 
-const sitio = (process.env.URL_PUBLICA || 'https://terraneacasarural.puma-code.com').replace(/\/$/, '')
+const sitio = (process.env.URL_PUBLICA || 'https://terraneacasarural.com.ar').replace(/\/$/, '')
 const dist = new URL('../dist/', import.meta.url)
 const base = readFileSync(new URL('index.html', dist), 'utf8')
 const seguro = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')

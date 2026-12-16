@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci --no-audit
 COPY frontend/ ./
 # Dirección pública: se usa en canonical, hreflang y sitemap
-ARG URL_PUBLICA=https://terraneacasarural.puma-code.com
+ARG URL_PUBLICA=https://terraneacasarural.com.ar
 ENV URL_PUBLICA=$URL_PUBLICA
 RUN npm run build
 

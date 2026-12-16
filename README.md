@@ -15,7 +15,7 @@ Web: http://localhost:3000. Panel: http://localhost:3000/panel
 
 ## Coolify
 - Tipo de despliegue: Dockerfile. Puerto 3000.
-- Dominio: terraneacasarural.puma-code.com
+- Dominio: terraneacasarural.com.ar
 - Almacenamiento persistente montado en `/datos` (base de datos). Sin esto se pierden las reservas en cada despliegue.
 - Variables: las de `.env.example`.
 
