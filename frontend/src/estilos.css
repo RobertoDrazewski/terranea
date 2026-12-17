@@ -624,14 +624,30 @@ input, select, textarea { background: rgb(255 255 255 / .55); border-color: #b9b
 /* Fondos: ninguna sección queda en blanco; tierra y salvia pastel, difuminados */
 :root { --f-tierra: radial-gradient(70% 60% at 12% 8%, #dccfb6, transparent 70%), radial-gradient(60% 55% at 90% 95%, rgb(150 128 90 / .35), transparent 70%), linear-gradient(180deg, #cdbd9f, #bba98a);
   --f-salvia: radial-gradient(70% 60% at 85% 8%, #dfe2c8, transparent 70%), radial-gradient(60% 55% at 8% 95%, rgb(130 142 90 / .35), transparent 70%), linear-gradient(180deg, #c9cfae, #b6bf94); }
-:is(#casa.intro, #nosotros, #ubicacion, #reservar, #contacto, #chef, #consulta-evento) { position: relative; isolation: isolate; --linea: rgb(70 60 40 / .28); color: #2b261c; }
-:is(#casa.intro, #nosotros, #ubicacion, #reservar, #contacto, #chef, #consulta-evento)::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -1; pointer-events: none; }
-:is(#casa.intro, #ubicacion, #contacto, #chef, #consulta-evento)::before { background: var(--f-salvia); }
+:is(#casa.intro, #nosotros, #ubicacion, #reservar, #chef, #consulta-evento) { position: relative; isolation: isolate; --linea: rgb(70 60 40 / .28); color: #2b261c; }
+:is(#casa.intro, #nosotros, #ubicacion, #reservar, #chef, #consulta-evento)::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -1; pointer-events: none; }
+:is(#casa.intro, #ubicacion, #chef, #consulta-evento)::before { background: var(--f-salvia); }
 :is(#nosotros, #reservar)::before { background: var(--f-tierra); }
-:is(#casa.intro, #nosotros, #ubicacion, #reservar, #contacto, #chef, #consulta-evento) :is(p, li, label, h2, h3) { color: #2b261c; }
+:is(#casa.intro, #nosotros, #ubicacion, #reservar, #chef, #consulta-evento) :is(p, li, label, h2, h3) { color: #2b261c; }
 #chef { border-top: 0; }
 .tierra { background: var(--f-tierra); }
 main { overflow-x: clip; }
 #experiencias { padding-bottom: clamp(9rem, 16vw, 13rem); }
 #experiencias .hierba i { height: clamp(150px, 18vw, 260px); }
 #experiencias .hierba i.b { height: clamp(110px, 13vw, 190px); }
+
+/* Quiénes somos: mosaico con las fotos de la finca */
+.nosotros-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; width: 100%; max-width: 40rem; margin: 0 auto; }
+.nosotros-fotos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.nosotros-fotos .ancha { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+@media (min-width: 900px) { .nosotros > .nosotros-fotos { width: calc(100% - 24px); max-width: none; margin: 12px; } }
+
+/* Contacto: fondo de troncos de vid, adaptado del sitio de la finca */
+#contacto { position: relative; isolation: isolate; color: #f3efe6; max-width: none; padding-inline: max(1.25rem, calc((100% - 62rem) / 2)); }
+#contacto::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(18 12 8 / .42), rgb(18 12 8 / .62)), url('./assets/fotos/troncos.webp') center / cover no-repeat; }
+#contacto :is(h2, p, label) { color: #f3efe6; }
+#contacto input, #contacto textarea { background: transparent; color: #fff; border: 0; border-bottom: 1px solid rgb(255 255 255 / .6); border-radius: 0; padding-inline: 0; }
+#contacto input:focus-visible, #contacto textarea:focus-visible { outline: 0; border-bottom-color: #fff; box-shadow: 0 1px 0 #fff; }
+#contacto .boton { background: #eeebe2; color: #26271f; border-color: #eeebe2; }
+#contacto .boton:hover { background: transparent; color: #fff; border-color: #fff; }
+#contacto .error { color: #ffc9b8; }

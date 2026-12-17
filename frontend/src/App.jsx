@@ -16,17 +16,17 @@ import SunsetsPromo from './componentes/SunsetsPromo'
 import { Eventos, EventoTarjeta, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
 
-const servicios = [['habitaciones', BedDouble, 'h-dormitorio'], ['estar', Sofa, 'h-estar'], ['bano', Bath, 'h-bano'], ['cocina', CookingPot, 'h-cocina'], ['comedor', Utensils, 'h-comedor'],
-  ['jardines', Trees, 'v-laguna-lavanda'], ['desayuno', Coffee, 'h-desayuno'], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat, 'h-chef'], ['estacionamiento', Car]]
+const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
+  ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat, 'w-chef'], ['estacionamiento', Car, 'w-estacionamiento']]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
-const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'h-casa']]
+const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'w-noche']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
-const experiencias = [['bodegas', Wine, 'm-giol'], ['gastronomia', Utensils, 'm-asado'], ['vinedo', Grape, 'v-uvas-racimos'], ['aventura', Mountain, 'm-aconcagua'], ['cultura', BookOpen, 'm-bandera'], ['city', Landmark, 'm-fuente']]
-const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol', 'm-bandera']
+const experiencias = [['bodegas', Wine, 'e-bodega'], ['gastronomia', Utensils, 'e-gastro'], ['vinedo', Grape, 'e-vine'], ['aventura', Mountain, 'e-aventura'], ['cultura', BookOpen, 'e-cultura'], ['city', Landmark, 'e-city']]
+const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol']
 
 const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape], ['olivar', 'v-olivar-sendero', Trees], ['frutales', 'v-parra-luz', Apple]]
-const galeriaCasa = ['casa', 'estar', 'comedor', 'cocina', 'dormitorio', 'bano', 'chimenea', 'desayuno', 'bodega', 'noche']
-const galeriaFinca = ['v-laguna-orilla', 'v-vinedo-cielo', 'v-olivar-verano', 'h-casa', 'v-laguna-lavanda', 'v-olivar-claro', 'v-pradera-laguna', 'v-vinedo-alto', 'v-laguna-nubes']
+const galeriaCasa = ['w-estar', 'w-comedor', 'w-cocina', 'w-dormitorio', 'w-sala', 'w-chimenea', 'w-ajedrez', 'w-bano', 'w-desayuno', 'w-vinos']
+const galeriaFinca = ['v-laguna-orilla', 'w-olivos-bici', 'v-vinedo-cielo', 'w-muelle', 'v-olivar-verano', 'w-jardin', 'v-laguna-lavanda', 'w-olivos-paseo', 'v-olivar-claro', 'w-noche', 'v-pradera-laguna', 'v-vinedo-alto', 'v-laguna-nubes']
 const racimos = ['uvas-racimos', 'parra-uvas', 'hoja-roja', 'parra-luz']
 
 const irA = (id) => (e) => {
@@ -113,7 +113,7 @@ export default function App() {
         <section className="franja">
           <p className="palabra" aria-hidden="true">{t('nav.casa')}</p>
           <Carrusel etiqueta={t('nav.casa')} clase="ancho">
-            {galeriaCasa.map((n) => <img key={n} src={foto(`h-${n}`)} alt="" loading="lazy" draggable="false" />)}
+            {galeriaCasa.map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" draggable="false" />)}
           </Carrusel>
         </section>
 
@@ -140,7 +140,10 @@ export default function App() {
         </section>
 
         <section id="nosotros" className="nosotros">
-          <img src={foto('h-anfitriones')} alt="" loading="lazy" />
+          <div className="nosotros-fotos">
+            <img className="ancha" src={foto('h-anfitriones')} alt="" loading="lazy" />
+            {['q-vendimia', 'q-vinedo', 'q-perro', 'q-don'].map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" />)}
+          </div>
           <div className="bloque">
             <h2>{t('nosotros.titulo')}</h2>
             <p>{t('nosotros.p1')}</p>
@@ -251,7 +254,7 @@ export default function App() {
       </main>
 
       <footer className="pie">
-        <img className="pie-foto" src={foto('h-sunset')} alt="" loading="lazy" />
+        <img className="pie-foto" src={foto('w-muelle')} alt="" loading="lazy" />
         <div className="pie-cuerpo">
           <img className="pie-logo" src={logo} alt="Terranea Casa Rural" />
           <address>
