@@ -17,7 +17,7 @@ import { Eventos, EventoTarjeta, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
 
 const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
-  ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat, 'w-chef'], ['estacionamiento', Car, 'w-estacionamiento']]
+  ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi, 'w-wifi'], ['parrilla', Flame, 'w-parrilla'], ['chef', ChefHat, 'w-chef'], ['estacionamiento', Car, 'w-estacionamiento']]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
 const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'w-noche']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
