@@ -16,7 +16,7 @@ export default function SunsetsPromo() {
   return (
     <article id="sunsets" className="duo-tarjeta">
       <figure className="duo-foto">
-        <img src={foto('sunset')} alt={t('sunsets.alt')} width="1152" height="864" loading="lazy" />
+        <img src={foto('sunset')} alt={t('sunsets.alt')} width="1152" height="864" />
         <figcaption className="lanza-cartel">{t('sunsets.proximamente')}</figcaption>
         <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>

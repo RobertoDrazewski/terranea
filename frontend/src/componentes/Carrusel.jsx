@@ -16,6 +16,12 @@ export default function Carrusel({ children, velocidad = 0.55, etiqueta, clase =
     const ojo = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { rootMargin: '80px' })
     ojo.observe(p)
 
+    // Las fotos del carrusel se piden antes de que llegue a la pantalla (o apenas se lo toca):
+    // con carga diferida, al arrastrar rápido o al dar la vuelta quedaban en blanco.
+    const cargar = () => p.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; i.decoding = 'async' })
+    const ojoCarga = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cargar(); ojoCarga.disconnect() } }, { rootMargin: '2000px 0px' })
+    ojoCarga.observe(p)
+
     const paso = (t) => {
       const dt = Math.min(t - ultimo, 50)
       ultimo = t
@@ -41,7 +47,7 @@ export default function Carrusel({ children, velocidad = 0.55, etiqueta, clase =
     // Arrastre con mouse (en pantallas táctiles lo resuelve el navegador)
     let arrastra = false, x0 = 0, s0 = 0
     const baja = (e) => {
-      parar()
+      parar(); cargar()
       if (e.pointerType !== 'mouse') return
       arrastra = true; x0 = e.clientX; s0 = p.scrollLeft
       p.classList.add('arrastrando')
@@ -52,7 +58,7 @@ export default function Carrusel({ children, velocidad = 0.55, etiqueta, clase =
       if (e.pointerType === 'mouse') { arrastra = false; p.classList.remove('arrastrando') }
       seguir(e.pointerType === 'mouse' ? 600 : 2200)
     }
-    const tocaInicio = () => parar()
+    const tocaInicio = () => { parar(); cargar() }
     const tocaFin = () => seguir()
     const rueda = () => { parar(); seguir() }
 
@@ -66,7 +72,7 @@ export default function Carrusel({ children, velocidad = 0.55, etiqueta, clase =
     p.addEventListener('touchend', tocaFin, { passive: true })
     p.addEventListener('wheel', rueda, { passive: true })
     return () => {
-      cancelAnimationFrame(raf); clearTimeout(reanuda); ojo.disconnect()
+      cancelAnimationFrame(raf); clearTimeout(reanuda); ojo.disconnect(); ojoCarga.disconnect()
       p.removeEventListener('pointerenter', entra); p.removeEventListener('pointerleave', sale)
       p.removeEventListener('pointerdown', baja); p.removeEventListener('pointermove', mueve)
       p.removeEventListener('pointerup', suelta); p.removeEventListener('pointercancel', suelta)

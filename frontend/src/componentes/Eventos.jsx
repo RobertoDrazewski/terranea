@@ -12,7 +12,7 @@ export function EventoTarjeta() {
   return (
     <article id="eventos" className="duo-tarjeta">
       <figure className="duo-foto">
-        <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
+        <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" />
         <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>
       <div className="duo-cuerpo">
