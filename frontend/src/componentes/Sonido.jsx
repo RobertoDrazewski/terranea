@@ -16,18 +16,29 @@ export default function Sonido() {
   const llevarA = (destino, alTerminar) => {
     const a = audio.current
     clearInterval(fade.current)
+    let vueltas = 0
     fade.current = setInterval(() => {
+      if (++vueltas > 40) { clearInterval(fade.current); alTerminar?.(); return }
       const v = a.volume + (destino > a.volume ? 0.04 : -0.04)
       a.volume = Math.min(1, Math.max(0, v))
       if (Math.abs(a.volume - destino) < 0.045) { a.volume = destino; clearInterval(fade.current); alTerminar?.() }
     }, 60)
   }
 
+  // En iPhone y varios Android el volumen del <audio> es de solo lectura: el fundido nunca termina y la pausa no llegaba.
+  const volumenEditable = (a) => { const v = a.volume; a.volume = v > 0.5 ? 0.3 : 0.7; const ok = Math.abs(a.volume - v) > 0.05; a.volume = v; return ok }
+
   const alternar = async () => {
     const a = audio.current
     if (!a) return
-    if (suena) { setSuena(false); llevarA(0, () => a.pause()); return }
-    try { a.volume = 0; await a.play(); setSuena(true); llevarA(VOLUMEN) } catch { setSuena(false) }
+    if (suena) {
+      setSuena(false)
+      clearInterval(fade.current)
+      if (volumenEditable(a)) { llevarA(0, () => a.pause()); setTimeout(() => { if (!suenaRef.current) a.pause() }, 1200) }
+      else a.pause()
+      return
+    }
+    try { clearInterval(fade.current); a.volume = 0; await a.play(); setSuena(true); llevarA(VOLUMEN) } catch { setSuena(false) }
   }
 
   useEffect(() => {
