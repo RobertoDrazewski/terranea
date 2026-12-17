@@ -13,7 +13,8 @@
     "sunsets": "Sunsets",
     "eventos": "Eventos",
     "menu": "Menú",
-    "cerrar": "Cerrar menú"
+    "cerrar": "Cerrar menú",
+    "sonido": "Sonido"
   },
   "portada": {
     "titulo": "Desconéctese para conectarse",
@@ -272,7 +273,8 @@
     "total": "Total",
     "titulo": "Terranea Casa Rural, Maipú, Mendoza",
     "requisitoDocumento": "Documento o pasaporte del titular de la reserva.",
-    "requisitoSena": "La reserva se confirma con el pago de la seña."
+    "requisitoSena": "La reserva se confirma con el pago de la seña.",
+    "ilustrativa": "Imagen ilustrativa"
   },
   "pdf": {
     "reserva": "Reserva",
@@ -385,5 +387,10 @@
     "titulo": "Terranea en Instagram",
     "texto": "Síganos para ver la finca en cada estación y los videos de las cenas con el chef.",
     "reel": "Reel próximamente"
+  },
+  "ruta": {
+    "titulo": "La ruta del vino de Maipú",
+    "texto": "Maipú es la cuna de la vitivinicultura mendocina y reúne algunas de las bodegas más antiguas de toda la provincia. La gran mayoría se puede visitar en el día, a pocos minutos de Terranea.",
+    "boton": "Consultar visitas a bodegas"
   }
 }

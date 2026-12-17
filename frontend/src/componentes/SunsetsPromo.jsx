@@ -35,6 +35,7 @@ export default function SunsetsPromo() {
       <figure ref={foto_ref} className={`lanza-foto${enVista ? ' en-vista' : ''}`}>
         <img src={foto('sunset')} alt={t('sunsets.alt')} width="1152" height="864" loading="lazy" />
         <figcaption className="lanza-cartel">{t('sunsets.proximamente')}</figcaption>
+        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>
       <ul className="lanza-datos">
         {items.map(([Icono, clave]) => (

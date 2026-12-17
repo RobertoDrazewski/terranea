@@ -13,7 +13,8 @@
     "sunsets": "선셋",
     "eventos": "이벤트",
     "menu": "메뉴",
-    "cerrar": "메뉴 닫기"
+    "cerrar": "메뉴 닫기",
+    "sonido": "사운드"
   },
   "portada": {
     "titulo": "잠시 끊고, 다시 연결되세요",
@@ -272,7 +273,8 @@
     "total": "합계",
     "titulo": "Terranea Casa Rural, 멘도사 마이푸",
     "requisitoDocumento": "예약자의 신분증 또는 여권.",
-    "requisitoSena": "예약금 결제 시 예약이 확정됩니다."
+    "requisitoSena": "예약금 결제 시 예약이 확정됩니다.",
+    "ilustrativa": "참고 이미지"
   },
   "intro": {
     "titulo": "이야기가 있는 시골집",
@@ -374,5 +376,10 @@
     "titulo": "인스타그램의 테라네아",
     "texto": "계절마다 달라지는 농장과 셰프와 함께한 디너 영상을 만나보세요.",
     "reel": "릴스 곧 공개"
+  },
+  "ruta": {
+    "titulo": "마이푸 와인 루트",
+    "texto": "마이푸는 멘도사 포도주 산업의 요람으로, 주 전체에서 가장 오래된 와이너리들이 모여 있습니다. 대부분 하루 만에 방문할 수 있으며 Terranea에서 몇 분 거리입니다.",
+    "boton": "와이너리 방문 문의"
   }
 }

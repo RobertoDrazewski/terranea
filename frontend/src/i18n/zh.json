@@ -13,7 +13,8 @@
     "sunsets": "日落",
     "eventos": "活动",
     "menu": "菜单",
-    "cerrar": "关闭菜单"
+    "cerrar": "关闭菜单",
+    "sonido": "声音"
   },
   "portada": {
     "titulo": "远离喧嚣，重新连接",
@@ -272,7 +273,8 @@
     "total": "合计",
     "titulo": "Terranea 乡村别墅，门多萨迈普",
     "requisitoDocumento": "预订人的身份证件或护照。",
-    "requisitoSena": "支付订金后预订生效。"
+    "requisitoSena": "支付订金后预订生效。",
+    "ilustrativa": "示意图"
   },
   "intro": {
     "titulo": "一座有故事的乡村别墅",
@@ -374,5 +376,10 @@
     "titulo": "Terranea 的 Instagram",
     "texto": "关注我们，看庄园的四季，以及与主厨共度晚宴的视频。",
     "reel": "视频即将上线"
+  },
+  "ruta": {
+    "titulo": "迈普葡萄酒之路",
+    "texto": "迈普是门多萨葡萄种植与酿酒业的摇篮，拥有全省最古老的一批酒庄。绝大多数酒庄一天之内即可参观，距离 Terranea 只有几分钟路程。",
+    "boton": "咨询酒庄参观"
   }
 }

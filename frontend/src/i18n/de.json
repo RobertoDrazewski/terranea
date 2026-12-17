@@ -13,7 +13,8 @@
     "sunsets": "Sunsets",
     "eventos": "Events",
     "menu": "Menü",
-    "cerrar": "Menü schließen"
+    "cerrar": "Menü schließen",
+    "sonido": "Ton"
   },
   "portada": {
     "titulo": "Abschalten, um anzukommen",
@@ -272,7 +273,8 @@
     "total": "Gesamt",
     "titulo": "Terranea Casa Rural, Maipú, Mendoza",
     "requisitoDocumento": "Ausweis oder Reisepass der buchenden Person.",
-    "requisitoSena": "Die Buchung ist mit Zahlung der Anzahlung bestätigt."
+    "requisitoSena": "Die Buchung ist mit Zahlung der Anzahlung bestätigt.",
+    "ilustrativa": "Symbolbild"
   },
   "pdf": {
     "reserva": "Buchung",
@@ -385,5 +387,10 @@
     "titulo": "Terranea auf Instagram",
     "texto": "Folgen Sie uns, um das Gut zu jeder Jahreszeit und die Videos der Dinner mit dem Koch zu sehen.",
     "reel": "Reel in Kürze"
+  },
+  "ruta": {
+    "titulo": "Die Weinstraße von Maipú",
+    "texto": "Maipú ist die Wiege des Weinbaus in Mendoza und beherbergt einige der ältesten Bodegas der ganzen Provinz. Die allermeisten lassen sich an einem Tag besichtigen, nur wenige Minuten von Terranea entfernt.",
+    "boton": "Bodega-Besuche anfragen"
   }
 }

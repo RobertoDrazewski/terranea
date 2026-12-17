@@ -13,7 +13,8 @@
     "sunsets": "Sunsets",
     "eventos": "Événements",
     "menu": "Menu",
-    "cerrar": "Fermer le menu"
+    "cerrar": "Fermer le menu",
+    "sonido": "Son"
   },
   "portada": {
     "titulo": "Déconnectez pour vous reconnecter",
@@ -272,7 +273,8 @@
     "total": "Total",
     "titulo": "Terranea Casa Rural, Maipú, Mendoza",
     "requisitoDocumento": "Pièce d'identité ou passeport du titulaire de la réservation.",
-    "requisitoSena": "La réservation est confirmée au paiement de l'acompte."
+    "requisitoSena": "La réservation est confirmée au paiement de l'acompte.",
+    "ilustrativa": "Image d'illustration"
   },
   "pdf": {
     "reserva": "Réservation",
@@ -385,5 +387,10 @@
     "titulo": "Terranea sur Instagram",
     "texto": "Suivez-nous pour voir le domaine à chaque saison et les vidéos des dîners avec le chef.",
     "reel": "Reel bientôt disponible"
+  },
+  "ruta": {
+    "titulo": "La route du vin de Maipú",
+    "texto": "Maipú est le berceau de la viticulture de Mendoza et abrite certaines des caves les plus anciennes de toute la province. La grande majorité se visitent dans la journée, à quelques minutes de Terranea.",
+    "boton": "Se renseigner sur les visites de caves"
   }
 }

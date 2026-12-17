@@ -535,3 +535,48 @@ input, select, textarea { background: rgb(255 255 255 / .55); border-color: #b9b
 .nubes i { -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent); }
 .palabra { font-size: clamp(2.4rem, 11.2vw, 8.75rem); overflow-wrap: normal; word-break: normal; }
 @media (min-width: 900px) { .palabra { font-size: clamp(5rem, 9.5vw, 8.75rem); } }
+
+/* Botón de sonido: abajo a la izquierda, apagado de entrada */
+.sonido { position: fixed; left: 1rem; bottom: 1rem; z-index: 30; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgb(238 235 226 / .85); background: rgb(38 39 31 / .72); color: var(--crema); backdrop-filter: blur(8px); cursor: pointer; transition: background .25s, color .25s; }
+.sonido:hover { background: var(--crema); color: var(--oscuro); }
+.sonido.activo::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(238 235 226 / .6); animation: late 2.4s ease-out infinite; pointer-events: none; }
+@keyframes late { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sonido.activo::after { animation: none; } }
+.portada { padding-bottom: 5.5rem; }
+@media (min-width: 900px) { .portada { padding-bottom: 3rem; } }
+
+/* Fondos que imitan la casa: pátina celeste verdosa de los muebles pintados y madera cálida */
+.patina, .madera { position: relative; isolation: isolate; }
+.patina::before, .madera::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.patina { background: linear-gradient(160deg, #a9c1c6 0%, #8fa9b0 55%, #7f9aa2 100%); color: var(--tinta); }
+.patina::before { opacity: .9; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .011' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .46 0 0 0 0 .5 0 0 0 1.5 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .38 0 0 0 0 .4 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"); }
+.madera { background: linear-gradient(180deg, #6f4c3a, #84604b 60%, #6b4a38); color: var(--crema); }
+.madera::before { opacity: .55; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='5' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .17 0 0 0 0 .1 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"); }
+.patina .bloque h2, .patina .bloque p { color: #1b2427; }
+.madera .bloque h2 { color: var(--crema); }
+.deslizable.patina, .deslizable.madera { background-color: transparent; }
+
+.tarjetas.chicas .carril-pista > li { width: min(80vw, 350px); height: clamp(390px, 104vw, 470px); }
+.tarjeta.sin-foto { background: linear-gradient(160deg, #a9c1c6, #8aa5ac); color: #1b2427; }
+.tarjeta.sin-foto::after { display: none; }
+.tarjeta.sin-foto .tarjeta-texto { inset: 0; align-items: flex-start; flex-direction: column; justify-content: flex-end; }
+.tarjeta.sin-foto h3, .tarjeta.sin-foto p, .tarjeta.sin-foto svg { color: #1b2427; }
+.tarjeta.sin-foto svg { width: 44px; height: 44px; margin-bottom: auto; }
+.tarjeta.sin-foto .tarjeta-texto { padding-top: 1.75rem; }
+
+/* El aceite: verde olivo, distinto al oliva del vino */
+.oliva.verde { background: linear-gradient(#56603f, #424b31); }
+
+/* Rótulo de imagen ilustrativa */
+.ilustrativa { position: absolute; right: .6rem; bottom: .6rem; z-index: 2; padding: .2rem .55rem; background: rgb(23 23 21 / .6); color: #fff; font: 500 .72rem/1.4 var(--texto); letter-spacing: .02em; backdrop-filter: blur(4px); }
+.tarjetas .carril-pista > li:has(.alta) { width: calc(clamp(430px, 118vw, 570px) * .4613); }
+
+/* Experiencias: encuadres de las fotos de Mendoza */
+.tarjetas img[src*="m-fuente"] { object-position: 55% 50%; }
+.tarjetas img[src*="m-bandera"] { object-position: 70% 50%; }
+.tarjetas img[src*="m-aconcagua"] { object-position: 45% 50%; }
+.tarjetas img[src*="m-giol"] { object-position: 50% 50%; }
+.deslizable > .carril + .carril, .deslizable > section + .carril { margin-top: 1.5rem; }
+
+.deslizable > .bloque.ruta { padding-top: 2.5rem; padding-bottom: 1rem; }
+.bloque.ruta .boton { display: inline-flex; margin-top: 1.25rem; }

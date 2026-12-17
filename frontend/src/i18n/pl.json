@@ -13,7 +13,8 @@
     "sunsets": "Sunsets",
     "eventos": "Wydarzenia",
     "menu": "Menu",
-    "cerrar": "Zamknij menu"
+    "cerrar": "Zamknij menu",
+    "sonido": "Dźwięk"
   },
   "portada": {
     "titulo": "Odłącz się, by się połączyć",
@@ -272,7 +273,8 @@
     "total": "Razem",
     "titulo": "Terranea Casa Rural, Maipú, Mendoza",
     "requisitoDocumento": "Dowód tożsamości lub paszport osoby rezerwującej.",
-    "requisitoSena": "Rezerwacja jest potwierdzona po wpłaceniu zadatku."
+    "requisitoSena": "Rezerwacja jest potwierdzona po wpłaceniu zadatku.",
+    "ilustrativa": "Ilustracja poglądowa"
   },
   "intro": {
     "titulo": "Wiejski dom z historią",
@@ -374,5 +376,10 @@
     "titulo": "Terranea na Instagramie",
     "texto": "Obserwuj nas, aby zobaczyć farmę o każdej porze roku i filmy z kolacji z szefem kuchni.",
     "reel": "Reel wkrótce"
+  },
+  "ruta": {
+    "titulo": "Szlak wina w Maipú",
+    "texto": "Maipú to kolebka winiarstwa w Mendozie i miejsce, gdzie działają niektóre z najstarszych bodeg w całej prowincji. Zdecydowaną większość można zwiedzić w ciągu jednego dnia, zaledwie kilka minut od Terranea.",
+    "boton": "Zapytaj o zwiedzanie bodeg"
   }
 }

@@ -38,6 +38,7 @@ export function Eventos() {
       </div>
       <figure ref={fotoRef} className={`eventos-foto${enVista ? ' en-vista' : ''}`}>
         <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
+        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>
       <ul className="eventos-datos">
         <li><Users size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.texto')}</p></li>

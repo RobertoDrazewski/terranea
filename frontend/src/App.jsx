@@ -6,26 +6,27 @@ import Chat from './componentes/Chat'
 import Contacto from './componentes/Contacto'
 import { idiomas, rutaDe } from './i18n'
 import { foto, logo } from './fotos'
-import Recorrido from './componentes/Recorrido'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
 import Carrusel from './componentes/Carrusel'
+import Sonido from './componentes/Sonido'
 import { iniciarParalaje } from './paralaje'
 import Sunsets from './componentes/Sunsets'
 import SunsetsPromo from './componentes/SunsetsPromo'
 import { Eventos, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
 
-const servicios = [['habitaciones', BedDouble], ['estar', Sofa], ['bano', Bath], ['cocina', CookingPot], ['comedor', Utensils],
-  ['jardines', Trees], ['desayuno', Coffee], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat], ['estacionamiento', Car]]
+const servicios = [['habitaciones', BedDouble, 'h-dormitorio'], ['estar', Sofa, 'h-estar'], ['bano', Bath, 'h-bano'], ['cocina', CookingPot, 'h-cocina'], ['comedor', Utensils, 'h-comedor'],
+  ['jardines', Trees, 'v-laguna-lavanda'], ['desayuno', Coffee, 'h-desayuno'], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat, 'h-chef'], ['estacionamiento', Car]]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
-const ecologia = [['energia', Sun], ['riego', Droplets], ['agua', Droplet], ['huerta', Sprout], ['aceite', Leaf], ['casa', House]]
+const ecologia = [['energia', Sun, 'v-vinedo-cielo'], ['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'h-casa']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
-const experiencias = [['bodegas', Wine], ['gastronomia', Utensils], ['vinedo', Grape], ['aventura', Mountain], ['cultura', BookOpen], ['city', Landmark]]
+const experiencias = [['bodegas', Wine, 'm-giol'], ['gastronomia', Utensils, 'm-asado'], ['vinedo', Grape, 'v-uvas-racimos'], ['aventura', Mountain, 'm-aconcagua'], ['cultura', BookOpen, 'm-bandera'], ['city', Landmark, 'm-fuente']]
+const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol', 'm-bandera']
 
-const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape], ['olivar', 'v-olivar-sendero', Trees], ['frutales', 'h-desayuno', Apple]]
+const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape], ['olivar', 'v-olivar-sendero', Trees], ['frutales', 'v-parra-luz', Apple]]
 const galeriaCasa = ['casa', 'estar', 'comedor', 'cocina', 'dormitorio', 'bano', 'chimenea', 'desayuno', 'bodega', 'noche']
-const galeriaFinca = ['v-laguna-orilla', 'v-vinedo-cielo', 'v-olivar-verano', 'h-sunset', 'v-laguna-lavanda', 'v-olivar-claro', 'h-eventos', 'v-pradera-laguna', 'h-espejo', 'h-uvas']
+const galeriaFinca = ['v-laguna-orilla', 'v-vinedo-cielo', 'v-olivar-verano', 'h-casa', 'v-laguna-lavanda', 'v-olivar-claro', 'v-pradera-laguna', 'v-vinedo-alto', 'v-laguna-nubes']
 const racimos = ['uvas-racimos', 'parra-uvas', 'hoja-roja', 'parra-luz']
 
 const irA = (id) => (e) => {
@@ -94,7 +95,7 @@ export default function App() {
           <span />
         </div>
         <nav className="menu-enlaces">
-          {['recorrido', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
+          {['casa', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
           <Enlace a="reservar" className="menu-reservar">{t('nav.reservar')}</Enlace>
         </nav>
         <div className="menu-pie">{idioma()}</div>
@@ -115,8 +116,6 @@ export default function App() {
             {galeriaCasa.map((n) => <img key={n} src={foto(`h-${n}`)} alt="" loading="lazy" draggable="false" />)}
           </Carrusel>
         </section>
-
-        <Recorrido />
 
         {sitio?.promo && <aside className="promo"><Star size={24} /><div><strong>{sitio.promo.titulo}</strong><p>{sitio.promo.texto}</p></div></aside>}
 
@@ -149,20 +148,26 @@ export default function App() {
           </div>
         </section>
 
-        <section id="eco" className="deslizable">
+        <section id="eco" className="deslizable patina">
           <div className="bloque"><h2>{t('eco.titulo')}</h2><p>{t('eco.texto')}</p></div>
-          <Carrusel etiqueta={t('eco.titulo')} clase="fichas" velocidad={0.35}>
-            {ecologia.map(([k, Icono]) => (
-              <div className="ficha" key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></div>
+          <Carrusel etiqueta={t('eco.titulo')} clase="tarjetas chicas" velocidad={0.35}>
+            {ecologia.map(([k, Icono, img]) => (
+              <article className="tarjeta" key={k}>
+                <img src={foto(img)} alt="" loading="lazy" draggable="false" />
+                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></div>
+              </article>
             ))}
           </Carrusel>
         </section>
 
-        <section id="servicios" className="deslizable claro">
+        <section id="servicios" className="deslizable madera">
           <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
-          <Carrusel etiqueta={t('servicios.titulo')} clase="fichas" velocidad={0.35}>
-            {servicios.map(([k, Icono]) => (
-              <div className="ficha" key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></div>
+          <Carrusel etiqueta={t('servicios.titulo')} clase="tarjetas chicas" velocidad={0.35}>
+            {servicios.map(([k, Icono, img]) => (
+              <article className={`tarjeta${img ? '' : ' sin-foto'}`} key={k}>
+                {img && <img src={foto(img)} alt="" loading="lazy" draggable="false" />}
+                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></div>
+              </article>
             ))}
           </Carrusel>
         </section>
@@ -191,14 +196,36 @@ export default function App() {
           </Carrusel>
         </section>
 
+        <section id="aceite" className="vino oliva verde">
+          <div className="nubes" aria-hidden="true"><i data-deriva="0.08" /></div>
+          <div className="vino-texto">
+            <h2>{t('eco.aceite.nombre')}</h2>
+            <p>{t('eco.aceite.texto')}</p>
+          </div>
+          <Carrusel etiqueta={t('eco.aceite.nombre')} clase="tarjetas" velocidad={0.4}>
+            <article className="tarjeta"><img src={foto('v-olivar-sendero')} alt="" loading="lazy" draggable="false" /></article>
+            <article className="tarjeta alta"><img src={foto('aceite-2')} alt={t('eco.aceite.nombre')} loading="lazy" draggable="false" /></article>
+            <article className="tarjeta"><img src={foto('v-olivar-verano')} alt="" loading="lazy" draggable="false" /></article>
+            <article className="tarjeta alta"><img src={foto('aceite-3')} alt={t('eco.aceite.nombre')} loading="lazy" draggable="false" /></article>
+            <article className="tarjeta"><img src={foto('v-olivar-claro')} alt="" loading="lazy" draggable="false" /></article>
+          </Carrusel>
+        </section>
+
         <section className="deslizable">
           <p className="palabra" aria-hidden="true">{t('nav.experiencias')}</p>
           <div className="bloque"><h2>{t('lista.titulo')}</h2><p>{t('lista.texto')}</p></div>
-          <Carrusel etiqueta={t('lista.titulo')} clase="fichas" velocidad={0.35}>
-            {experiencias.map(([k, Icono]) => (
-              <div className="ficha" key={k}><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`lista.${k}`)}</h3><p>{t(`listaDesc.${k}`)}</p></div></div>
+          <Carrusel etiqueta={t('lista.titulo')} clase="tarjetas chicas" velocidad={0.35}>
+            {experiencias.map(([k, Icono, img]) => (
+              <article className={`tarjeta${img ? '' : ' sin-foto'}`} key={k}>
+                {img && <img src={foto(img)} alt="" loading="lazy" draggable="false" />}
+                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`lista.${k}`)}</h3><p>{t(`listaDesc.${k}`)}</p></div></div>
+              </article>
             ))}
           </Carrusel>
+          <Carrusel etiqueta={t('lista.titulo')} clase="ancho">
+            {galeriaMendoza.map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" draggable="false" />)}
+          </Carrusel>
+          <div className="bloque ruta"><h2>{t('ruta.titulo')}</h2><p>{t('ruta.texto')}</p><a className="boton" href="#contacto">{t('ruta.boton')}</a></div>
         </section>
 
         <section id="ubicacion" className="bloque ubicacion">
@@ -227,7 +254,7 @@ export default function App() {
             <p><Mail size={16} aria-hidden="true" /><a href="mailto:info@terraneacasarural.com">info@terraneacasarural.com</a></p>
           </address>
           <nav className="pie-enlaces" aria-label="Terranea">
-            {['recorrido', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
+            {['casa', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
           </nav>
           <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a></p>
         </div>
@@ -236,6 +263,7 @@ export default function App() {
           <p className="firma">Powered by <a href="https://puma-code.com" target="_blank" rel="noreferrer">Puma Code</a></p>
         </div>
       </footer>
+      <Sonido />
       <Chat />
     </>
   )
