@@ -441,3 +441,97 @@ input, select, textarea { background: rgb(255 255 255 / .55); border-color: #b9b
 .sol .reloj { font: 300 2.4rem/1 var(--titulo); }
 @media (min-width: 900px) { .portada { grid-template-columns: 1fr; padding: 0 3rem 3rem; gap: 1rem; } .sol { justify-self: center; } }
 @media (max-width: 520px) { .menu-cabeza .menu-abrir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* ===== Identidad v4: franjas de ancho completo, tarjetas deslizables, palabras grandes y nubes ===== */
+.palabra { font: 600 clamp(3.4rem, 15.5vw, 8.75rem)/.92 var(--texto); letter-spacing: -.045em; text-transform: uppercase; color: var(--hondo); padding-inline: 1.25rem; max-width: 76rem; margin-inline: auto; overflow-wrap: anywhere; user-select: none; }
+.franja { padding: clamp(2.5rem, 7vw, 5rem) 0; overflow: hidden; }
+.franja .palabra { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+
+.carril { overflow: hidden; }
+.carril-pista { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline-offset: -3px; }
+.carril-pista::-webkit-scrollbar { display: none; }
+.carril-pista.arrastrando { cursor: grabbing; user-select: none; }
+.carril-pista > li { flex: none; }
+.carril img { display: block; user-select: none; -webkit-user-drag: none; }
+
+.ancho .carril-pista > li { height: clamp(290px, 64vw, 600px); margin-right: 4px; }
+.ancho img { height: 100%; width: auto; max-width: none; object-fit: cover; outline: 0; margin: 0; }
+
+.tarjetas .carril-pista > li { width: min(82vw, 440px); height: clamp(430px, 118vw, 570px); margin-right: 20px; }
+.tarjetas .carril-pista > li:first-child { margin-left: 1.25rem; }
+.tarjeta { position: relative; display: block; height: 100%; overflow: hidden; background: var(--oscuro); color: #fff; padding: 0; max-width: none; }
+.tarjeta img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; outline: 0; margin: 0; border-radius: 0; }
+.tarjeta:has(.tarjeta-texto)::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(20 20 14 / .86)); pointer-events: none; }
+.tarjeta-texto { position: absolute; inset: auto 0 0; z-index: 1; display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem; }
+.tarjeta-texto > svg { flex: none; margin-top: .25rem; color: var(--claro-oliva); }
+.tarjeta h3 { color: #fff; font-weight: 300; font-size: 1.55rem; margin-bottom: .35rem; }
+.tarjeta p { color: rgb(255 255 255 / .92); font-size: .95rem; line-height: 1.55; }
+
+.oliva { position: relative; overflow: hidden; background: linear-gradient(var(--hondo), #4c4c3d); color: var(--crema); padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem); }
+.oliva .palabra { position: relative; z-index: 1; color: var(--crema); margin-bottom: 1.5rem; }
+.oliva h2, .oliva h3 { color: var(--crema); }
+.oliva p { color: rgb(238 235 226 / .9); }
+.oliva .bloque, .oliva .vino-texto { position: relative; z-index: 1; padding-top: 0; padding-bottom: 2.5rem; }
+.oliva .carril { position: relative; z-index: 1; }
+.nubes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.nubes i { position: absolute; left: -30%; top: -6%; width: 160%; height: 52%; background: url('./assets/fotos/nubes.webp') center / cover no-repeat; opacity: .32; will-change: transform; }
+.nubes i.b { top: auto; bottom: -8%; opacity: .24; transform: scaleX(-1); }
+
+.finca > .bloque { max-width: 76rem; text-align: left; padding-inline: 1.25rem; }
+.finca > .bloque > p { max-width: 38rem; }
+.finca .tarjeta { grid-template-columns: none; padding: 0; margin: 0; max-width: none; gap: 0; }
+.finca .tarjeta:nth-of-type(even) img { order: 0; }
+
+.vino { display: block; text-align: left; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem); }
+.vino-texto { max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+.vino-texto > * { max-width: 40rem; }
+.vino-texto p + p { margin-top: .75rem; }
+@media (min-width: 900px) { .vino { display: block; } .vino-texto { padding-inline: 1.25rem; } }
+
+.deslizable { padding: clamp(3.5rem, 8vw, 6rem) 0; overflow: hidden; }
+.deslizable.claro { background: var(--bruma); }
+.deslizable > .palabra { margin-bottom: 1.25rem; }
+.deslizable > .bloque { padding-top: 0; padding-bottom: 2rem; max-width: 76rem; }
+.fichas .carril-pista > li { width: min(80vw, 340px); margin-right: 16px; align-self: stretch; }
+.fichas .carril-pista > li:first-child { margin-left: 1.25rem; }
+.ficha { display: flex; gap: 1rem; align-items: flex-start; height: 100%; padding: 1.5rem; border: 1px solid var(--linea); background: rgb(255 255 255 / .5); }
+.ficha > svg { flex: none; color: var(--turquesa); margin-top: .15rem; }
+.ficha h3 { margin-bottom: .35rem; }
+.ficha p { font-size: .98rem; }
+
+.nosotros > img { outline: 0; margin: 0 auto; }
+.ubicacion iframe { outline: 0; margin: 0; }
+@media (min-width: 900px) {
+  .tarjetas .carril-pista > li:first-child { margin-left: max(1.25rem, calc((100vw - 76rem) / 2)); }
+  .fichas .carril-pista > li:first-child { margin-left: max(1.25rem, calc((100vw - 76rem) / 2)); }
+  .nosotros > img { width: 100%; margin: 0; }
+}
+
+/* Pie: foto de la finca al atardecer con un velo color vino */
+.pie { position: relative; isolation: isolate; overflow: hidden; margin: 0; padding: clamp(4rem, 9vw, 7rem) 1.25rem 1.5rem; color: rgb(244 238 228 / .92); text-align: left; background: #2b1a1d; }
+.pie-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(.55) contrast(1.05); }
+.pie::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(62 26 36 / .9), rgb(33 22 22 / .94)); }
+.pie-cuerpo { display: grid; gap: 2.25rem; max-width: 76rem; margin: 0 auto; padding-bottom: 2.5rem; border-bottom: 1px solid rgb(244 238 228 / .25); }
+.pie-logo { width: 150px; height: auto; filter: brightness(0) invert(1); opacity: .95; margin: 0; }
+.pie address { font-style: normal; display: grid; gap: .55rem; }
+.pie address p { display: flex; align-items: center; gap: .6rem; }
+.pie a { color: inherit; text-decoration: none; }
+.pie a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.pie-enlaces { display: grid; gap: .5rem; font-weight: 600; }
+.pie .redes { justify-content: flex-start; margin: 0; }
+.pie .redes a { border-color: rgb(244 238 228 / .6); color: #fff; }
+.pie .redes a:hover { background: #fff; color: #3e1a24; }
+.pie-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; max-width: 76rem; margin: 1.25rem auto 0; font-size: .9rem; }
+.pie .acceso { margin: 0; border-color: rgb(244 238 228 / .5); }
+.pie .firma { margin: 0; padding: 0; border: 0; }
+@media (min-width: 900px) { .pie-cuerpo { grid-template-columns: auto 1.3fr 1fr auto; align-items: start; gap: 3.5rem; } .pie-enlaces { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .nubes i { transform: none !important; } .carril-pista { scroll-behavior: auto; } }
+.finca article.tarjeta, .finca .tarjeta { display: block; padding: 0; margin: 0; max-width: none; }
+.finca .tarjeta img, .vino .tarjeta img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; outline: 0; margin: 0; justify-self: auto; }
+.vino .tarjeta img { border-radius: 0; }
+.vino > div { max-width: none; }
+.vino > .vino-texto { max-width: 76rem; }
+.vino { justify-items: stretch; }
+.nubes i { -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 68%, transparent); }
+.palabra { font-size: clamp(2.4rem, 11.2vw, 8.75rem); overflow-wrap: normal; word-break: normal; }
+@media (min-width: 900px) { .palabra { font-size: clamp(5rem, 9.5vw, 8.75rem); } }

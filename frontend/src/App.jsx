@@ -9,6 +9,8 @@ import { foto, logo } from './fotos'
 import Recorrido from './componentes/Recorrido'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
+import Carrusel from './componentes/Carrusel'
+import { iniciarParalaje } from './paralaje'
 import Sunsets from './componentes/Sunsets'
 import SunsetsPromo from './componentes/SunsetsPromo'
 import { Eventos, ChefPrivado } from './componentes/Eventos'
@@ -21,7 +23,10 @@ const ecologia = [['energia', Sun], ['riego', Droplets], ['agua', Droplet], ['hu
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
 const experiencias = [['bodegas', Wine], ['gastronomia', Utensils], ['vinedo', Grape], ['aventura', Mountain], ['cultura', BookOpen], ['city', Landmark]]
 
-const partes = [['laguna', 'laguna', Waves], ['vinedos', 'vinedo', Grape], ['olivar', 'olivar', Trees], ['frutales', 'desayuno', Apple]]
+const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape], ['olivar', 'v-olivar-sendero', Trees], ['frutales', 'h-desayuno', Apple]]
+const galeriaCasa = ['casa', 'estar', 'comedor', 'cocina', 'dormitorio', 'bano', 'chimenea', 'desayuno', 'bodega', 'noche']
+const galeriaFinca = ['v-laguna-orilla', 'v-vinedo-cielo', 'v-olivar-verano', 'h-sunset', 'v-laguna-lavanda', 'v-olivar-claro', 'h-eventos', 'v-pradera-laguna', 'h-espejo', 'h-uvas']
+const racimos = ['uvas-racimos', 'parra-uvas', 'hoja-roja', 'parra-luz']
 
 const irA = (id) => (e) => {
   e.preventDefault()
@@ -53,6 +58,7 @@ export default function App() {
   cerrarMenu = () => { document.body.style.overflow = ''; setMenu(false) }
   const [sitio, setSitio] = useState(null)
   useEffect(() => { document.title = `${t('extra.titulo')} | ${t('portada.titulo')}` }, [t])
+  useEffect(() => iniciarParalaje(), [])
   useEffect(() => { api('/sitio').then(setSitio).catch(() => {}) }, [])
   const idioma = () => (
     <label className="idiomas">
@@ -103,32 +109,39 @@ export default function App() {
           <p>{t('intro.p2')}</p>
         </section>
 
+        <section className="franja">
+          <p className="palabra" aria-hidden="true">{t('nav.casa')}</p>
+          <Carrusel etiqueta={t('nav.casa')} clase="ancho">
+            {galeriaCasa.map((n) => <img key={n} src={foto(`h-${n}`)} alt="" loading="lazy" draggable="false" />)}
+          </Carrusel>
+        </section>
+
         <Recorrido />
 
         {sitio?.promo && <aside className="promo"><Star size={24} /><div><strong>{sitio.promo.titulo}</strong><p>{sitio.promo.texto}</p></div></aside>}
 
-        <section id="finca" className="finca">
+        <section id="finca" className="finca oliva">
+          <div className="nubes" aria-hidden="true"><i data-deriva="0.12" /><i data-deriva="-0.07" className="b" /></div>
+          <p className="palabra" aria-hidden="true">{t('nav.finca')}</p>
           <div className="bloque"><h2>{t('finca.titulo')}</h2><p>{t('finca.texto')}</p></div>
-          {partes.map(([k, img, Icono]) => (
-            <article key={k}>
-              <img src={foto(img)} alt="" loading="lazy" />
-              <div className="parte"><Icono size={34} strokeWidth={1.3} /><div><h3>{t(`finca.${k}.nombre`)}</h3><p>{t(`finca.${k}.texto`)}</p><p>{t(`finca.${k}.detalle`)}</p></div></div>
-            </article>
-          ))}
+          <Carrusel etiqueta={t('finca.titulo')} clase="tarjetas" velocidad={0.4}>
+            {partes.map(([k, img, Icono]) => (
+              <article className="tarjeta" key={k}>
+                <img src={foto(img)} alt="" loading="lazy" draggable="false" />
+                <div className="tarjeta-texto"><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`finca.${k}.nombre`)}</h3><p>{t(`finca.${k}.texto`)}</p></div></div>
+              </article>
+            ))}
+          </Carrusel>
         </section>
 
-        <section id="eco" className="bloque eco">
-          <h2>{t('eco.titulo')}</h2>
-          <p>{t('eco.texto')}</p>
-          <ul className="comodidades">
-            {ecologia.map(([k, Icono]) => (
-              <li key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></li>
-            ))}
-          </ul>
+        <section className="franja">
+          <Carrusel etiqueta={t('finca.titulo')} clase="ancho" velocidad={0.7}>
+            {galeriaFinca.map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" draggable="false" />)}
+          </Carrusel>
         </section>
 
         <section id="nosotros" className="nosotros">
-          <img src={foto('anfitriones')} alt="" loading="lazy" />
+          <img src={foto('h-anfitriones')} alt="" loading="lazy" />
           <div className="bloque">
             <h2>{t('nosotros.titulo')}</h2>
             <p>{t('nosotros.p1')}</p>
@@ -136,13 +149,22 @@ export default function App() {
           </div>
         </section>
 
-        <section id="servicios" className="bloque">
-          <h2>{t('servicios.titulo')}</h2>
-          <ul className="comodidades">
-            {servicios.map(([k, Icono]) => (
-              <li key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></li>
+        <section id="eco" className="deslizable">
+          <div className="bloque"><h2>{t('eco.titulo')}</h2><p>{t('eco.texto')}</p></div>
+          <Carrusel etiqueta={t('eco.titulo')} clase="fichas" velocidad={0.35}>
+            {ecologia.map(([k, Icono]) => (
+              <div className="ficha" key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></div>
             ))}
-          </ul>
+          </Carrusel>
+        </section>
+
+        <section id="servicios" className="deslizable claro">
+          <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
+          <Carrusel etiqueta={t('servicios.titulo')} clase="fichas" velocidad={0.35}>
+            {servicios.map(([k, Icono]) => (
+              <div className="ficha" key={k}><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></div>
+            ))}
+          </Carrusel>
         </section>
 
         <SunsetsPromo />
@@ -150,33 +172,33 @@ export default function App() {
         <Eventos />
         <ChefPrivado />
 
-        <section className="proceso">
-          <h2>{t('proceso.titulo')}</h2>
-          <ol>
-            {proceso.map(([k, Icono]) => (
-              <li key={k}>
-                <img src={foto(`proc-${k}`)} alt={t(`proceso.${k}.nombre`)} loading="lazy" />
-                <div><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`proceso.${k}.nombre`)}</h3><p>{t(`proceso.${k}.texto`)}</p></div></div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="vino" className="vino">
-          <img src={foto('vino')} alt="" loading="lazy" />
-          <div>
+        <section id="vino" className="vino oliva">
+          <div className="nubes" aria-hidden="true"><i data-deriva="-0.1" /><i data-deriva="0.06" className="b" /></div>
+          <div className="vino-texto">
             <h2>{t('vino.titulo')}</h2>
             <p>{t('vino.texto')}</p>
             <p>{t('vino.detalle')}</p>
           </div>
+          <Carrusel etiqueta={t('proceso.titulo')} clase="tarjetas" velocidad={0.4}>
+            <article className="tarjeta"><img src={foto('h-vino')} alt="" loading="lazy" draggable="false" /></article>
+            {proceso.map(([k, Icono]) => (
+              <article className="tarjeta" key={k}>
+                <img src={foto(`h-proc-${k}`)} alt={t(`proceso.${k}.nombre`)} loading="lazy" draggable="false" />
+                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`proceso.${k}.nombre`)}</h3><p>{t(`proceso.${k}.texto`)}</p></div></div>
+              </article>
+            ))}
+            {racimos.map((n) => <article className="tarjeta" key={n}><img src={foto(`v-${n}`)} alt="" loading="lazy" draggable="false" /></article>)}
+          </Carrusel>
         </section>
 
-        <section className="bloque">
-          <h2>{t('lista.titulo')}</h2>
-          <p>{t('lista.texto')}</p>
-          <ul className="comodidades cortas">
-            {experiencias.map(([k, Icono]) => <li key={k}><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`lista.${k}`)}</h3><p>{t(`listaDesc.${k}`)}</p></div></li>)}
-          </ul>
+        <section className="deslizable">
+          <p className="palabra" aria-hidden="true">{t('nav.experiencias')}</p>
+          <div className="bloque"><h2>{t('lista.titulo')}</h2><p>{t('lista.texto')}</p></div>
+          <Carrusel etiqueta={t('lista.titulo')} clase="fichas" velocidad={0.35}>
+            {experiencias.map(([k, Icono]) => (
+              <div className="ficha" key={k}><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`lista.${k}`)}</h3><p>{t(`listaDesc.${k}`)}</p></div></div>
+            ))}
+          </Carrusel>
         </section>
 
         <section id="ubicacion" className="bloque ubicacion">
@@ -194,17 +216,25 @@ export default function App() {
         <Contacto />
       </main>
 
-      <footer>
-        <img src={logo} alt="Terranea Casa Rural" />
-        <p>Espejo 5683, Russell, Maipú, Mendoza</p>
-        <ul>
-          <li><Phone size={18} /><a href="tel:+5492615708475">+54 9 261 5708475</a></li>
-          <li><Phone size={18} /><a href="tel:+5492615023320">+54 9 261 5023320</a></li>
-          <li><Mail size={18} /><a href="mailto:info@terraneacasarural.com">info@terraneacasarural.com</a></li>
-        </ul>
-        <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a></p>
-        <a className="acceso" href="/panel"><Lock size={16} />{t('nav.admin')}</a>
-        <p className="firma">Powered by <a href="https://puma-code.com" target="_blank" rel="noreferrer">Puma Code</a></p>
+      <footer className="pie">
+        <img className="pie-foto" src={foto('h-sunset')} alt="" loading="lazy" />
+        <div className="pie-cuerpo">
+          <img className="pie-logo" src={logo} alt="Terranea Casa Rural" />
+          <address>
+            <p>Espejo 5683, Russell, Maipú, Mendoza</p>
+            <p><Phone size={16} aria-hidden="true" /><a href="tel:+5492615708475">+54 9 261 5708475</a></p>
+            <p><Phone size={16} aria-hidden="true" /><a href="tel:+5492615023320">+54 9 261 5023320</a></p>
+            <p><Mail size={16} aria-hidden="true" /><a href="mailto:info@terraneacasarural.com">info@terraneacasarural.com</a></p>
+          </address>
+          <nav className="pie-enlaces" aria-label="Terranea">
+            {['recorrido', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
+          </nav>
+          <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a></p>
+        </div>
+        <div className="pie-base">
+          <a className="acceso" href="/panel"><Lock size={16} />{t('nav.admin')}</a>
+          <p className="firma">Powered by <a href="https://puma-code.com" target="_blank" rel="noreferrer">Puma Code</a></p>
+        </div>
       </footer>
       <Chat />
     </>
