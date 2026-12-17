@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Menu as IconoMenu, X, Lock, Globe, Sun, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
+import { Menu as IconoMenu, X, Lock, Globe, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import Chat from './componentes/Chat'
@@ -13,13 +13,13 @@ import Sonido from './componentes/Sonido'
 import { iniciarParalaje } from './paralaje'
 import Sunsets from './componentes/Sunsets'
 import SunsetsPromo from './componentes/SunsetsPromo'
-import { Eventos, ChefPrivado } from './componentes/Eventos'
+import { Eventos, EventoTarjeta, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
 
 const servicios = [['habitaciones', BedDouble, 'h-dormitorio'], ['estar', Sofa, 'h-estar'], ['bano', Bath, 'h-bano'], ['cocina', CookingPot, 'h-cocina'], ['comedor', Utensils, 'h-comedor'],
   ['jardines', Trees, 'v-laguna-lavanda'], ['desayuno', Coffee, 'h-desayuno'], ['wifi', Wifi], ['parrilla', Flame], ['chef', ChefHat, 'h-chef'], ['estacionamiento', Car]]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
-const ecologia = [['energia', Sun, 'v-vinedo-cielo'], ['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'h-casa']]
+const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'h-casa']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
 const experiencias = [['bodegas', Wine, 'm-giol'], ['gastronomia', Utensils, 'm-asado'], ['vinedo', Grape, 'v-uvas-racimos'], ['aventura', Mountain, 'm-aconcagua'], ['cultura', BookOpen, 'm-bandera'], ['city', Landmark, 'm-fuente']]
 const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol', 'm-bandera']
@@ -160,7 +160,8 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section id="servicios" className="deslizable madera">
+        <section id="servicios" className="deslizable tierra">
+          <div className="hierba" aria-hidden="true"><i data-deriva="0.05" /><i data-deriva="-0.09" className="b" /></div>
           <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
           <Carrusel etiqueta={t('servicios.titulo')} clase="tarjetas chicas" velocidad={0.35}>
             {servicios.map(([k, Icono, img]) => (
@@ -172,7 +173,12 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <SunsetsPromo />
+        <section className="duo">
+          <div className="duo-pista">
+            <SunsetsPromo />
+            <EventoTarjeta />
+          </div>
+        </section>
         <Sunsets />
         <Eventos />
         <ChefPrivado />
@@ -211,7 +217,8 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section className="deslizable">
+        <section id="experiencias" className="deslizable tierra">
+          <div className="hierba" aria-hidden="true"><i data-deriva="-0.06" /><i data-deriva="0.08" className="b" /></div>
           <p className="palabra" aria-hidden="true">{t('nav.experiencias')}</p>
           <div className="bloque"><h2>{t('lista.titulo')}</h2><p>{t('lista.texto')}</p></div>
           <Carrusel etiqueta={t('lista.titulo')} clase="tarjetas chicas" velocidad={0.35}>

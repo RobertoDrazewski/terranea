@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "Das Gut, Stück für Stück",
-    "texto": "Sechs Hektar in Russell, mit automatischer Bewässerung und Solarmodulen.",
+    "texto": "Sechs Hektar in Russell, mit automatischer Bewässerung.",
     "laguna": {
       "nombre": "Die Lagune",
       "texto": "Eine Wasserfläche mit eigenem Steg, umgeben von Pappeln und Weiden.",
@@ -303,10 +303,6 @@
   "eco": {
     "titulo": "Ein ökologisches Gut",
     "texto": "Ihr Aufenthalt soll im Einklang mit dem Land stehen: Wir nutzen die Sonne, achten auf das Wasser und servieren, was das Gut hervorbringt.",
-    "energia": {
-      "nombre": "Solarenergie",
-      "texto": "Auf dem Gut installierte Solarmodule."
-    },
     "riego": {
       "nombre": "Automatische Bewässerung",
       "texto": "Das Wasser erreicht jeden Bereich zur richtigen Zeit und in der richtigen Menge."

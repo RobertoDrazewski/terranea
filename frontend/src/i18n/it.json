@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "La tenuta, parte per parte",
-    "texto": "Sei ettari a Russell, con irrigazione automatica e pannelli solari.",
+    "texto": "Sei ettari a Russell, con irrigazione automatica.",
     "laguna": {
       "nombre": "La laguna",
       "texto": "Uno specchio d'acqua con pontile proprio, tra pioppi e salici.",
@@ -303,10 +303,6 @@
   "eco": {
     "titulo": "Una tenuta ecologica",
     "texto": "Vogliamo che il soggiorno conviva con la terra: usiamo il sole, curiamo l'acqua e portiamo in tavola ciò che la tenuta produce.",
-    "energia": {
-      "nombre": "Energia solare",
-      "texto": "Pannelli solari installati nella tenuta."
-    },
     "riego": {
       "nombre": "Irrigazione automatica",
       "texto": "L'acqua arriva a ogni settore quando e quanto serve."

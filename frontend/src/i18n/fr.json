@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "Le domaine, pas à pas",
-    "texto": "Six hectares à Russell, avec irrigation automatique et panneaux solaires.",
+    "texto": "Six hectares à Russell, avec irrigation automatique.",
     "laguna": {
       "nombre": "La lagune",
       "texto": "Un plan d'eau avec son ponton, entouré de peupliers et de saules.",
@@ -303,10 +303,6 @@
   "eco": {
     "titulo": "Un domaine écologique",
     "texto": "Nous voulons que le séjour vive avec la terre : nous utilisons le soleil, préservons l'eau et servons ce que le domaine produit.",
-    "energia": {
-      "nombre": "Énergie solaire",
-      "texto": "Des panneaux solaires installés sur le domaine."
-    },
     "riego": {
       "nombre": "Irrigation automatique",
       "texto": "L'eau arrive à chaque parcelle au bon moment et en bonne quantité."

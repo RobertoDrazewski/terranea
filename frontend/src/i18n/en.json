@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "The estate, part by part",
-    "texto": "Six hectares in Russell, with automatic irrigation and solar panels.",
+    "texto": "Six hectares in Russell, with automatic irrigation.",
     "laguna": {
       "nombre": "The lagoon",
       "texto": "A water mirror with its own pier, among poplars and willows.",
@@ -302,11 +302,7 @@
   },
   "eco": {
     "titulo": "An ecological farm",
-    "texto": "We want your stay to live alongside the land: we use the sun, look after water and serve what the estate produces.",
-    "energia": {
-      "nombre": "Solar energy",
-      "texto": "Solar panels installed on the estate."
-    },
+    "texto": "We want your stay to live alongside the land: we look after water and serve what the estate produces.",
     "riego": {
       "nombre": "Automatic irrigation",
       "texto": "Water reaches each area when and as much as it needs."

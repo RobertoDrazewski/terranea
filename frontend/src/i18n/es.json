@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "La finca, por partes",
-    "texto": "Seis hectáreas en Russell, con riego automático y paneles solares.",
+    "texto": "Seis hectáreas en Russell, con riego automático.",
     "laguna": {
       "nombre": "La laguna",
       "texto": "Un espejo de agua con muelle propio, rodeado de álamos y sauces.",
@@ -302,11 +302,7 @@
   },
   "eco": {
     "titulo": "Una finca ecológica",
-    "texto": "Buscamos que la estadía conviva con la tierra: aprovechamos el sol, cuidamos el agua y ponemos en la mesa lo que la finca produce.",
-    "energia": {
-      "nombre": "Energía solar",
-      "texto": "Paneles solares instalados en la finca."
-    },
+    "texto": "Buscamos que la estadía conviva con la tierra: cuidamos el agua y ponemos en la mesa lo que la finca produce.",
     "riego": {
       "nombre": "Riego automático",
       "texto": "El agua llega a cada sector en el momento y la medida que necesita."

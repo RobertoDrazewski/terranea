@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "A fazenda, parte por parte",
-    "texto": "Seis hectares em Russell, com irrigação automática e painéis solares.",
+    "texto": "Seis hectares em Russell, com irrigação automática.",
     "laguna": {
       "nombre": "A lagoa",
       "texto": "Um espelho d'água com píer próprio, cercado de álamos e salgueiros.",
@@ -302,11 +302,7 @@
   },
   "eco": {
     "titulo": "Uma fazenda ecológica",
-    "texto": "Queremos que a estadia conviva com a terra: aproveitamos o sol, cuidamos da água e servimos o que a fazenda produz.",
-    "energia": {
-      "nombre": "Energia solar",
-      "texto": "Painéis solares instalados na fazenda."
-    },
+    "texto": "Queremos que a estadia conviva com a terra: cuidamos da água e servimos o que a fazenda produz.",
     "riego": {
       "nombre": "Irrigação automática",
       "texto": "A água chega a cada setor na hora e na medida certas."

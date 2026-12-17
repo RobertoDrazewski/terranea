@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Users, Info, ShieldCheck, Leaf, Wine, Send, Camera, ExternalLink } from 'lucide-react'
 import { api } from '../api'
@@ -7,17 +7,31 @@ import { foto } from '../fotos'
 const CHEF = 'https://privatechefmendoza.com.ar'
 const CHEF_IG = 'https://www.instagram.com/privatechefmendoza/'
 
+export function EventoTarjeta() {
+  const { t } = useTranslation()
+  return (
+    <article id="eventos" className="duo-tarjeta">
+      <figure className="duo-foto">
+        <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
+        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
+      </figure>
+      <div className="duo-cuerpo">
+        <div className="duo-titulo">
+          <Wine size={30} strokeWidth={1.3} aria-hidden="true" />
+          <h2>{t('eventos.titulo')}</h2>
+        </div>
+        <p>{t('eventos.texto')}</p>
+        <ul className="duo-lista">
+          <li><Info size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
+        </ul>
+        <a className="boton claro" href="#consulta-evento"><Send size={20} />{t('eventos.enviar')}</a>
+      </div>
+    </article>
+  )
+}
+
 export function Eventos() {
   const { t } = useTranslation()
-  const fotoRef = useRef(null)
-  const [enVista, setEnVista] = useState(false)
-  useEffect(() => {
-    const el = fotoRef.current
-    if (!el || !('IntersectionObserver' in window)) return
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setEnVista(true); o.disconnect() } }, { threshold: 0.35 })
-    o.observe(el)
-    return () => o.disconnect()
-  }, [])
   const [estado, setEstado] = useState('')
   const enviar = async (e) => {
     e.preventDefault()
@@ -31,18 +45,8 @@ export function Eventos() {
     } catch { setEstado('fallo') }
   }
   return (
-    <section id="eventos" className="eventos">
-      <div className="eventos-cabeza">
-        <Wine size={44} strokeWidth={1.2} aria-hidden="true" />
-        <h2>{t('eventos.titulo')}</h2>
-      </div>
-      <figure ref={fotoRef} className={`eventos-foto${enVista ? ' en-vista' : ''}`}>
-        <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
-        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
-      </figure>
+    <section id="consulta-evento" className="eventos">
       <ul className="eventos-datos">
-        <li><Users size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.texto')}</p></li>
-        <li><Info size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
         <li><ShieldCheck size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.casa')}</p></li>
         <li><Leaf size={28} strokeWidth={1.3} aria-hidden="true" /><p>{t('eventos.tranquilidad')}</p></li>
       </ul>

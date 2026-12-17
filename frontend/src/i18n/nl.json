@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "Het landgoed, deel voor deel",
-    "texto": "Zes hectare in Russell, met automatische irrigatie en zonnepanelen.",
+    "texto": "Zes hectare in Russell, met automatische irrigatie.",
     "laguna": {
       "nombre": "De lagune",
       "texto": "Een waterpartij met eigen steiger, omringd door populieren en wilgen.",
@@ -303,10 +303,6 @@
   "eco": {
     "titulo": "Een ecologisch landgoed",
     "texto": "We willen dat uw verblijf samengaat met het land: we benutten de zon, zorgen voor het water en serveren wat het landgoed voortbrengt.",
-    "energia": {
-      "nombre": "Zonne-energie",
-      "texto": "Zonnepanelen op het landgoed."
-    },
     "riego": {
       "nombre": "Automatische irrigatie",
       "texto": "Water bereikt elk perceel op het juiste moment en in de juiste hoeveelheid."

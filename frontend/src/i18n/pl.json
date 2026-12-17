@@ -225,7 +225,7 @@
   },
   "finca": {
     "titulo": "Gospodarstwo krok po kroku",
-    "texto": "Sześć hektarów w Russell, z automatycznym nawadnianiem i panelami słonecznymi.",
+    "texto": "Sześć hektarów w Russell, z automatycznym nawadnianiem.",
     "laguna": {
       "nombre": "Laguna",
       "texto": "Zbiornik z własnym pomostem, wśród topoli i wierzb.",
@@ -292,10 +292,6 @@
   "eco": {
     "titulo": "Ekologiczne gospodarstwo",
     "texto": "Chcemy, by pobyt współgrał z ziemią: korzystamy ze słońca, dbamy o wodę i podajemy to, co rodzi gospodarstwo.",
-    "energia": {
-      "nombre": "Energia słoneczna",
-      "texto": "Panele słoneczne zainstalowane w gospodarstwie."
-    },
     "riego": {
       "nombre": "Automatyczne nawadnianie",
       "texto": "Woda trafia do każdej części wtedy i w takiej ilości, jakiej potrzeba."
