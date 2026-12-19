@@ -17,10 +17,11 @@
     "sonido": "Audio"
   },
   "portada": {
-    "titulo": "Stacca per ritrovarti",
+    "titulo": "Il calore di casa, nel cuore della tenuta",
     "texto": "Casa rurale tra vigneti e ulivi a Russell, Maipú. A 25 minuti dalla città di Mendoza.",
     "entrar": "Visita la tenuta",
-    "reservar": "Verifichi le date"
+    "reservar": "Verifichi le date",
+    "frase": "Una casa di campagna del 1940, recuperata con le nostre mani. 135 m² ampi e luminosi, con la pace della brezza fresca e il canto degli uccelli."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "la tenuta",
       "linea": "Olio d'oliva biologico, prodotto con le olive della tenuta, da portare a casa."
     }
+  },
+  "para": {
+    "titulo": "Ideale per",
+    "mayores": "Adulti maturi",
+    "familias": "Famiglie con figli adulti",
+    "parejas": "Coppie",
+    "amigos": "Gruppi di amici"
   }
 }

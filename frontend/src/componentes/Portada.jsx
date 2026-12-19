@@ -60,10 +60,7 @@ export default function Portada() {
         <h1>{t('portada.titulo')}</h1>
         <p className="solo-lectores">{t('portada.texto')}</p>
       </div>
-      <div className="portada-intro">
-        <h2>{t('intro.titulo')}</h2>
-        <p>{t('intro.p1')}</p>
-      </div>
+      <p className="portada-frase">{t('portada.frase')}</p>
     </section>
   )
 }

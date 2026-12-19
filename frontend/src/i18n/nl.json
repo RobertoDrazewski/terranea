@@ -17,10 +17,11 @@
     "sonido": "Geluid"
   },
   "portada": {
-    "titulo": "Kom los om weer te verbinden",
+    "titulo": "De warmte van thuis, midden op het landgoed",
     "texto": "Een landhuis tussen wijngaarden en olijfbomen in Russell, Maipú. Op 25 minuten van de stad Mendoza.",
     "entrar": "Verken het landgoed",
-    "reservar": "Bekijk data"
+    "reservar": "Bekijk data",
+    "frase": "Een landhuis uit 1940, met onze eigen handen gerestaureerd. 135 m² ruim en licht, met de rust van een frisse bries en vogelzang."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "het landgoed",
       "linea": "Biologische olijfolie van de eigen olijven van het landgoed, om mee naar huis te nemen."
     }
+  },
+  "para": {
+    "titulo": "Ideaal voor",
+    "mayores": "Oudere volwassenen",
+    "familias": "Gezinnen met volwassen kinderen",
+    "parejas": "Stellen",
+    "amigos": "Vriendengroepen"
   }
 }

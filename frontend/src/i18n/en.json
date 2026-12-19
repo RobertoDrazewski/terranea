@@ -17,10 +17,11 @@
     "sonido": "Sound"
   },
   "portada": {
-    "titulo": "Disconnect to reconnect",
+    "titulo": "The warmth of home, in the heart of the estate",
     "texto": "A country house among vineyards and olive groves in Russell, Maipú. 25 minutes from Mendoza city.",
     "entrar": "Walk the estate",
-    "reservar": "Check dates"
+    "reservar": "Check dates",
+    "frase": "A country house from 1940, restored by our own hands. 135 m² of bright, spacious rooms, with the calm of a fresh breeze and birdsong."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "the estate",
       "linea": "Organic olive oil made from the estate's own olives, to take back home."
     }
+  },
+  "para": {
+    "titulo": "Ideal for",
+    "mayores": "Older adults",
+    "familias": "Families with grown children",
+    "parejas": "Couples",
+    "amigos": "Groups of friends"
   }
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Menu as IconoMenu, X, Lock, Globe, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
+import { Menu as IconoMenu, X, Lock, Globe, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package, Armchair, Users, Heart } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import VideoVino from './componentes/VideoVino.jsx'
 import { api } from './api'
@@ -156,6 +156,15 @@ export default function App() {
 
       <main>
         <Portada Enlace={Enlace} />
+
+        <section className="para" aria-labelledby="para-titulo">
+          <h2 id="para-titulo">{t('para.titulo')}</h2>
+          <ul>
+            {[['mayores', Armchair], ['familias', Users], ['parejas', Heart], ['amigos', Wine]].map(([k, Icono]) => (
+              <li key={k}><Icono size={28} strokeWidth={1.3} aria-hidden="true" /><span>{t(`para.${k}`)}</span></li>
+            ))}
+          </ul>
+        </section>
 
         <section id="casa" className="franja">
           <p className="palabra" aria-hidden="true">{t('nav.casa')}</p>

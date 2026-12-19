@@ -17,10 +17,11 @@
     "sonido": "Som"
   },
   "portada": {
-    "titulo": "Desconecte para se conectar",
+    "titulo": "O calor do lar, no meio da finca",
     "texto": "Casa rural entre vinhedos e oliveiras em Russell, Maipú. A 25 minutos da cidade de Mendoza.",
     "entrar": "Percorrer a fazenda",
-    "reservar": "Consultar datas"
+    "reservar": "Consultar datas",
+    "frase": "Uma casa rural de 1940, recuperada com as nossas mãos. 135 m² amplos e luminosos, com a paz da brisa fresca e o canto dos pássaros."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "a finca",
       "linea": "Azeite de oliva orgânico, elaborado com azeitonas da finca, para levar para casa."
     }
+  },
+  "para": {
+    "titulo": "Ideal para",
+    "mayores": "Adultos mais velhos",
+    "familias": "Famílias com filhos adultos",
+    "parejas": "Casais",
+    "amigos": "Grupos de amigos"
   }
 }

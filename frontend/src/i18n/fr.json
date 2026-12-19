@@ -17,10 +17,11 @@
     "sonido": "Son"
   },
   "portada": {
-    "titulo": "Déconnectez pour vous reconnecter",
+    "titulo": "La chaleur du foyer, au cœur du domaine",
     "texto": "Une maison de campagne entre vignes et oliviers à Russell, Maipú. À 25 minutes de la ville de Mendoza.",
     "entrar": "Visiter le domaine",
-    "reservar": "Voir les dates"
+    "reservar": "Voir les dates",
+    "frase": "Une maison de campagne de 1940, restaurée de nos mains. 135 m² amples et lumineux, avec la paix de la brise fraîche et le chant des oiseaux."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "le domaine",
       "linea": "Une huile d'olive biologique, produite avec les olives du domaine, à rapporter chez vous."
     }
+  },
+  "para": {
+    "titulo": "Idéal pour",
+    "mayores": "Seniors",
+    "familias": "Familles avec enfants adultes",
+    "parejas": "Couples",
+    "amigos": "Groupes d'amis"
   }
 }

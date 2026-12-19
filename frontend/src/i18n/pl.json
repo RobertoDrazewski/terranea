@@ -17,10 +17,11 @@
     "sonido": "Dźwięk"
   },
   "portada": {
-    "titulo": "Odłącz się, by się połączyć",
+    "titulo": "Ciepło domu, pośrodku posiadłości",
     "texto": "Wiejski dom wśród winnic i gajów oliwnych w Russell, Maipú. 25 minut od miasta Mendoza.",
     "entrar": "Zwiedź gospodarstwo",
-    "reservar": "Proszę sprawdzić terminy"
+    "reservar": "Proszę sprawdzić terminy",
+    "frase": "Wiejski dom z 1940 roku, odnowiony naszymi rękami. 135 m² przestronnych, jasnych wnętrz, w spokoju świeżej bryzy i śpiewu ptaków."
   },
   "recorrido": {
     "porton": {
@@ -459,5 +460,12 @@
       "b": "posiadłość",
       "linea": "Ekologiczna oliwa z oliwek z posiadłości, do zabrania do domu."
     }
+  },
+  "para": {
+    "titulo": "Idealne dla",
+    "mayores": "Starszych osób",
+    "familias": "Rodzin z dorosłymi dziećmi",
+    "parejas": "Par",
+    "amigos": "Grup przyjaciół"
   }
 }

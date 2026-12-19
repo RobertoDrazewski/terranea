@@ -17,10 +17,11 @@
     "sonido": "Ton"
   },
   "portada": {
-    "titulo": "Abschalten, um anzukommen",
+    "titulo": "Die Wärme eines Zuhauses, mitten auf dem Anwesen",
     "texto": "Ein Landhaus zwischen Weinbergen und Olivenhainen in Russell, Maipú. 25 Minuten von der Stadt Mendoza.",
     "entrar": "Das Gut erkunden",
-    "reservar": "Termine prüfen"
+    "reservar": "Termine prüfen",
+    "frase": "Ein Landhaus von 1940, mit unseren eigenen Händen restauriert. 135 m² weite, helle Räume, mit der Ruhe der frischen Brise und dem Gesang der Vögel."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "das Anwesen",
       "linea": "Bio-Olivenöl aus den Oliven des Anwesens, zum Mitnehmen nach Hause."
     }
+  },
+  "para": {
+    "titulo": "Ideal für",
+    "mayores": "Ältere Erwachsene",
+    "familias": "Familien mit erwachsenen Kindern",
+    "parejas": "Paare",
+    "amigos": "Freundesgruppen"
   }
 }

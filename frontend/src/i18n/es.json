@@ -17,10 +17,11 @@
     "sonido": "Sonido"
   },
   "portada": {
-    "titulo": "Desconéctese para conectarse",
+    "titulo": "La calidez del hogar, en medio de la finca",
     "texto": "Casa rural entre viñedos y olivos en Russell, Maipú. A 25 minutos de la ciudad de Mendoza.",
     "entrar": "Recorrer la finca",
-    "reservar": "Consultar fechas"
+    "reservar": "Consultar fechas",
+    "frase": "Una casa rural de 1940, reciclada con nuestras manos. 135 m² amplios y luminosos, con la paz de la brisa fresca y el canto de los pájaros."
   },
   "recorrido": {
     "porton": {
@@ -470,5 +471,12 @@
       "b": "la finca",
       "linea": "Aceite de oliva orgánico, elaborado con olivas de la finca, para llevar a su casa."
     }
+  },
+  "para": {
+    "titulo": "Ideal para",
+    "mayores": "Adultos mayores",
+    "familias": "Familias con hijos adultos",
+    "parejas": "Parejas",
+    "amigos": "Grupos de amigos"
   }
 }
