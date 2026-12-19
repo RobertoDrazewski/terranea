@@ -7,6 +7,7 @@ import './i18n'
 import { lazy, Suspense } from 'react'
 import App from './App'
 import './estilos.css'
+import { iniciarMetricas } from './metricas'
 
 const Panel = lazy(() => import('./panel/Panel'))
 const Pagar = lazy(() => import('./componentes/Pagar'))
@@ -16,3 +17,4 @@ const ruta = window.location.pathname
 const pantalla = ruta.startsWith('/panel') ? <Panel /> : ruta.startsWith('/pagar') ? <Pagar /> : null
 
 createRoot(document.getElementById('root')).render(pantalla ? <Suspense>{pantalla}</Suspense> : <App />)
+iniciarMetricas()

@@ -467,5 +467,9 @@
     "familias": "带成年子女的家庭",
     "parejas": "情侣",
     "amigos": "朋友团体"
+  },
+  "compartir": {
+    "boton": "分享此页面",
+    "copiado": "链接已复制"
   }
 }

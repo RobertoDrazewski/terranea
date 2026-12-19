@@ -467,5 +467,9 @@
     "familias": "성인 자녀가 있는 가족",
     "parejas": "커플",
     "amigos": "친구 모임"
+  },
+  "compartir": {
+    "boton": "이 페이지 공유",
+    "copiado": "링크가 복사되었습니다"
   }
 }

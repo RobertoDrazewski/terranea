@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { Router } from 'express'
 import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
@@ -184,6 +185,23 @@ publicas.post('/pagos/payoneer', async (req, res) => {
   if (!payoneer.avisoValido(req.query.t)) return res.sendStatus(400)
   try { await payoneer.procesarAviso(req.body) } catch (e) { console.error('Payoneer:', e.message); return res.sendStatus(500) }
   res.sendStatus(200)
+})
+
+// Estadísticas propias, sin cookies ni datos personales: el visitante es un código que cambia cada día
+const EVENTOS = new Set(['visita', 'instagram', 'chef_visto', 'chef_web', 'chef_instagram', 'compartir'])
+publicas.post('/m', limite(120, 10), (req, res) => {
+  res.sendStatus(204)
+  const ua = String(req.headers['user-agent'] || '')
+  if (!ua || /bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget/i.test(ua)) return
+  const evento = String(req.body?.e || '')
+  if (!EVENTOS.has(evento)) return
+  const dia = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })
+  const visitante = createHash('sha256').update(`${dia}|${req.ip}|${ua}|${process.env.JWT_SECRET || 'local'}`).digest('hex').slice(0, 16)
+  const lugar = String(req.body?.l || '').replace(/[^\w-]/g, '').slice(0, 30) || null
+  const idioma = String(req.body?.i || '').replace(/[^a-z]/g, '').slice(0, 2) || null
+  const origen = ['directo', 'instagram', 'google', 'whatsapp', 'facebook', 'otro'].includes(req.body?.o) ? req.body.o : null
+  const equipo = /mobile|android|iphone/i.test(ua) ? 'celular' : 'computadora'
+  q.correr('INSERT INTO metricas (dia, evento, lugar, visitante, idioma, origen, equipo) VALUES (?, ?, ?, ?, ?, ?, ?)', dia, evento, lugar, visitante, idioma, origen, equipo)
 })
 
 publicas.post('/contacto', limite(5, 60), (req, res) => {

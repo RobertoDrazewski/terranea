@@ -478,5 +478,9 @@
     "familias": "Families with grown children",
     "parejas": "Couples",
     "amigos": "Groups of friends"
+  },
+  "compartir": {
+    "boton": "Share this page",
+    "copiado": "Link copied"
   }
 }

@@ -18,6 +18,7 @@ import Sonido from './componentes/Sonido'
 import { iniciarParalaje } from './paralaje'
 import Clima from './componentes/Clima'
 import IconoInstagram from './componentes/Icono'
+import BotonCompartir from './componentes/BotonCompartir'
 
 const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
   ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi, 'w-wifi'], ['parrilla', Flame, 'w-parrilla'], ['estacionamiento', Car, 'w-estacionamiento']]
@@ -328,7 +329,7 @@ export default function App() {
           <nav className="pie-enlaces" aria-label="Terranea">
             {['casa', 'finca', 'nosotros', 'sunsets', 'eventos', 'ubicacion', 'contacto'].map((s) => <Enlace key={s} a={s}>{t(`nav.${s}`)}</Enlace>)}
           </nav>
-          <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a></p>
+          <p className="redes"><a href="https://www.instagram.com/terraneacasarural/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconoInstagram size={22} /></a><BotonCompartir /></p>
         </div>
         <div className="pie-base">
           <a className="acceso" href="/panel"><Lock size={16} />{t('nav.admin')}</a>

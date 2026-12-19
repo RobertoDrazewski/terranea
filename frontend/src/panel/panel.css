@@ -405,3 +405,18 @@ code { overflow-wrap: anywhere; }
 .estado { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
 .estado.ok { color: #1f7a4d; }
 .estado.falta { color: #9a5b00; }
+
+.periodo { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0; }
+.cifra { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; }
+.cifra strong { display: block; font-size: 2rem; line-height: 1.1; }
+.cifra p { margin: .2rem 0 0; }
+.cifra small { color: #5c6b6b; }
+.barras { display: flex; align-items: flex-end; gap: 2px; height: 9rem; margin-top: .8rem; }
+.barra { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+.barra i { display: block; width: 100%; background: var(--hondo, #2a6c73); min-height: 2px; border-radius: 2px 2px 0 0; }
+.barras-pie { display: flex; justify-content: space-between; font-size: .85rem; color: #5c6b6b; margin: .4rem 0 0; gap: .5rem; }
+.visitas-grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; margin-top: .8rem; }
+.visitas-lista ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.visitas-lista li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; align-items: center; }
+.visitas-lista li i { grid-column: 1 / -1; grid-row: 2; height: 6px; background: var(--hondo, #2a6c73); border-radius: 3px; opacity: .75; }

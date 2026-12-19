@@ -467,5 +467,9 @@
     "familias": "Rodzin z dorosłymi dziećmi",
     "parejas": "Par",
     "amigos": "Grup przyjaciół"
+  },
+  "compartir": {
+    "boton": "Udostępnij tę stronę",
+    "copiado": "Link skopiowany"
   }
 }

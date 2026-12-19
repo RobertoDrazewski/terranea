@@ -1026,3 +1026,11 @@ section#chef .acciones { display: grid; grid-template-columns: 1fr; gap: .7rem; 
 section#chef .acciones .boton { width: 100%; justify-content: center; text-align: center; }
 @media (min-width: 640px) { section#chef .acciones { grid-template-columns: 1fr 1fr; width: min(100%, 36rem); } }
 @media (min-width: 1000px) { section#chef.chef { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) auto; } section#chef .chef-fotos { max-width: 24rem; } section#chef .chef-texto { justify-self: center; } }
+
+.redes { gap: .75rem; align-items: center; }
+.compartir { display: inline-grid; grid-auto-flow: column; gap: .5rem; align-items: center; place-items: center; min-width: 3rem; height: 3rem; padding: 0; border-radius: 3rem; border: 1px solid var(--turquesa); background: none; color: var(--hondo); font: inherit; font-size: .9rem; cursor: pointer; transition: background .25s, color .25s; }
+.compartir:hover { background: var(--hondo); color: #fff; }
+.compartir span { padding-right: 1rem; }
+.compartir:has(span) { padding-left: .8rem; }
+.pie .compartir { border-color: rgb(244 238 228 / .6); color: #fff; }
+.pie .compartir:hover { background: #fff; color: #3e1a24; }

@@ -314,6 +314,34 @@ admin.put('/tarifas', (req, res) => {
   }
   res.json({ ok: true })
 })
+admin.get('/metricas', (req, res) => {
+  const dias = Math.min(Math.max(Number(req.query.dias) || 30, 1), 365)
+  const desde = new Date(Date.now() - (dias - 1) * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })
+  const n = (evento, extra = '') => q.uno(`SELECT COUNT(*) AS n FROM metricas WHERE dia >= ? AND evento = ? ${extra}`, desde, evento).n
+  const porDia = Object.fromEntries(q.todos("SELECT dia, COUNT(*) AS n FROM metricas WHERE dia >= ? AND evento = 'visita' GROUP BY dia", desde).map((r) => [r.dia, r.n]))
+  const serie = []
+  for (let i = dias - 1; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Mendoza' })
+    serie.push({ dia: d, visitas: porDia[d] || 0 })
+  }
+  const grupo = (col, evento) => q.todos(`SELECT COALESCE(${col}, 'sin dato') AS nombre, COUNT(*) AS n FROM metricas WHERE dia >= ? AND evento = ? GROUP BY 1 ORDER BY n DESC LIMIT 8`, desde, evento)
+  res.json({
+    dias,
+    visitas: n('visita'),
+    visitantes: q.uno("SELECT COUNT(DISTINCT dia || visitante) AS n FROM metricas WHERE dia >= ? AND evento = 'visita'", desde).n,
+    instagram: n('instagram'),
+    chefVisto: n('chef_visto'),
+    chefWeb: n('chef_web'),
+    chefInstagram: n('chef_instagram'),
+    compartido: n('compartir'),
+    serie,
+    instagramLugares: grupo('lugar', 'instagram'),
+    origenes: grupo('origen', 'visita'),
+    equipos: grupo('equipo', 'visita'),
+    idiomas: grupo('idioma', 'visita'),
+    desde: q.uno('SELECT MIN(dia) AS d FROM metricas')?.d || null,
+  })
+})
 admin.put('/mercadopago', (req, res) => {
   const t = String(req.body.token ?? '').trim()
   if (!/^(APP_USR|TEST)-[A-Za-z0-9_-]{20,}$/.test(t)) return mal(res, 'El Access Token tiene que empezar con APP_USR- (o TEST-) y estar completo, sin espacios.')

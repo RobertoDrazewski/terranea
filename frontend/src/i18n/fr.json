@@ -478,5 +478,9 @@
     "familias": "Familles avec enfants adultes",
     "parejas": "Couples",
     "amigos": "Groupes d'amis"
+  },
+  "compartir": {
+    "boton": "Partager cette page",
+    "copiado": "Lien copié"
   }
 }

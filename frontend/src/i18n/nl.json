@@ -478,5 +478,9 @@
     "familias": "Gezinnen met volwassen kinderen",
     "parejas": "Stellen",
     "amigos": "Vriendengroepen"
+  },
+  "compartir": {
+    "boton": "Deze pagina delen",
+    "copiado": "Link gekopieerd"
   }
 }
