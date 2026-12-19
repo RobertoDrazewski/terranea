@@ -965,3 +965,9 @@ main { overflow-x: clip; }
 /* Palabras gigantes de cada sección: también se deslizan al costado */
 .palabra { transform: translateX(var(--dx, 0)); will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .capitulo-titulo, .palabra { transform: none; } .capitulo.espera .capitulo-foto { clip-path: none; } }
+
+/* Botón de sonido: translúcido, se funde con el video y nunca queda blanco (tampoco al tocarlo en el celular) */
+.portada .sonido, .portada .sonido:hover, .portada .sonido:focus, .portada .sonido:active { background: rgb(255 255 255 / .1); color: #fff; border-color: rgb(255 255 255 / .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: none; }
+@media (hover: hover) { .portada .sonido:hover { background: rgb(255 255 255 / .2); border-color: rgb(255 255 255 / .75); } }
+.portada .sonido:focus-visible { outline: 2px solid rgb(255 255 255 / .8); outline-offset: 3px; }
+.portada .sonido.activo { background: rgb(255 255 255 / .16); }
