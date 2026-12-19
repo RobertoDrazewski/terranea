@@ -130,12 +130,7 @@ export default function App() {
       <main>
         <Portada Enlace={Enlace} />
 
-        <section id="casa" className="intro">
-          <h2>{t('intro.titulo')}</h2>
-          <p>{t('intro.p1')}</p>
-        </section>
-
-        <section className="franja">
+        <section id="casa" className="franja">
           <p className="palabra" aria-hidden="true">{t('nav.casa')}</p>
           <Carrusel etiqueta={t('nav.casa')} clase="ancho">
             {galeriaCasa.map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" draggable="false" />)}

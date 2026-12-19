@@ -932,3 +932,10 @@ main { overflow-x: clip; }
   .promos .promo-sello { position: absolute; top: 1rem; right: 1rem; width: 5rem; height: 5rem; font-size: .6rem; padding: .3rem; }
   .promos .promo-sello b { font-size: 1.3rem; }
 }
+
+/* Texto de presentación sobre el video, sin fondo y siempre en blanco */
+.portada::before { content: ""; position: absolute; inset: auto 0 0 0; height: 62%; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgb(0 0 0 / .62), rgb(0 0 0 / 0)); }
+.portada .portada-intro { position: absolute; left: 0; right: 0; bottom: 6.2rem; margin: 0 auto; width: min(100% - 2.5rem, 44rem); text-align: center; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .55), 0 2px 22px rgb(0 0 0 / .6); opacity: calc(1 - var(--bajada, 0) * 1.5); transform: translateY(calc(var(--bajada, 0) * -2rem)); }
+.portada .portada-intro h2 { margin: 0 0 .7rem; max-width: none; color: #fff; font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 400; letter-spacing: .14em; line-height: 1.25; }
+.portada .portada-intro p { margin: 0; max-width: none; color: #fff; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.55; }
+@media (min-width: 900px) { .portada .portada-intro { bottom: 5.5rem; } .portada .portada-texto { padding-bottom: 6rem; } }

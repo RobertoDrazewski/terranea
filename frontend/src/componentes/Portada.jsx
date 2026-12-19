@@ -10,7 +10,7 @@ const ahoraEnMinutos = () => {
   return Math.min(Math.round((d.getHours() * 60 + d.getMinutes()) / PASO) * PASO, 24 * 60 - PASO)
 }
 
-// Portada a pantalla completa: video de la finca; la foto de la hora real queda de respaldo mientras carga
+// Portada a pantalla completa: loop continuo de olivar y viñedo; la foto de la hora real queda de respaldo mientras carga
 export default function Portada() {
   const { t } = useTranslation()
   const dia = tramos()
@@ -22,13 +22,7 @@ export default function Portada() {
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ahorro = navigator.connection?.saveData
     if (quieto || ahorro) return
-    // Cada visita muestra una toma distinta: se elige al azar y no repite la anterior
-    let previo = 0
-    try { previo = Number(sessionStorage.getItem('terranea-hero')) || 0 } catch { /* sin almacenamiento */ }
-    const opciones = [1, 2, 3, 4].filter((n) => n !== previo)
-    const n = opciones[Math.floor(Math.random() * opciones.length)]
-    try { sessionStorage.setItem('terranea-hero', String(n)) } catch { /* sin almacenamiento */ }
-    setVideo(n)
+    setVideo(1)
   }, [])
   // Al bajar, la portada se oscurece y el texto se retira despacio
   useEffect(() => {
@@ -56,15 +50,19 @@ export default function Portada() {
         ))}
       </div>
       {video > 0 && (
-        <video key={video} className="hero-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-          <source src={`/hero/c${video}m.mp4`} type="video/mp4" media="(max-width: 700px)" />
-          <source src={`/hero/c${video}.mp4`} type="video/mp4" />
+        <video className="hero-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+          <source src="/hero/loopm.mp4" type="video/mp4" media="(max-width: 700px)" />
+          <source src="/hero/loop.mp4" type="video/mp4" />
         </video>
       )}
       <div className="hero-velo" aria-hidden="true" />
       <div className="portada-texto">
         <h1>{t('portada.titulo')}</h1>
         <p className="solo-lectores">{t('portada.texto')}</p>
+      </div>
+      <div className="portada-intro">
+        <h2>{t('intro.titulo')}</h2>
+        <p>{t('intro.p1')}</p>
       </div>
     </section>
   )
