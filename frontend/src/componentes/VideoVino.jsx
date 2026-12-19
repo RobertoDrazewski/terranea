@@ -7,6 +7,7 @@ export default function VideoVino() {
   useEffect(() => {
     const v = ref.current
     if (!v) return undefined
+    v.playbackRate = 0.6
     const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
     if (sinMovimiento) { setQuieto(true); return undefined }
     const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: 0.25 })

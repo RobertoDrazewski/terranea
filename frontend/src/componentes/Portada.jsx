@@ -10,6 +10,9 @@ const ahoraEnMinutos = () => {
   return Math.min(Math.round((d.getHours() * 60 + d.getMinutes()) / PASO) * PASO, 24 * 60 - PASO)
 }
 
+// Velocidad pausada del video: la mitad de la original
+const lento = (v) => (el) => { if (el) el.playbackRate = v }
+
 // Portada a pantalla completa: loop continuo de olivar y viñedo; la foto de la hora real queda de respaldo mientras carga
 export default function Portada() {
   const { t } = useTranslation()
@@ -50,7 +53,7 @@ export default function Portada() {
         ))}
       </div>
       {video > 0 && (
-        <video className="hero-video" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+        <video className="hero-video" ref={lento(0.5)} onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.5 }} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
           <source src="/hero/loopm.mp4" type="video/mp4" media="(max-width: 700px)" />
           <source src="/hero/loop.mp4" type="video/mp4" />
         </video>
