@@ -1035,3 +1035,6 @@ section#chef .acciones .boton { width: 100%; justify-content: center; text-align
 .compartir:has(span) { padding-left: .8rem; }
 .pie .compartir { border-color: rgb(244 238 228 / .6); color: #fff; }
 .pie .compartir:hover { background: #fff; color: #3e1a24; }
+
+/* En el celular el racimo ocupa todo el ancho de la pantalla */
+@media (max-width: 899px) { .vino-cabeza .vino-video { width: 100vw; max-width: none; margin-inline: -1.25rem; border-radius: 0; } }
