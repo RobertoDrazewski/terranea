@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { createPortal } from 'react-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 
 const VOLUMEN = 0.4
@@ -10,6 +11,8 @@ export default function Sonido() {
   const audio = useRef(null)
   const fade = useRef(0)
   const [suena, setSuena] = useState(false)
+  const [hero, setHero] = useState(null)
+  useEffect(() => { setHero(document.querySelector('.portada')) }, [])
   const suenaRef = useRef(false)
   suenaRef.current = suena
 
@@ -51,9 +54,10 @@ export default function Sonido() {
   return (
     <>
       <audio ref={audio} src="/musica.mp3" loop preload="none" />
+      {hero && createPortal(
       <button type="button" className={`sonido${suena ? ' activo' : ''}`} onClick={alternar} aria-pressed={suena} aria-label={t('nav.sonido')} title={t('nav.sonido')}>
         {suena ? <Volume2 size={22} strokeWidth={1.5} aria-hidden="true" /> : <VolumeX size={22} strokeWidth={1.5} aria-hidden="true" />}
-      </button>
+      </button>, hero)}
     </>
   )
 }

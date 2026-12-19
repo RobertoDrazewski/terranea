@@ -6,16 +6,14 @@ import Chat from './componentes/Chat'
 import Contacto from './componentes/Contacto'
 import { idiomas, rutaDe } from './i18n'
 import Promos from './componentes/Promos'
+import Experiencias from './componentes/Experiencias'
 import { foto, logo } from './fotos'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
 import Carrusel from './componentes/Carrusel'
 import Sonido from './componentes/Sonido'
 import { iniciarParalaje } from './paralaje'
-import Sunsets from './componentes/Sunsets'
 import Clima from './componentes/Clima'
-import SunsetsPromo from './componentes/SunsetsPromo'
-import { Eventos, EventoTarjeta, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
 
 const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
@@ -178,15 +176,7 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section className="duo">
-          <div className="duo-pista">
-            <SunsetsPromo />
-            <EventoTarjeta />
-          </div>
-        </section>
-        <Sunsets />
-        <Eventos />
-        <ChefPrivado />
+        <Experiencias />
 
         <section id="vino" className="vino oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="-0.1" /><i data-deriva="0.06" className="b" /></div>
@@ -258,7 +248,7 @@ export default function App() {
       </main>
 
       <footer className="pie">
-        <img className="pie-foto" src={foto('w-muelle')} alt="" loading="lazy" />
+        <img className="pie-foto" src={foto('v-hojas-verde')} alt="" loading="lazy" />
         <div className="pie-cuerpo">
           <img className="pie-logo" src={logo} alt="Terranea Casa Rural" />
           <address>

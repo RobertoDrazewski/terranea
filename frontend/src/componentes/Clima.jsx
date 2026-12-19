@@ -22,8 +22,8 @@ function Cielo({ cond, noche }) {
   const gotas = lluvia ? 70 : cond === 'nieve' ? 46 : 0
   return (
     <div className={`cielo cielo-${cond}${noche ? ' noche' : ''}`} aria-hidden="true">
-      {noche && <><i className="estrellas" /><i className="luna" /></>}
-      {!noche && (cond === 'sol' || cond === 'parcial') && <i className="sol" />}
+      {noche && <><i className="estrellas" /><i className="luna-cielo" /></>}
+      {!noche && (cond === 'sol' || cond === 'parcial') && <i className="sol-cielo" />}
       {nubes.map((n, i) => <i key={i} className="nube" style={{ top: n.top, '--esc': n.esc, '--dur': n.dur, '--ret': n.ret, '--op': n.op }} />)}
       {Array.from({ length: gotas }, (_, i) => (
         <i key={i} className={cond === 'nieve' ? 'copo' : 'gota'} style={{ left: `${GOTAS[i * 3] * 100}%`, '--dur': `${(cond === 'nieve' ? 6 : 0.7) + GOTAS[i * 3 + 1] * (cond === 'nieve' ? 6 : 0.6)}s`, '--ret': `${-GOTAS[i * 3 + 2] * 8}s`, '--tam': `${0.6 + GOTAS[(i * 3 + 7) % 180] * 0.9}` }} />
