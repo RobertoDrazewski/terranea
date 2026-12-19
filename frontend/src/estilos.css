@@ -908,3 +908,15 @@ main { overflow-x: clip; }
 .con-entradas [data-entra="der"] { transform: translateX(9vw); }
 .con-entradas [data-entra].entro { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .con-entradas [data-entra] { opacity: 1; transform: none; transition: none; } }
+
+/* Vino: texto y video del racimo lado a lado */
+.vino-cabeza { max-width: 76rem; margin: 0 auto 2rem; padding-inline: 1.25rem; display: grid; gap: 1.75rem; align-items: center; }
+#vino .vino-cabeza .vino-texto { padding-inline: 0; margin: 0; }
+.vino-video { display: block; width: min(100%, 21rem); aspect-ratio: 832 / 1104; object-fit: cover; border-radius: var(--arco, 0); justify-self: center; background: var(--oscuro); }
+@media (min-width: 900px) { .vino-cabeza { grid-template-columns: 1fr auto; gap: 5rem; } .vino-video { width: 22rem; justify-self: end; } }
+
+/* Portada sobria a pantalla completa: título al centro, sin reloj */
+.portada { min-height: 100svh; height: 100svh; grid-template-rows: 1fr; align-content: center; padding: 0 1.25rem; }
+.portada .portada-texto { align-self: center; padding-top: 0; }
+.portada::after { display: none; }
+.vino > .vino-cabeza { max-width: 76rem; }

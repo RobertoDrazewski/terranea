@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Menu as IconoMenu, X, Lock, Globe, Sprout, Droplets, Droplet, Leaf, House, Apple, Bath, BedDouble, Mail, Phone, Waves, BookOpen, Car, ChefHat, Coffee, CookingPot, Flame, Grape, Landmark, MapPin, Mountain, Sofa, Star, Trees, Utensils, Wifi, Wine, Hand, Package } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import VideoVino from './componentes/VideoVino.jsx'
 import { api } from './api'
 import Chat from './componentes/Chat'
 import Contacto from './componentes/Contacto'
@@ -204,12 +205,14 @@ export default function App() {
 
         <section id="vino" className="vino oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="-0.1" /><i data-deriva="0.06" className="b" /></div>
-          <div className="vino-texto">
-            <h2>{t('vino.titulo')}</h2>
-            <p>{t('vino.texto')}</p>
+          <div className="vino-cabeza">
+            <div className="vino-texto">
+              <h2>{t('vino.titulo')}</h2>
+              <p>{t('vino.texto')}</p>
+            </div>
+            <VideoVino />
           </div>
           <Carrusel etiqueta={t('proceso.titulo')} clase="tarjetas" velocidad={0.4}>
-            <article className="tarjeta"><img src={foto('h-vino')} alt="" loading="lazy" draggable="false" /></article>
             {proceso.map(([k, Icono]) => (
               <article className="tarjeta" key={k}>
                 <img src={foto(`h-proc-${k}`)} alt={t(`proceso.${k}.nombre`)} loading="lazy" draggable="false" />
