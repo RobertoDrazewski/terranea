@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import { notificar } from './push.js'
 
 const { SMTP_USER, SMTP_PASS, SMTP_HOST = 'smtp.gmail.com', SMTP_PORT = '465', AVISOS_EMAIL } = process.env
 const transporte = SMTP_USER && SMTP_PASS
@@ -12,4 +13,8 @@ export async function enviar({ to = AVISOS_EMAIL || SMTP_USER, subject, text, ht
   await transporte.sendMail({ from: `Terranea Casa Rural <${SMTP_USER}>`, to, subject, text, html, attachments })
   return true
 }
-export const avisar = (subject, text) => enviar({ subject, text }).catch((e) => console.warn('Correo:', e.message))
+// Cada aviso al dueño sale por mail y también como notificación en el celular
+export const avisar = (subject, text) => {
+  notificar({ titulo: subject, cuerpo: String(text).split('\n')[0].slice(0, 160) }).catch((e) => console.warn('Push:', e.message))
+  return enviar({ subject, text }).catch((e) => console.warn('Correo:', e.message))
+}

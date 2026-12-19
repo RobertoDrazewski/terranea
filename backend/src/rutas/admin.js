@@ -10,7 +10,8 @@ import { firmar, soloAdmin, limite } from '../auth.js'
 import { esFecha, hayCruce, hoy, cotizar } from '../precios.js'
 import { enviar, hayCorreo } from '../servicios/correo.js'
 import { sincronizar } from '../servicios/ical.js'
-import { sugerirBanner, editarFoto, IDIOMAS } from '../servicios/chat.js'
+import { clavePublica, guardarSuscripcion, quitarSuscripcion, notificar } from '../servicios/push.js'
+import { sugerirBanner, editarFoto, asesorar, IDIOMAS } from '../servicios/chat.js'
 import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
 
@@ -37,6 +38,7 @@ admin.get('/datos', (req, res) => {
     requisitos: q.todos('SELECT * FROM requisitos ORDER BY id'),
     calendarios: q.todos('SELECT * FROM calendarios'),
     sunsets: q.todos('SELECT * FROM sunsets ORDER BY fecha'),
+    eventos: q.todos("SELECT * FROM eventos WHERE fecha >= date('now','-62 days') ORDER BY fecha, hora"),
     usuarios: q.todos("SELECT id, email, nombre, rol, foto FROM usuarios WHERE rol IN ('propietario', 'admin') OR ? = 'puma'", req.usuario.rol),
     yo: q.uno('SELECT id, email, nombre, rol, foto FROM usuarios WHERE id = ?', req.usuario.id),
     rol: req.usuario.rol,
@@ -228,6 +230,7 @@ const TABLAS = {
   requisitos: ['texto_es', 'texto_en'],
   calendarios: ['nombre', 'url'],
   sunsets: ['fecha', 'menu', 'maridaje', 'publicado'],
+  eventos: ['fecha', 'hora', 'tipo', 'personas', 'titulo', 'notas'],
   zonas: ['tipo', 'nombre', 'puntos'],
   presupuestos: ['nombre', 'email', 'telefono', 'items', 'total_usd', 'notas', 'valido_hasta'],
 }
@@ -237,6 +240,16 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
   admin.post(`/${tabla}`, (req, res) => {
     if (tabla === 'calendarios' && !String(req.body.url).startsWith('https://')) return mal(res, 'El enlace iCal tiene que empezar con https://')
     if (tabla === 'sunsets' && !esFecha(req.body.fecha)) return mal(res, 'Elegí una fecha.')
+    if (tabla === 'eventos') {
+      const b = req.body
+      if (!esFecha(b.fecha)) return mal(res, 'Elegí la fecha del evento.')
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(b.hora || '')) return mal(res, 'Elegí la hora del evento.')
+      if (!['sunset', 'chef'].includes(b.tipo)) return mal(res, 'Elegí si es sunset o chef.')
+      b.personas = Number(b.personas)
+      if (!Number.isInteger(b.personas) || b.personas < 1 || b.personas > 500) return mal(res, 'Escribí cuántas personas son.')
+      b.titulo = String(b.titulo || '').trim().slice(0, 120)
+      b.notas = String(b.notas || '').trim().slice(0, 500)
+    }
     if (tabla === 'promos') {
       const b = req.body
       if (!String(b.titulo || '').trim() || !String(b.texto || '').trim()) return mal(res, 'Escribí el título y el texto del banner.')
@@ -276,6 +289,15 @@ admin.post('/banners/foto', async (req, res) => {
     res.json({ imagen: await editarFoto(req.body.imagen, req.body.pedido) })
   } catch (e) { mal(res, e.message) }
 })
+admin.post('/asesor', async (req, res) => {
+  try { res.json({ texto: await asesorar() }) } catch (e) { mal(res, e.message) }
+})
+
+// Avisos en el celular
+admin.get('/push/clave', (req, res) => res.json({ clave: clavePublica(), pendientes: q.uno("SELECT (SELECT COUNT(*) FROM reservas WHERE estado = 'pendiente' AND origen <> 'externo') + (SELECT COUNT(*) FROM mensajes WHERE estado = 'nuevo') AS n").n }))
+admin.post('/push/suscribir', (req, res) => (guardarSuscripcion(req.body, req.usuario.id) ? res.json({ ok: true }) : mal(res, 'La suscripción no es válida.')))
+admin.post('/push/baja', (req, res) => { quitarSuscripcion(String(req.body.endpoint || '')); res.json({ ok: true }) })
+admin.post('/push/prueba', async (req, res) => res.json({ enviados: await notificar({ titulo: 'Terranea', cuerpo: 'Los avisos están funcionando en este celular.' }) }))
 admin.post('/sincronizar', async (req, res) => { await sincronizar(); res.json({ ok: true }) })
 
 admin.put('/tarifas', (req, res) => {

@@ -117,3 +117,48 @@ export async function editarFoto(imagen, pedido) {
   if (!b64) throw new Error('La IA no devolvió la foto')
   return `data:image/png;base64,${b64}`
 }
+
+// Consejo de negocio a pedido de quien administra, con los números reales de la finca
+export async function asesorar() {
+  if (!CLAVE) throw new Error('El asistente no está configurado')
+  if (dia !== hoy()) { dia = hoy(); usados = 0 }
+  if (usados >= TOPE_DIARIO) throw new Error('Se alcanzó el tope diario del asistente')
+  usados++
+  const h = hoy()
+  const en60 = new Date(Date.parse(h) + 60 * 86_400_000).toISOString().slice(0, 10)
+  let ocupadasNoches = 0
+  for (let t = Date.parse(h); t < Date.parse(en60); t += 86_400_000) {
+    const f = new Date(t).toISOString().slice(0, 10)
+    if (ocupadas().some((o) => o.entrada <= f && f < o.salida)) ocupadasNoches++
+  }
+  const n = (sql, ...p) => q.uno(sql, ...p).n
+  const datos = {
+    hoy: h,
+    ocupacion_proximos_60_dias: `${Math.round((ocupadasNoches / 60) * 100)}%`,
+    reservas_web_ultimos_30_dias: n("SELECT COUNT(*) n FROM reservas WHERE canal = 'web' AND creada_en >= date('now','-30 days')"),
+    canceladas_ultimos_30_dias: n("SELECT COUNT(*) n FROM reservas WHERE estado = 'cancelada' AND creada_en >= date('now','-30 days')"),
+    pendientes_de_pago: n("SELECT COUNT(*) n FROM reservas WHERE estado = 'pendiente' AND origen <> 'externo'"),
+    consultas_sin_responder: n("SELECT COUNT(*) n FROM mensajes WHERE estado = 'nuevo'"),
+    cobrado_usd_ultimos_30_dias: Math.round(q.uno("SELECT COALESCE(SUM(monto_usd), 0) n FROM pagos WHERE estado = 'aprobado' AND creado_en >= date('now','-30 days')").n),
+    eventos_proximos_30_dias: n("SELECT COUNT(*) n FROM eventos WHERE fecha BETWEEN ? AND date(?, '+30 days')", h, h),
+    promociones_activas: q.todos('SELECT titulo, descuento_pct, desde, hasta FROM promos WHERE activa = 1 AND hasta >= ?', h),
+    tarifas_usd_por_noche: q.todos('SELECT anio, mes, precio_usd, min_noches FROM tarifas WHERE anio * 100 + mes >= ? ORDER BY anio, mes LIMIT 6', Number(h.slice(0, 7).replace('-', ''))),
+  }
+  const r = await fetch('https://api.openai.com/v1/responses', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${CLAVE}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(45_000),
+    body: JSON.stringify({
+      model: MODELO, store: false, max_output_tokens: 1200,
+      instructions: `Sos el asesor de negocio de Terranea Casa Rural (Maipú, Mendoza): casa rural con viñedo y olivar, reservas por la web, Booking y Airbnb, chef privado y sunsets.
+Con los datos que te pasan, dale a quien administra entre 3 y 5 recomendaciones concretas y breves para cuidar la ocupación y los ingresos: precios, promociones solo web, cobros pendientes, consultas sin responder, eventos.
+Español rioplatense con trato de usted, texto plano, sin tablas. Usá solo los datos recibidos, no inventes cifras. Si no hay datos suficientes, decilo.`,
+      input: JSON.stringify(datos),
+    }),
+  })
+  const respuesta = await r.json()
+  if (!r.ok) throw new Error(`OpenAI ${r.status}: ${respuesta.error?.message}`)
+  const salida = (respuesta.output || []).flatMap((o) => o.content || []).filter((c) => c.type === 'output_text').map((c) => c.text).join('').trim()
+  if (!salida) throw new Error('El asistente no devolvió texto')
+  return salida
+}

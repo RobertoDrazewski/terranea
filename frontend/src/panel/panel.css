@@ -173,12 +173,12 @@ code { overflow-wrap: anywhere; }
 .panel > nav button svg { width: 24px; height: 24px; }
 .n-largo { display: none; }
 .panel > main { min-height: 0; overflow: auto; padding: .6rem .75rem calc(4.4rem + env(safe-area-inset-bottom)); }
-.vista-tarifas, .vista-calendario, .vista-banners { display: flex; flex-direction: column; overflow: hidden; }
-.vista-tarifas .bienvenida, .vista-calendario .bienvenida, .vista-banners .bienvenida { margin-bottom: .4rem; padding: .4rem .8rem; flex: none; }
+.vista-tarifas, .vista-calendario, .vista-banners, .vista-eventos { display: flex; flex-direction: column; overflow: hidden; }
+.vista-tarifas .bienvenida, .vista-calendario .bienvenida, .vista-banners .bienvenida, .vista-eventos .bienvenida { margin-bottom: .4rem; padding: .4rem .8rem; flex: none; }
 .pantalla { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5rem; font-size: 1rem; }
 .pantalla-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; flex: none; }
 .pantalla h2, .panel .pantalla h2 { font-size: 1.5rem; margin: 0; letter-spacing: .04em; }
-.vista-tarifas, .vista-calendario, .vista-banners { overflow-y: auto; }
+.vista-tarifas, .vista-calendario, .vista-banners, .vista-eventos { overflow-y: auto; }
 
 @media (min-width: 900px) {
   .panel { grid-template-columns: 15.5rem minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); font-size: 1.1rem; }
@@ -190,7 +190,7 @@ code { overflow-wrap: anywhere; }
   .panel > nav button.activo { background: var(--hondo); color: #fff; box-shadow: none; }
   .n-largo { display: inline; } .n-corto { display: none; }
   .panel > main { padding: 1rem 1.75rem 1rem; }
-  .vista-tarifas, .vista-calendario, .vista-banners { overflow-y: auto; }
+  .vista-tarifas, .vista-calendario, .vista-banners, .vista-eventos { overflow-y: auto; }
   .pantalla h2, .panel .pantalla h2 { font-size: 1.8rem; }
 }
 
@@ -351,3 +351,36 @@ code { overflow-wrap: anywhere; }
 .clima-mini b { font-weight: 600; font-size: 1.1rem; }
 @media (min-width: 900px) { .reloj small { display: block; } .reloj-clima { gap: .9rem; margin-right: 1rem; } }
 @media (max-width: 420px) { .nombre-cuenta { display: none; } }
+
+/* EVENTOS: agenda de chef y sunsets */
+.eventos-pantalla { display: flex; flex-direction: column; gap: .6rem; min-height: 0; }
+.eventos-resumen { margin: 0; font-size: .95rem; opacity: .8; }
+.eventos-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; }
+.eventos-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto repeat(var(--filas), minmax(0, 1fr)); gap: .3rem; min-height: 0; }
+.ev-celda { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: .35rem .45rem; border: 1px solid #d6d2c4; border-radius: .6rem; background: #fbfaf5; color: inherit; font: inherit; cursor: pointer; text-align: left; min-height: 0; }
+.ev-celda.hoy { outline: 2px solid #2a6c73; }
+.ev-celda.elegida { background: #2a6c73; color: #fff; border-color: #2a6c73; }
+.ev-marcas { display: flex; align-items: center; gap: .25rem; align-self: stretch; justify-content: flex-end; }
+.ev-marcas small { font-weight: 700; }
+.eventos-dia { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .5rem; }
+.eventos-dia > ul { flex: 1; min-height: 4rem; overflow-y: auto; margin: 0; }
+.eventos-dia h3 { margin: 0; }
+.ev-item { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; }
+.ev-item p { margin: .15rem 0 0; display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+.ev-form { flex: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem .5rem; }
+.ev-form > label { grid-column: span 2; }
+.ev-form label { min-width: 0; }
+.ev-form select, .ev-form input { width: 100%; min-width: 0; }
+.ev-form > label:nth-child(4), .ev-form > .ev-notas { grid-column: span 3; }
+.ev-form .boton { grid-column: span 6; }
+@media (max-width: 899px) {
+  .eventos-cuerpo { display: block; overflow-y: auto; }
+  .eventos-cal { min-height: 22rem; }
+  .eventos-dia { overflow: visible; }
+  .eventos-dia > ul { overflow: visible; flex: none; }
+  .eventos-dia { margin-top: .8rem; }
+}
+.inicio-bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .8rem; margin: 1rem 0; }
+.bloque-ia { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+.bloque-ia p { margin: .25rem 0 .5rem; }
+.bloque-ia .consejo { white-space: pre-line; }
