@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bell, BellOff, CalendarSync, CircleCheck, CircleAlert, CreditCard, Download, Mail, Settings, Smartphone, Unplug } from 'lucide-react'
+import { Bell, BellOff, CalendarSync, CircleCheck, CircleAlert, CreditCard, Download, Mail, Settings, Smartphone, Unplug, Wallet } from 'lucide-react'
 import { api } from '../api'
 import { Sincronizar } from './CalendarioPanel'
 import PayoneerConexion from './PayoneerConexion'
@@ -70,6 +70,55 @@ function Correo({ datos, pedir }) {
   )
 }
 const PASOS = PASOS_CORREO
+
+const PASOS_MP = [
+  <>Ingresá a <strong>mercadopago.com.ar/developers</strong> con la cuenta de Mercado Pago de la finca (la que recibe los cobros) y tocá <strong>Tus integraciones</strong>.</>,
+  <>Tocá <strong>Crear aplicación</strong>. Poné un nombre, por ejemplo "Web Terranea", y elegí <strong>Pagos online</strong> y <strong>Checkout Pro</strong>. Aceptá los términos y creala.</>,
+  <>Entrá a la aplicación y andá a <strong>Credenciales de producción</strong> (menú de la izquierda). Si Mercado Pago pide activar las credenciales, completá los datos del negocio que te pide.</>,
+  <>Copiá el <strong>Access Token</strong>. Empieza con <strong>APP_USR-</strong> y es largo. No copies la "Public Key".</>,
+  <>Pegalo acá abajo, tocá <strong>Guardar</strong> y después <strong>Probar conexión</strong>. Si sale bien, muestra la cuenta que va a recibir los cobros.</>,
+]
+
+function MercadoPago({ datos, pedir }) {
+  const m = datos.mercadopago || {}
+  const [token, setToken] = useState('')
+  const [msg, setMsg] = useState(null)
+  const [ocupado, setOcupado] = useState(false)
+  const guardar = async (e) => {
+    e.preventDefault()
+    if (await pedir('/admin/mercadopago', 'PUT', { token })) { setToken(''); setMsg({ ok: true, texto: 'Access Token guardado. Ahora tocá "Probar conexión".' }) }
+  }
+  const probar = async () => {
+    setOcupado(true)
+    const r = await pedir('/admin/mercadopago/probar', 'POST')
+    setOcupado(false)
+    if (r) setMsg({ ok: r.ok, texto: r.mensaje })
+  }
+  const desconectar = async () => {
+    if (!window.confirm('¿Desconectar Mercado Pago? La web deja de ofrecer ese medio de pago.')) return
+    if (await pedir('/admin/mercadopago', 'DELETE')) setMsg(null)
+  }
+  return (
+    <>
+      <p>Con esta conexión el huésped paga la seña con tarjeta o dinero en cuenta, y la reserva se confirma sola cuando Mercado Pago aprueba el pago.</p>
+      <details className="instructivo">
+        <summary>Cómo obtener el Access Token</summary>
+        <ol className="pasos">{PASOS_MP.map((p, i) => <li key={i}>{p}</li>)}</ol>
+        <p className="aviso">El Access Token da acceso a los cobros: no lo mandes por mail ni por chat. Pegalo solo acá.</p>
+      </details>
+      <form className="formulario" onSubmit={guardar}>
+        <label>Access Token<input type="password" required autoComplete="new-password" spellCheck="false" value={token} onChange={(e) => { setMsg(null); setToken(e.target.value) }} placeholder={m.conToken ? 'Guardado. Pegá otro solo si querés cambiarlo' : 'APP_USR-…'} /></label>
+        <div className="acciones-reserva">
+          <button className="boton grande">Guardar</button>
+          <button type="button" className="boton borde" onClick={probar} disabled={ocupado || !m.conToken}>{ocupado ? 'Probando…' : 'Probar conexión'}</button>
+          {m.origen === 'panel' && <button type="button" className="enlace" onClick={desconectar}><Unplug size={18} />Desconectar</button>}
+        </div>
+        {m.origen === 'servidor' && <p className="aviso">Hoy Mercado Pago funciona con la configuración del servidor. Si guardás un token acá, pasa a usarse este.</p>}
+        {msg && <p className={msg.ok ? 'aviso' : 'error'} role="status">{msg.texto}</p>}
+      </form>
+    </>
+  )
+}
 
 function Avisos({ token, setError, pendientes }) {
   const [estado, setEstado] = useState(null)
@@ -144,6 +193,7 @@ export default function Ajustes({ datos, pedir, token, setError }) {
   const calOk = cal.length > 0 && cal.every((c) => c.ultima_sync && !c.error)
   const p = datos.payoneer || {}
   const c = datos.correoConfig || {}
+  const m = datos.mercadopago || {}
   const pend = (datos.reservas || []).filter((r) => r.estado === 'pendiente' && r.origen !== 'externo').length + (datos.mensajes || []).filter((m) => m.estado === 'nuevo').length
   return (
     <>
@@ -154,6 +204,9 @@ export default function Ajustes({ datos, pedir, token, setError }) {
       </Bloque>
       <Bloque icono={CreditCard} titulo="Payoneer" estado={<Estado ok={!!p.activo} texto={p.activo ? `Conectado (${p.modo === 'real' ? 'cobros reales' : 'prueba'})` : p.completo ? 'Guardado, falta probar' : 'Sin conectar'} />}>
         <PayoneerConexion datos={datos} pedir={pedir} />
+      </Bloque>
+      <Bloque icono={Wallet} titulo="Mercado Pago" estado={<Estado ok={m.conToken && m.probado} texto={m.conToken ? (m.probado ? `Conectado${m.cuenta ? `: ${m.cuenta}` : ''}` : 'Guardado, falta probar') : 'Sin conectar'} />}>
+        <MercadoPago datos={datos} pedir={pedir} />
       </Bloque>
       <Bloque icono={Mail} titulo="Correo de la finca" estado={<Estado ok={!!c.activo && (c.probado || c.origen === 'servidor')} texto={c.activo ? (c.probado || c.origen === 'servidor' ? `Conectado: ${c.usuario}` : 'Guardado, falta probar') : 'Sin conectar'} />}>
         <Correo datos={datos} pedir={pedir} />

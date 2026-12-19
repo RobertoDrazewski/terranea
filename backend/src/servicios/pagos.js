@@ -10,13 +10,13 @@ export async function confirmarPorCorreo(r, pdfBase64) {
   return enviar({ to: r.email, subject: c.asunto, text: c.text, html: c.html, attachments: pdfBase64 ? [{ filename: `terranea-${r.codigo}.pdf`, content: Buffer.from(pdfBase64, 'base64') }] : undefined })
 }
 
-const token = process.env.MP_ACCESS_TOKEN
-export const simulados = () => !token && process.env.PAGOS_SIMULADOS === 'true'
+import { token as tokenMP } from './mercadopago.js'
+export const simulados = () => !tokenMP() && process.env.PAGOS_SIMULADOS === 'true'
 
 const mp = async (ruta, cuerpo) => {
   const r = await fetch(`https://api.mercadopago.com${ruta}`, {
     method: cuerpo ? 'POST' : 'GET',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${tokenMP()}`, 'Content-Type': 'application/json' },
     body: cuerpo && JSON.stringify(cuerpo),
   })
   if (!r.ok) throw new Error(`Mercado Pago respondió ${r.status}`)
@@ -25,7 +25,7 @@ const mp = async (ruta, cuerpo) => {
 
 export async function iniciarPago(reserva, montoArs) {
   if (simulados()) return { simulado: true }
-  if (!token) return { sinPagos: true }
+  if (!tokenMP()) return { sinPagos: true }
   const base = process.env.URL_PUBLICA
   const p = await mp('/checkout/preferences', {
     items: [{ title: `Seña reserva ${reserva.codigo}`, quantity: 1, unit_price: montoArs, currency_id: 'ARS' }],
@@ -59,7 +59,7 @@ export function acreditar(codigoReserva, proveedor, referencia, montoArs) {
 
 // El aviso solo trae un id: el estado se consulta siempre a Mercado Pago
 export async function confirmarPagoMP(id) {
-  if (!token || !/^\d+$/.test(id)) return
+  if (!tokenMP() || !/^\d+$/.test(id)) return
   const p = await mp(`/v1/payments/${id}`)
   if (p.status === 'approved') acreditar(p.external_reference, 'mercadopago', String(p.id), p.transaction_amount)
 }

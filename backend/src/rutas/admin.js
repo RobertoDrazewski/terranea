@@ -15,6 +15,7 @@ import { sugerirBanner, editarFoto, asesorar, IDIOMAS } from '../servicios/chat.
 import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
 import * as payoneer from '../servicios/payoneer.js'
+import * as mercadopago from '../servicios/mercadopago.js'
 
 export const admin = Router()
 
@@ -50,6 +51,7 @@ admin.get('/datos', (req, res) => {
     payoneer: payoneer.estado(),
     correo: hayCorreo(),
     correoConfig: estadoCorreo(),
+    mercadopago: mercadopago.estado(),
   })
 })
 admin.get('/nodos', async (req, res) => {
@@ -312,6 +314,14 @@ admin.put('/tarifas', (req, res) => {
   }
   res.json({ ok: true })
 })
+admin.put('/mercadopago', (req, res) => {
+  const t = String(req.body.token ?? '').trim()
+  if (!/^(APP_USR|TEST)-[A-Za-z0-9_-]{20,}$/.test(t)) return mal(res, 'El Access Token tiene que empezar con APP_USR- (o TEST-) y estar completo, sin espacios.')
+  mercadopago.guardar(t)
+  res.json({ ok: true })
+})
+admin.post('/mercadopago/probar', limite(10, 5), async (req, res) => res.json(await mercadopago.probar()))
+admin.delete('/mercadopago', (req, res) => { mercadopago.desconectar(); res.json({ ok: true }) })
 admin.put('/correo', (req, res) => {
   const lim = (v, n) => String(v ?? '').trim().slice(0, n)
   const usuario = lim(req.body.usuario, 120).toLowerCase(), destino = lim(req.body.destino, 120).toLowerCase()

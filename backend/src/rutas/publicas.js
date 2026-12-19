@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
 import { cotizar, esFecha, hayCruce, ocupadas, hoy } from '../precios.js'
+import { token as tokenMP } from '../servicios/mercadopago.js'
 import { iniciarPago, acreditar, confirmarPagoMP, simulados } from '../servicios/pagos.js'
 import * as payoneer from '../servicios/payoneer.js'
 import { PROVINCIAS } from '../lugares.js'
@@ -22,7 +23,7 @@ publicas.get('/clima', async (req, res) => {
   try { res.json(await clima()) } catch (e) { res.status(502).json({ error: e.message }) }
 })
 
-const mpActivo = () => !!process.env.MP_ACCESS_TOKEN || simulados()
+const mpActivo = () => !!tokenMP() || simulados()
 const medios = (a) => ({ mercadopago: mpActivo(), transferencia_usd: !!a.transf_usd_alias, payoneer: true })
 const MEDIOS = ['mercadopago', 'transferencia_usd', 'payoneer']
 
