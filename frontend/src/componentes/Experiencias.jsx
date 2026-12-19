@@ -22,7 +22,6 @@ function Sunsets() {
       <figure className="exp-foto">
         <img src={foto('sunset')} alt={t('sunsets.alt')} width="1152" height="864" loading="lazy" />
         {!fechas.length && <figcaption className="lanza-cartel">{t('sunsets.proximamente')}</figcaption>}
-        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>
       <div className="exp-cuerpo">
         <div className="duo-titulo"><Sunset size={30} strokeWidth={1.3} aria-hidden="true" /><h2>{t('sunsets.titulo')}</h2></div>
@@ -55,6 +54,7 @@ function Sunsets() {
 function Eventos() {
   const { t } = useTranslation()
   const [estado, setEstado] = useState('')
+  const [abierto, setAbierto] = useState(false)
   const enviar = async (e) => {
     e.preventDefault()
     const f = e.target
@@ -70,26 +70,34 @@ function Eventos() {
     <article id="eventos" className="exp-slide">
       <figure className="exp-foto">
         <img src={foto('eventos')} alt={t('eventos.alt')} width="1152" height="864" loading="lazy" />
-        <span className="ilustrativa">{t('extra.ilustrativa')}</span>
       </figure>
       <div className="exp-cuerpo">
         <div className="duo-titulo"><Wine size={30} strokeWidth={1.3} aria-hidden="true" /><h2>{t('eventos.titulo')}</h2></div>
-        <p>{t('eventos.texto')}</p>
-        <ul className="duo-lista">
-          <li><Info size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
-          <li><ShieldCheck size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.casa')}</p></li>
-          <li><Leaf size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.tranquilidad')}</p></li>
-        </ul>
-        <form id="consultar-evento" className="exp-form" onSubmit={enviar}>
-          <label>{t('formulario.nombre')}<input name="nombre" required /></label>
-          <label>{t('formulario.email')}<input name="email" type="email" required /></label>
-          <label>{t('formulario.telefono')}<input name="telefono" type="tel" /></label>
-          <label>{t('eventos.fecha')}<input name="fecha" type="date" /></label>
-          <label>{t('eventos.personas')}<input name="personas" type="number" min="2" max="500" required /></label>
-          <label className="ancho">{t('eventos.mensaje')}<textarea name="texto" rows="2" /></label>
-          <button className="boton claro" type="submit"><Send size={20} />{t('eventos.enviar')}</button>
-          {estado && <p role="status" className={estado === 'fallo' ? 'error' : ''}>{t(`contacto.${estado}`)}</p>}
-        </form>
+        {!abierto && <p>{t('eventos.texto')}</p>}
+        {!abierto ? (
+          <>
+            <ul className="duo-lista">
+              <li><Info size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
+              <li><ShieldCheck size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.casa')}</p></li>
+              <li><Leaf size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.tranquilidad')}</p></li>
+            </ul>
+            <button type="button" className="boton claro" onClick={() => setAbierto(true)}><Send size={20} />{t('eventos.enviar')}</button>
+          </>
+        ) : (
+          <form id="consultar-evento" className="exp-form" onSubmit={enviar}>
+            <label>{t('formulario.nombre')}<input name="nombre" required /></label>
+            <label>{t('formulario.email')}<input name="email" type="email" required /></label>
+            <label>{t('formulario.telefono')}<input name="telefono" type="tel" /></label>
+            <label>{t('eventos.fecha')}<input name="fecha" type="date" /></label>
+            <label>{t('eventos.personas')}<input name="personas" type="number" min="2" max="500" required /></label>
+            <label className="ancho">{t('eventos.mensaje')}<textarea name="texto" rows="2" /></label>
+            <div className="exp-form-acciones">
+              <button className="boton claro" type="submit"><Send size={20} />{t('eventos.enviar')}</button>
+              <button type="button" className="enlace" onClick={() => setAbierto(false)}>‹</button>
+            </div>
+            {estado && <p role="status" className={estado === 'fallo' ? 'error' : ''}>{t(`contacto.${estado}`)}</p>}
+          </form>
+        )}
       </div>
     </article>
   )
