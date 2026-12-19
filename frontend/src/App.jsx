@@ -37,9 +37,34 @@ const irA = (id) => (e) => {
 let cerrarMenu = () => {}
 const Enlace = ({ a, children, ...resto }) => <a href={`#${a}`} onClick={(e) => { cerrarMenu(); irA(a)(e) }} {...resto}>{children}</a>
 
+// Los bloques entran desde lados opuestos al bajar: texto por un lado, imágenes por el otro, y se alterna en cada sección
+function useEntradas() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const raiz = document.documentElement
+    const secciones = [...document.querySelectorAll('main > section')]
+    const textos = '.bloque, .vino-texto, .intro > *'
+    const medios = '.carril, .nosotros-fotos, .exp-pista, .promos-pista, iframe, .reserva-cuerpo'
+    const marcados = []
+    secciones.forEach((sec, i) => {
+      if (sec.classList.contains('portada')) return
+      const d = i % 2 ? 1 : -1
+      sec.querySelectorAll(textos).forEach((el) => { el.dataset.entra = d > 0 ? 'der' : 'izq'; marcados.push(el) })
+      sec.querySelectorAll(medios).forEach((el) => { if (!el.closest('[data-entra]')) { el.dataset.entra = d > 0 ? 'izq' : 'der'; marcados.push(el) } })
+    })
+    raiz.classList.add('con-entradas')
+    const ojo = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('entro'); ojo.unobserve(e.target) }
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 })
+    marcados.forEach((el) => ojo.observe(el))
+    return () => { ojo.disconnect(); raiz.classList.remove('con-entradas'); marcados.forEach((el) => { delete el.dataset.entra; el.classList.remove('entro') }) }
+  }, [])
+}
+
 export default function App() {
   const { t, i18n } = useTranslation()
   const [menu, setMenu] = useState(false)
+  useEntradas()
   const [arriba, setArriba] = useState(true)
   const cerrarRef = useRef(null)
   useEffect(() => {
