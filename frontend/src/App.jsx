@@ -271,7 +271,7 @@ export default function App() {
         <section id="nosotros" className="nosotros">
           <div className="nosotros-fotos">
             <figure className="ancha"><img src={foto('h-anfitriones')} alt="" loading="lazy" /><figcaption><p>{t('nosotros.p1')}</p></figcaption></figure>
-            {['q-vendimia', 'q-vinedo', 'q-perro', 'q-don'].map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" />)}
+            {['q-vendimia', 'q-vinedo', 'q-perro', 'q-don', 'q-arbol'].map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" />)}
           </div>
           <div className="bloque">
             <h2>{t('nosotros.titulo')}</h2>

@@ -1061,3 +1061,7 @@ section#chef .acciones .boton { width: 100%; justify-content: center; text-align
   #nosotros .nosotros-fotos img:not(figure img) { grid-row: auto; width: 100%; height: auto; aspect-ratio: 1; }
   #nosotros .bloque > p { grid-column: 1 / -1; margin-top: 1rem; }
 }
+
+/* Quiénes somos: la flor de la finca, como una foto más en una franja ancha al final */
+#nosotros .nosotros-fotos img[src*="q-arbol"] { grid-column: 1 / -1; width: 100%; height: clamp(11rem, 48vw, 16rem); aspect-ratio: auto; object-fit: cover; object-position: 50% 45%; }
+@media (min-width: 900px) { #nosotros .nosotros-fotos img[src*="q-arbol"] { height: 100%; } }
