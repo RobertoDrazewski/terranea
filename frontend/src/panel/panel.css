@@ -326,8 +326,11 @@ code { overflow-wrap: anywhere; }
 .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .banners-form input, .banners-form select, .ia-foto input { width: 100%; min-width: 0; }
 @media (max-width: 899px) {
-  .panel > nav button { flex: 1 1 0; min-width: 0; font-size: .54rem; letter-spacing: 0; padding: .45rem .1rem; }
-  .panel > nav button svg { width: 22px; height: 22px; }
+  /* Cinco herramientas a la vista y el resto se desliza: así ningún nombre se pisa con otro */
+  .panel > nav { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .panel > nav button { flex: 0 0 19vw; min-width: 4.4rem; scroll-snap-align: start; font-size: .62rem; letter-spacing: 0; padding: .45rem .15rem; overflow: hidden; }
+  .panel > nav button .n-corto { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .panel > nav button svg { width: 24px; height: 24px; flex: none; }
   .calendario-pantalla .leyenda-canales { display: none; }
   .calendario-pantalla .cal-botones { margin-left: 0; }
 }
