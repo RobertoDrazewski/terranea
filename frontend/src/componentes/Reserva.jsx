@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CircleCheck, CreditCard, FileDown, MessageCircle } from 'lucide-react'
 import Calendario from './Calendario'
 import { api, usd, ars, fecha } from '../api'
 import { logo } from '../fotos'
+import CobroInfo from './CobroInfo'
+import { paisesOrdenados, PROVINCIAS } from '../paises'
+import { WHATSAPP } from './WhatsApp'
 
-export const WHATSAPP = '5492615708475'
-const vacio = { nombre: '', email: '', telefono: '', pais: '' }
+export { WHATSAPP }
+const vacio = { nombre: '', email: '', telefono: '', pais: '', provincia: '' }
 
 export default function Reserva({ sitio }) {
   const { t, i18n } = useTranslation()
@@ -17,6 +20,7 @@ export default function Reserva({ sitio }) {
   const [aviso, setAviso] = useState('')
   const [hecha, setHecha] = useState(null)
   const [enviando, setEnviando] = useState(false)
+  const [medio, setMedio] = useState('')
 
   // Los requisitos de base están traducidos; los que se carguen en el panel salen en español o inglés
   const requisito = (r) => {
@@ -24,6 +28,12 @@ export default function Reserva({ sitio }) {
     if (base) return t(`extra.${base}`)
     return i18n.language === 'es' ? r.texto_es : r.texto_en
   }
+
+  // Argentina paga en pesos o en dólares por transferencia; el exterior, en dólares
+  const permitidos = (pais) => (pais === 'AR' ? ['mercadopago', 'transferencia_usd'] : ['transferencia_usd', 'payoneer']).filter((m) => sitio?.medios?.[m])
+  const medios = persona.pais ? permitidos(persona.pais) : []
+  useEffect(() => { if (!medios.includes(medio)) setMedio(medios[0] || '') }, [persona.pais, sitio]) // eslint-disable-line react-hooks/exhaustive-deps
+  const paises = useMemo(() => paisesOrdenados(i18n.language), [i18n.language])
 
   const elegir = (f) => setFechas(!fechas.entrada || fechas.salida || f <= fechas.entrada ? { entrada: f, salida: '' } : { ...fechas, salida: f })
 
@@ -50,9 +60,9 @@ export default function Reserva({ sitio }) {
     setEnviando(true)
     setAviso('')
     try {
-      const r = await api('/reservas', { metodo: 'POST', cuerpo: { ...persona, ...fechas, huespedes, idioma: i18n.language } })
+      const r = await api('/reservas', { metodo: 'POST', cuerpo: { ...persona, ...fechas, huespedes, medio, idioma: i18n.language } })
       if (r.pago.url) return window.location.assign(r.pago.url)
-      setHecha({ ...r, paso: r.pago.simulado ? 'pagar' : 'recibida' })
+      setHecha({ ...r, paso: r.pago.simulado ? 'pagar' : r.pago.horas ? 'manual' : 'recibida' })
     } catch (err) {
       setAviso(t(`reserva.errores.${err.message}`, { defaultValue: t('reserva.errores.red') }))
     } finally {
@@ -88,8 +98,9 @@ export default function Reserva({ sitio }) {
         <div className="resultado" role="status">
           {hecha.paso === 'pagar' ? <CreditCard size={36} /> : <CircleCheck size={36} />}
           <div>
-            <h3>{t(`reserva.${hecha.paso}`)}</h3>
-            <p>{hecha.reserva.codigo}. {fecha(hecha.reserva.entrada)} - {fecha(hecha.reserva.salida)}. {t('reserva.sena')}: {ars(hecha.detalle.senaArs)}</p>
+            <h3>{hecha.paso === 'manual' ? t('reserva.recibida') : t(`reserva.${hecha.paso}`)}</h3>
+            <p>{hecha.reserva.codigo}. {fecha(hecha.reserva.entrada)} - {fecha(hecha.reserva.salida)}. {t('reserva.sena')}: {hecha.paso === 'manual' ? usd(hecha.detalle.sena) : ars(hecha.detalle.senaArs)}</p>
+            {hecha.paso === 'manual' && <CobroInfo pago={hecha.pago} montoUsd={hecha.detalle.sena} codigo={hecha.reserva.codigo} />}
             {hecha.paso === 'pagar'
               ? <button className="boton" onClick={pagar}>{t('reserva.pagarPrueba')}</button>
               : <button className="boton" onClick={descargar}><FileDown size={20} />{t('reserva.pdf')}</button>}
@@ -118,16 +129,40 @@ export default function Reserva({ sitio }) {
                 <div><dt>{t('reserva.sena')}</dt><dd>{usd(precio.sena)} ({ars(precio.senaArs)})</dd></div>
               </dl>
             )}
-            {precio && ['nombre', 'email', 'telefono', 'pais'].map((c) => (
+            {precio && ['nombre', 'email', 'telefono'].map((c) => (
               <label key={c}>{t(`formulario.${c}`)}
-                <input type={c === 'email' ? 'email' : 'text'} required={c !== 'pais'} value={persona[c]} onChange={(e) => setPersona({ ...persona, [c]: e.target.value })} />
+                <input type={c === 'email' ? 'email' : c === 'telefono' ? 'tel' : 'text'} required value={persona[c]} onChange={(e) => setPersona({ ...persona, [c]: e.target.value })} />
               </label>
             ))}
+            {precio && (
+              <label>{t('formulario.pais')}
+                <select required value={persona.pais} onChange={(e) => setPersona({ ...persona, pais: e.target.value, provincia: '' })}>
+                  <option value="">{t('reserva.elegirPais')}</option>
+                  {paises.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+                </select>
+              </label>
+            )}
+            {precio && persona.pais === 'AR' && (
+              <label>{t('reserva.provincia')}
+                <select required value={persona.provincia} onChange={(e) => setPersona({ ...persona, provincia: e.target.value })}>
+                  <option value="">{t('reserva.elegirProvincia')}</option>
+                  {PROVINCIAS.map((p) => <option key={p}>{p}</option>)}
+                </select>
+              </label>
+            )}
+            {precio && medios.length > 0 && (
+              <fieldset className="medios">
+                <legend>{t('reserva.medioTitulo')}</legend>
+                {medios.map((m) => (
+                  <label key={m} className="medio"><input type="radio" name="medio" checked={medio === m} onChange={() => setMedio(m)} /><span>{t(`reserva.medios.${m}`)}</span></label>
+                ))}
+              </fieldset>
+            )}
             {sitio?.requisitos.length > 0 && (
               <ul className="requisitos">{sitio.requisitos.map((r, i) => <li key={i}><CircleCheck size={18} /><span>{requisito(r)}</span></li>)}</ul>
             )}
             {aviso && <p className="error" role="alert">{aviso}</p>}
-            <button className="boton" type="submit" disabled={!precio || enviando}><CreditCard size={20} />{t('reserva.boton')}</button>
+            <button className="boton" type="submit" disabled={!precio || enviando || !medio}><CreditCard size={20} />{t('reserva.boton')}</button>
             <a className="boton borde" href={consulta} target="_blank" rel="noreferrer"><MessageCircle size={20} />WhatsApp</a>
           </form>
         </div>

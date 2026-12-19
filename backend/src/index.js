@@ -5,6 +5,8 @@ import { admin } from './rutas/admin.js'
 import { nodo } from './rutas/nodo.js'
 import { sincronizar } from './servicios/ical.js'
 import { actualizarDolar } from './servicios/dolar.js'
+import { q } from './db.js'
+import { avisar } from './servicios/correo.js'
 
 const app = express()
 app.set('trust proxy', 1)
@@ -25,6 +27,7 @@ if (existsSync(web)) {
   })
   app.use(express.static(web, { extensions: ['html'], redirect: false }))
   app.use('/panel', (req, res) => res.sendFile(`${web}/panel.html`))
+  app.use('/pagar', (req, res) => res.set('X-Robots-Tag', 'noindex').sendFile(`${web}/index.html`))
   app.use((req, res) => res.status(404).sendFile(`${web}/index.html`))
 }
 
@@ -36,3 +39,11 @@ setInterval(sincronizar, 30 * 60_000).unref()
 
 actualizarDolar()
 setInterval(actualizarDolar, 60 * 60_000).unref()
+
+// Las reservas de Booking que no pagaron en plazo: se le avisa una sola vez a Facundo, él decide en Booking
+setInterval(() => {
+  for (const r of q.todos("SELECT * FROM reservas WHERE estado = 'pendiente' AND canal = 'booking' AND vencida_avisada = 0 AND vence_en < datetime('now')")) {
+    q.correr('UPDATE reservas SET vencida_avisada = 1 WHERE id = ?', r.id)
+    avisar(`Venció el plazo de pago ${r.codigo}`, `${r.nombre} (Booking n° ${r.ref_externa}) no pagó la seña. Entrá al panel para cancelarla o escribirle.`)
+  }
+}, 60_000).unref()

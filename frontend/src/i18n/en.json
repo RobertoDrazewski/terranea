@@ -135,12 +135,36 @@
       "minimo": "Minimum stay is {{minimo}} nights.",
       "fechas": "Please check your dates.",
       "datos": "Please check your details.",
-      "red": "We could not connect. Write to us on WhatsApp."
+      "red": "We could not connect. Write to us on WhatsApp.",
+      "medio": "That payment method is not available.",
+      "vencida": "The time limit for this booking has expired.",
+      "avisado": "We do not have your booking loaded yet. Terranea has been notified and will write to you with the payment link.",
+      "noencontrada": "We could not find that booking. Check the number and email."
     },
     "libre": "Available",
     "ocupado": "Booked",
     "elegido": "Your choice",
-    "maximo": "Maximum sleeping capacity: {{n}} guests."
+    "maximo": "Maximum sleeping capacity: {{n}} guests.",
+    "provincia": "Province",
+    "elegirPais": "Choose your country",
+    "elegirProvincia": "Choose your province",
+    "medioTitulo": "How would you like to pay the deposit?",
+    "medios": {
+      "mercadopago": "Mercado Pago, in pesos",
+      "transferencia_usd": "Bank transfer in dollars",
+      "payoneer": "Payoneer, in dollars"
+    },
+    "transf": {
+      "titulo": "Your booking is on hold",
+      "texto": "Transfer {{monto}} and send us the receipt by WhatsApp. We hold the dates for {{horas}} hours.",
+      "alias": "Alias or account",
+      "titular": "Account holder",
+      "comprobante": "Send receipt"
+    },
+    "payoneer": {
+      "titulo": "Your booking is on hold",
+      "texto": "We will email you a Payoneer payment request for {{monto}}. We hold the dates for {{horas}} hours."
+    }
   },
   "nosotros": {
     "titulo": "About us",
@@ -388,5 +412,18 @@
     "titulo": "The Maipú wine route",
     "texto": "Maipú is the cradle of Mendoza winemaking and is home to some of the oldest wineries in the whole province. The vast majority can be visited in a single day, just minutes from Terranea.",
     "boton": "Ask about winery visits"
+  },
+  "pagar": {
+    "titulo": "Pay the deposit for your booking",
+    "texto": "Booking of {{nombre}}, from {{entrada}} to {{salida}}.",
+    "monto": "Deposit to pay",
+    "yaPagada": "The deposit for this booking is already paid. Thank you.",
+    "noEncontrada": "We could not find that booking. Check the link or write to us on WhatsApp.",
+    "buscarTitulo": "Pay the deposit for my Booking.com reservation",
+    "buscarTexto": "Enter your Booking.com reservation number and the email you used to book.",
+    "numero": "Booking.com reservation number",
+    "buscar": "Find my booking",
+    "continuar": "Continue",
+    "volver": "Back to the website"
   }
 }

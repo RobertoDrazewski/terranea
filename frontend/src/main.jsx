@@ -10,6 +10,8 @@ import App from './App'
 import './estilos.css'
 
 const Panel = lazy(() => import('./panel/Panel'))
-const enPanel = window.location.pathname.startsWith('/panel')
+const Pagar = lazy(() => import('./componentes/Pagar'))
+const ruta = window.location.pathname
+const pantalla = ruta.startsWith('/panel') ? <Panel /> : ruta.startsWith('/pagar') ? <Pagar /> : null
 
-createRoot(document.getElementById('root')).render(enPanel ? <Suspense><Panel /></Suspense> : <App />)
+createRoot(document.getElementById('root')).render(pantalla ? <Suspense>{pantalla}</Suspense> : <App />)

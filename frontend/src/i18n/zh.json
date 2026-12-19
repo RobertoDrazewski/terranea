@@ -135,12 +135,36 @@
       "minimo": "最少入住{{minimo}}晚。",
       "fechas": "请检查所选日期。",
       "datos": "请检查您的信息。",
-      "red": "无法连接，请通过 WhatsApp 联系我们。"
+      "red": "无法连接，请通过 WhatsApp 联系我们。",
+      "medio": "该支付方式不可用。",
+      "vencida": "此预订已超过期限。",
+      "avisado": "我们尚未录入您的预订。已通知 Terranea，我们会将付款链接发送给您。",
+      "noencontrada": "未找到该预订，请检查编号和邮箱。"
     },
     "libre": "可预订",
     "ocupado": "已订",
     "elegido": "您的选择",
-    "maximo": "最多可住 {{n}} 位客人。"
+    "maximo": "最多可住 {{n}} 位客人。",
+    "provincia": "省份",
+    "elegirPais": "请选择国家",
+    "elegirProvincia": "请选择省份",
+    "medioTitulo": "您希望如何支付定金？",
+    "medios": {
+      "mercadopago": "Mercado Pago（阿根廷比索）",
+      "transferencia_usd": "美元转账",
+      "payoneer": "Payoneer（美元）"
+    },
+    "transf": {
+      "titulo": "您的预订已保留",
+      "texto": "请转账 {{monto}}，并通过 WhatsApp 发送付款凭证。日期将为您保留 {{horas}} 小时。",
+      "alias": "别名或账户",
+      "titular": "户名",
+      "comprobante": "发送凭证"
+    },
+    "payoneer": {
+      "titulo": "您的预订已保留",
+      "texto": "我们将通过电子邮件向您发送 {{monto}} 的 Payoneer 付款请求。日期将为您保留 {{horas}} 小时。"
+    }
   },
   "nosotros": {
     "titulo": "关于我们",
@@ -377,5 +401,18 @@
     "titulo": "迈普葡萄酒之路",
     "texto": "迈普是门多萨葡萄种植与酿酒业的摇篮，拥有全省最古老的一批酒庄。绝大多数酒庄一天之内即可参观，距离 Terranea 只有几分钟路程。",
     "boton": "咨询酒庄参观"
+  },
+  "pagar": {
+    "titulo": "支付预订定金",
+    "texto": "{{nombre}} 的预订，{{entrada}} 至 {{salida}}。",
+    "monto": "应付定金",
+    "yaPagada": "此预订的定金已支付，谢谢。",
+    "noEncontrada": "未找到该预订。请检查链接或通过 WhatsApp 联系我们。",
+    "buscarTitulo": "支付我的 Booking 预订定金",
+    "buscarTexto": "请输入 Booking 预订编号以及预订时使用的电子邮箱。",
+    "numero": "Booking 预订编号",
+    "buscar": "查找我的预订",
+    "continuar": "继续",
+    "volver": "返回网站"
   }
 }

@@ -135,12 +135,36 @@
       "minimo": "La estadía mínima es de {{minimo}} noches.",
       "fechas": "Revise las fechas elegidas.",
       "datos": "Revise sus datos.",
-      "red": "No pudimos conectar. Escríbanos por WhatsApp."
+      "red": "No pudimos conectar. Escríbanos por WhatsApp.",
+      "medio": "Ese medio de pago no está disponible.",
+      "vencida": "El plazo de esta reserva venció.",
+      "avisado": "Todavía no tenemos cargada su reserva. Ya avisamos a Terranea: le escribiremos con el enlace de pago.",
+      "noencontrada": "No encontramos esa reserva. Revise el número y el email."
     },
     "libre": "Libre",
     "ocupado": "Ocupado",
     "elegido": "Su elección",
-    "maximo": "Capacidad máxima para dormir: {{n}} huéspedes."
+    "maximo": "Capacidad máxima para dormir: {{n}} huéspedes.",
+    "provincia": "Provincia",
+    "elegirPais": "Elija su país",
+    "elegirProvincia": "Elija su provincia",
+    "medioTitulo": "¿Cómo desea pagar la seña?",
+    "medios": {
+      "mercadopago": "Mercado Pago, en pesos",
+      "transferencia_usd": "Transferencia en dólares",
+      "payoneer": "Payoneer, en dólares"
+    },
+    "transf": {
+      "titulo": "Su reserva está retenida",
+      "texto": "Transfiera {{monto}} y envíenos el comprobante por WhatsApp. Retenemos las fechas por {{horas}} horas.",
+      "alias": "Alias o cuenta",
+      "titular": "Titular",
+      "comprobante": "Enviar comprobante"
+    },
+    "payoneer": {
+      "titulo": "Su reserva está retenida",
+      "texto": "Le enviaremos por email una solicitud de pago de Payoneer por {{monto}}. Retenemos las fechas por {{horas}} horas."
+    }
   },
   "nosotros": {
     "titulo": "Quiénes somos",
@@ -388,5 +412,18 @@
     "titulo": "La ruta del vino de Maipú",
     "texto": "Maipú es la cuna de la vitivinicultura mendocina y reúne algunas de las bodegas más antiguas de toda la provincia. La gran mayoría se puede visitar en el día, a pocos minutos de Terranea.",
     "boton": "Consultar visitas a bodegas"
+  },
+  "pagar": {
+    "titulo": "Pagar la seña de su reserva",
+    "texto": "Reserva de {{nombre}}, del {{entrada}} al {{salida}}.",
+    "monto": "Seña a pagar",
+    "yaPagada": "La seña de esta reserva ya está pagada. Gracias.",
+    "noEncontrada": "No encontramos esa reserva. Revise el enlace o escríbanos por WhatsApp.",
+    "buscarTitulo": "Pagar la seña de mi reserva de Booking",
+    "buscarTexto": "Ingrese el número de reserva de Booking y el email que usó al reservar.",
+    "numero": "Número de reserva de Booking",
+    "buscar": "Buscar mi reserva",
+    "continuar": "Continuar",
+    "volver": "Volver a la web"
   }
 }

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { MessageCircle, Wine, Utensils } from 'lucide-react'
 import { api } from '../api'
 import { hora, tramos } from '../sol'
-import { WHATSAPP } from './Reserva'
+import { WHATSAPP } from './WhatsApp'
 
 export default function Sunsets() {
   const { t, i18n } = useTranslation()

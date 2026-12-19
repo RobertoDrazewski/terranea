@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, FileDown, LogOut, Mail, MessageCircle, Plus, DollarSign, RefreshCw, Trash2 } from 'lucide-react'
+import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, LogOut, DollarSign, RefreshCw, Trash2 } from 'lucide-react'
 import { api, usd, ars, fecha } from '../api'
 import { logo } from '../fotos'
 import Calendario from '../componentes/Calendario'
+import { Reservas, Cobros, CANALES, estadoDe } from './Reservas'
 import './panel.css'
 
-const MENU = [['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays]]
+const MENU = [['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays], ['cobros', 'Cobros y dólar', DollarSign]]
 
 const leer = () => { try { return sessionStorage.getItem('terranea') } catch { return null } }
 const campos = (e) => Object.fromEntries(new FormData(e.target))
 const pdf = () => import('../pdf')
 const wa = (tel, texto) => `https://wa.me/${String(tel).replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`
-const OCUPAN = ['señada', 'confirmada']
 
 export default function Panel() {
   const [token, setToken] = useState(leer)
@@ -58,7 +58,7 @@ export default function Panel() {
   if (!datos) return <p className="ingreso">{error || 'Cargando…'}</p>
 
   const props = { datos, pedir, token, api, setError }
-  const Vista = { reservas: Reservas, calendario: VistaCalendario }[vista]
+  const Vista = { reservas: Reservas, calendario: VistaCalendario, cobros: Cobros }[vista]
 
   return (
     <div className="panel">
@@ -76,74 +76,7 @@ export default function Panel() {
   )
 }
 
-const ORIGEN = { web: 'Web', manual: 'Cargada a mano', externo: 'Airbnb o Booking' }
-const ESTADO = { pendiente: 'Esperando la seña', señada: 'Con seña', confirmada: 'Confirmada', cancelada: 'Cancelada' }
 const Borrar = ({ onClick }) => <button className="enlace" onClick={onClick}><Trash2 size={18} />Borrar</button>
-
-function Reservas({ datos, pedir }) {
-  const [abierto, setAbierto] = useState(false)
-  const hoy = new Date().toLocaleDateString('sv-SE')
-  const bajar = async (r) => (await (await pdf()).comprobante(r)).save(`${r.codigo}.pdf`)
-  const nueva = async (e) => {
-    e.preventDefault()
-    const f = e.target
-    if (await pedir('/admin/reservas', 'POST', campos(e))) { f.reset(); setAbierto(false) }
-  }
-  const lista = [...datos.reservas].filter((r) => r.estado !== 'cancelada').sort((a, b) => (a.salida >= hoy) === (b.salida >= hoy) ? a.entrada.localeCompare(b.entrada) : a.salida >= hoy ? -1 : 1)
-  const nuevas = datos.mensajes.filter((m) => m.estado === 'nuevo')
-  return (
-    <>
-      <h2>Reservas</h2>
-      <button className="boton grande" onClick={() => setAbierto(!abierto)}><Plus size={22} />Cargar una reserva o bloquear fechas</button>
-      {abierto && (
-        <form className="tarjeta formulario" onSubmit={nueva}>
-          <label>Llegada<input type="date" name="entrada" required /></label>
-          <label>Salida<input type="date" name="salida" required /></label>
-          <label>Nombre (si es un bloqueo, dejalo vacío)<input name="nombre" /></label>
-          <label>Teléfono<input name="telefono" /></label>
-          <label>Cantidad de personas<input type="number" name="huespedes" min="0" max="7" /></label>
-          <button className="boton grande">Guardar</button>
-        </form>
-      )}
-      {!lista.length && <p className="vacio">Todavía no hay reservas.</p>}
-      <ul className="reservas">
-        {lista.map((r) => (
-          <li key={r.id} className={`tarjeta ${r.salida < hoy ? 'pasada' : ''}`}>
-            <div>
-              <strong>{r.nombre || 'Sin nombre'}</strong>
-              <p>{fecha(r.entrada)} al {fecha(r.salida)}{r.huespedes ? `, ${r.huespedes} personas` : ''}</p>
-              <p>{usd(r.total_usd)} · {ORIGEN[r.origen] || r.origen} · <b>{ESTADO[r.estado] || r.estado}</b></p>
-            </div>
-            <div className="acciones-reserva">
-              {r.origen !== 'externo' && r.estado !== 'confirmada' && <button className="boton" onClick={() => pedir(`/admin/reservas/${r.id}`, 'PUT', { estado: 'confirmada' })}>Confirmar</button>}
-              {r.origen !== 'externo' && <button className="boton borde" onClick={() => window.confirm('¿Cancelar esta reserva? Las fechas quedan libres.') && pedir(`/admin/reservas/${r.id}`, 'PUT', { estado: 'cancelada' })}>Cancelar</button>}
-              {r.telefono && <a className="enlace" href={wa(r.telefono, `Hola ${r.nombre}, te escribimos de Terranea por tu reserva ${r.codigo}.`)} target="_blank" rel="noreferrer"><MessageCircle size={18} />WhatsApp</a>}
-              {r.origen !== 'externo' && <button className="enlace" onClick={() => bajar(r)}><FileDown size={18} />PDF</button>}
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <h3>Consultas de la web{nuevas.length ? ` (${nuevas.length} nuevas)` : ''}</h3>
-      {!datos.mensajes.length && <p className="vacio">No hay consultas.</p>}
-      <ul className="reservas">
-        {datos.mensajes.map((m) => (
-          <li key={m.id} className="tarjeta">
-            <div>
-              <strong>{m.nombre}</strong>
-              <p className="texto-consulta">{m.texto}</p>
-            </div>
-            <div className="acciones-reserva">
-              <a className="boton borde" href={`mailto:${m.email}?subject=${encodeURIComponent('Terranea Casa Rural')}`}><Mail size={18} />Responder por mail</a>
-              {m.telefono && <a className="enlace" href={wa(m.telefono, `Hola ${m.nombre}, te escribimos de Terranea por tu consulta.`)} target="_blank" rel="noreferrer"><MessageCircle size={18} />WhatsApp</a>}
-              {m.estado === 'nuevo' && <button className="enlace" onClick={() => pedir(`/admin/mensajes/${m.id}`, 'PUT', { estado: 'respondido' })}>Ya la respondí</button>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
@@ -207,7 +140,7 @@ function Precios({ datos, pedir }) {
 function VistaCalendario({ datos, pedir }) {
   const [elegida, setElegida] = useState(null)
   const [copiado, setCopiado] = useState(false)
-  const ocupadas = datos.reservas.filter((r) => OCUPAN.includes(r.estado))
+  const ocupadas = datos.reservas.filter((r) => r.estado !== 'cancelada')
   const enlace = `${window.location.origin}/api/ical/terranea.ics`
   const copiar = async () => { try { await navigator.clipboard.writeText(enlace); setCopiado(true) } catch { window.prompt('Copiá este enlace:', enlace) } }
   const alta = async (e, ruta) => {
@@ -220,7 +153,8 @@ function VistaCalendario({ datos, pedir }) {
       <h2>Calendario</h2>
       <div className="tarjeta calendario-panel">
         <Calendario ocupadas={ocupadas} detalle={(r) => r.nombre} alElegir={(_, r) => setElegida(r)} />
-        {elegida && <p className="detalle"><strong>{elegida.nombre}</strong><br />{fecha(elegida.entrada)} al {fecha(elegida.salida)}<br />{ORIGEN[elegida.origen] || elegida.origen}</p>}
+        <p className="leyenda-canales">{['web', 'booking', 'airbnb', 'manual'].map((c) => <span key={c}><i className={`c-${c}`} />{CANALES[c]}</span>)}<span><i className="c-pendiente" />Pendiente de pago</span></p>
+        {elegida && <p className="detalle"><strong>{elegida.nombre}</strong><br />{fecha(elegida.entrada)} al {fecha(elegida.salida)}<br />{CANALES[elegida.canal] || 'Cargada a mano'} · {estadoDe(elegida).texto}</p>}
       </div>
 
       <h3>Airbnb y Booking</h3>

@@ -135,12 +135,36 @@
       "minimo": "Minimalna liczba nocy: {{minimo}}.",
       "fechas": "Proszę sprawdzić wybrane daty.",
       "datos": "Proszę sprawdzić dane.",
-      "red": "Brak połączenia. Prosimy o wiadomość na WhatsApp."
+      "red": "Brak połączenia. Prosimy o wiadomość na WhatsApp.",
+      "medio": "Ta metoda płatności jest niedostępna.",
+      "vencida": "Termin tej rezerwacji minął.",
+      "avisado": "Rezerwacji jeszcze nie ma w systemie. Terranea została powiadomiona i napisze z linkiem do płatności.",
+      "noencontrada": "Nie znaleziono rezerwacji. Sprawdź numer i e-mail."
     },
     "libre": "Wolne",
     "ocupado": "Zajęte",
     "elegido": "Państwa wybór",
-    "maximo": "Maksymalna liczba miejsc do spania: {{n}} gości."
+    "maximo": "Maksymalna liczba miejsc do spania: {{n}} gości.",
+    "provincia": "Prowincja",
+    "elegirPais": "Wybierz kraj",
+    "elegirProvincia": "Wybierz prowincję",
+    "medioTitulo": "Jak chcą Państwo wpłacić zaliczkę?",
+    "medios": {
+      "mercadopago": "Mercado Pago, w pesos",
+      "transferencia_usd": "Przelew w dolarach",
+      "payoneer": "Payoneer, w dolarach"
+    },
+    "transf": {
+      "titulo": "Rezerwacja jest wstrzymana",
+      "texto": "Prosimy o przelew {{monto}} i przesłanie potwierdzenia przez WhatsApp. Terminy wstrzymujemy na {{horas}} godz.",
+      "alias": "Alias lub konto",
+      "titular": "Właściciel konta",
+      "comprobante": "Wyślij potwierdzenie"
+    },
+    "payoneer": {
+      "titulo": "Rezerwacja jest wstrzymana",
+      "texto": "Wyślemy e-mailem prośbę o płatność Payoneer na kwotę {{monto}}. Terminy wstrzymujemy na {{horas}} godz."
+    }
   },
   "nosotros": {
     "titulo": "O nas",
@@ -377,5 +401,18 @@
     "titulo": "Szlak wina w Maipú",
     "texto": "Maipú to kolebka winiarstwa w Mendozie i miejsce, gdzie działają niektóre z najstarszych bodeg w całej prowincji. Zdecydowaną większość można zwiedzić w ciągu jednego dnia, zaledwie kilka minut od Terranea.",
     "boton": "Zapytaj o zwiedzanie bodeg"
+  },
+  "pagar": {
+    "titulo": "Wpłata zaliczki za rezerwację",
+    "texto": "Rezerwacja: {{nombre}}, od {{entrada}} do {{salida}}.",
+    "monto": "Zaliczka do wpłaty",
+    "yaPagada": "Zaliczka za tę rezerwację została już wpłacona. Dziękujemy.",
+    "noEncontrada": "Nie znaleźliśmy tej rezerwacji. Sprawdź link lub napisz do nas na WhatsApp.",
+    "buscarTitulo": "Zaliczka za moją rezerwację w Booking",
+    "buscarTexto": "Podaj numer rezerwacji w Booking i adres e-mail użyty przy rezerwacji.",
+    "numero": "Numer rezerwacji w Booking",
+    "buscar": "Znajdź moją rezerwację",
+    "continuar": "Dalej",
+    "volver": "Powrót do strony"
   }
 }

@@ -34,7 +34,7 @@ export default function Calendario({ ocupadas, seleccion = {}, alElegir, idioma 
           const bloqueado = !detalle && (f < hoy || (reserva && !(seleccion.entrada && !seleccion.salida && f > seleccion.entrada)))
           return (
             <button type="button" key={f} disabled={bloqueado} title={reserva && detalle ? detalle(reserva) : undefined}
-              className={`${reserva ? 'ocupado' : ''} ${elegido ? 'elegido' : ''}`} onClick={() => alElegir?.(f, reserva)}>
+              className={`${reserva ? 'ocupado' : ''} ${reserva && detalle ? `c-${reserva.canal || 'manual'}${reserva.estado === 'pendiente' ? ' pend' : ''}` : ''} ${elegido ? 'elegido' : ''}`} onClick={() => alElegir?.(f, reserva)}>
               {i + 1}
             </button>
           )

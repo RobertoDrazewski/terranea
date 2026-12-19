@@ -135,12 +135,36 @@
       "minimo": "Het minimale verblijf is {{minimo}} nachten.",
       "fechas": "Controleer de gekozen data.",
       "datos": "Controleer uw gegevens.",
-      "red": "Geen verbinding. Stuur ons een WhatsApp."
+      "red": "Geen verbinding. Stuur ons een WhatsApp.",
+      "medio": "Deze betaalmethode is niet beschikbaar.",
+      "vencida": "De termijn van deze boeking is verlopen.",
+      "avisado": "Uw boeking is nog niet ingevoerd. Terranea is op de hoogte en schrijft u met de betaallink.",
+      "noencontrada": "Boeking niet gevonden. Controleer nummer en e-mail."
     },
     "libre": "Vrij",
     "ocupado": "Bezet",
     "elegido": "Uw keuze",
-    "maximo": "Maximale slaapcapaciteit: {{n}} gasten."
+    "maximo": "Maximale slaapcapaciteit: {{n}} gasten.",
+    "provincia": "Provincie",
+    "elegirPais": "Kies uw land",
+    "elegirProvincia": "Kies uw provincie",
+    "medioTitulo": "Hoe wilt u de aanbetaling voldoen?",
+    "medios": {
+      "mercadopago": "Mercado Pago, in peso’s",
+      "transferencia_usd": "Overschrijving in dollars",
+      "payoneer": "Payoneer, in dollars"
+    },
+    "transf": {
+      "titulo": "Uw boeking is vastgehouden",
+      "texto": "Maak {{monto}} over en stuur ons het bewijs via WhatsApp. Wij houden de data {{horas}} uur vast.",
+      "alias": "Alias of rekening",
+      "titular": "Rekeninghouder",
+      "comprobante": "Bewijs sturen"
+    },
+    "payoneer": {
+      "titulo": "Uw boeking is vastgehouden",
+      "texto": "Wij sturen u per e-mail een Payoneer-betaalverzoek van {{monto}}. Wij houden de data {{horas}} uur vast."
+    }
   },
   "nosotros": {
     "titulo": "Over ons",
@@ -388,5 +412,18 @@
     "titulo": "De wijnroute van Maipú",
     "texto": "Maipú is de bakermat van de wijnbouw in Mendoza en telt enkele van de oudste bodega's van de hele provincie. De overgrote meerderheid is op één dag te bezoeken, op enkele minuten van Terranea.",
     "boton": "Vraag naar bezoeken aan bodega's"
+  },
+  "pagar": {
+    "titulo": "Betaal de aanbetaling voor uw boeking",
+    "texto": "Boeking van {{nombre}}, van {{entrada}} tot {{salida}}.",
+    "monto": "Te betalen aanbetaling",
+    "yaPagada": "De aanbetaling voor deze boeking is al betaald. Dank u.",
+    "noEncontrada": "Wij vonden deze boeking niet. Controleer de link of schrijf ons via WhatsApp.",
+    "buscarTitulo": "Aanbetaling voor mijn Booking-reservering",
+    "buscarTexto": "Vul uw Booking-reserveringsnummer en het e-mailadres van de boeking in.",
+    "numero": "Booking-reserveringsnummer",
+    "buscar": "Mijn boeking zoeken",
+    "continuar": "Doorgaan",
+    "volver": "Terug naar de website"
   }
 }

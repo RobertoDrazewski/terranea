@@ -22,7 +22,10 @@ export async function documento(titulo, filas, notas = '') {
   doc.addImage(marca.datos, 'PNG', 15, 10, 32, 32 * marca.proporcion)
   doc.setTextColor(42, 108, 115).setFont('times', 'normal').setFontSize(20).text(titulo, 195, 22, { align: 'right' })
   doc.setTextColor(102).setFont('helvetica', 'normal').setFontSize(9)
-  doc.text(['Espejo 5683, Russell, Maipú, Mendoza', 'info@terraneacasarural.com', '+54 9 261 5708475'], 195, 29, { align: 'right' })
+  // La dirección abre Google Maps al tocarla
+  const direccion = 'Espejo 5683, Russell, Maipú, Mendoza'
+  doc.setTextColor(42, 108, 115).textWithLink(direccion, 195 - doc.getTextWidth(direccion), 29, { url: 'https://www.google.com/maps/search/?api=1&query=-33.0178017,-68.7336303' })
+  doc.setTextColor(102).text(['info@terraneacasarural.com', '+54 9 261 5708475'], 195, 34, { align: 'right' })
   doc.setDrawColor(71, 164, 173).setLineWidth(0.8).line(15, 45, 195, 45)
   let y = 55
   doc.setFontSize(10.5)

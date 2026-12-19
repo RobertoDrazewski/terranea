@@ -36,11 +36,37 @@ export const q = {
 
 export const ajustes = () => Object.fromEntries(q.todos('SELECT * FROM ajustes').map((a) => [a.clave, a.valor]))
 export const codigo = () => `TR-${randomBytes(5).toString('hex').toUpperCase()}`
+export const canalDe = (nombre) => (/booking/i.test(nombre || '') ? 'booking' : /airbnb/i.test(nombre || '') ? 'airbnb' : 'externo')
+
+// Agrega columnas sin tocar los datos que ya existen
+function columna(tabla, nombre, definicion) {
+  if (!db.prepare(`PRAGMA table_info(${tabla})`).all().some((c) => c.name === nombre)) db.exec(`ALTER TABLE ${tabla} ADD COLUMN ${nombre} ${definicion}`)
+}
+
+function migrar() {
+  for (const [n, d] of [['canal', 'TEXT'], ['provincia', 'TEXT'], ['medio_pago', 'TEXT'], ['cancelada_por', 'TEXT'],
+    ['ref_externa', 'TEXT'], ['vence_en', 'TEXT'], ['vencida_avisada', 'INTEGER DEFAULT 0'], ['devuelto_usd', 'REAL DEFAULT 0']]) columna('reservas', n, d)
+  for (const [n, d] of [['monto_usd', 'REAL DEFAULT 0'], ['cotizacion', 'REAL DEFAULT 0'], ['medio', 'TEXT'], ['moneda', 'TEXT']]) columna('pagos', n, d)
+
+  q.correr("UPDATE reservas SET canal = 'web' WHERE canal IS NULL AND origen = 'web'")
+  q.correr("UPDATE reservas SET canal = 'manual' WHERE canal IS NULL AND origen = 'manual'")
+  for (const r of q.todos("SELECT id, uid FROM reservas WHERE canal IS NULL AND origen = 'externo'")) {
+    const cal = q.uno('SELECT nombre FROM calendarios WHERE id = ?', Number(String(r.uid).split(':')[0]))
+    q.correr('UPDATE reservas SET canal = ? WHERE id = ?', canalDe(cal?.nombre), r.id)
+  }
+  // Pagos anteriores: se completa el equivalente en dólares con la cotización de cada reserva
+  q.correr(`UPDATE pagos SET monto_usd = ROUND(monto_ars / (SELECT cotizacion FROM reservas r WHERE r.id = pagos.reserva_id), 2),
+    cotizacion = (SELECT cotizacion FROM reservas r WHERE r.id = pagos.reserva_id), medio = proveedor, moneda = 'ARS'
+    WHERE monto_usd = 0 AND monto_ars > 0 AND EXISTS (SELECT 1 FROM reservas r WHERE r.id = pagos.reserva_id AND r.cotizacion > 0)`)
+}
+migrar()
 
 function sembrar() {
   // Valores de ejemplo, editables desde el panel
   const iniciales = { precio_base_usd: '150', min_noches: '2', limpieza_usd: '40', sena_pct: '30', cotizacion: '1450', cotizacion_fecha: '',
-    checkin: '14:00', checkout: '10:00', capacidad: '7', validez_dias: '7' }
+    checkin: '14:00', checkout: '10:00', capacidad: '7', validez_dias: '7',
+    cotizacion_modo: 'auto', cotizacion_fija: '', cotizacion_auto: '',
+    transf_usd_alias: '', transf_usd_titular: '', payoneer_email: '', retencion_manual_horas: '12', booking_plazo_min: '30' }
   for (const [k, v] of Object.entries(iniciales)) q.correr('INSERT OR IGNORE INTO ajustes VALUES (?, ?)', k, v)
 
   if (!q.uno('SELECT 1 FROM tarifas')) {

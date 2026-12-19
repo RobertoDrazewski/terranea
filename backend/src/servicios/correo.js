@@ -7,9 +7,9 @@ const transporte = SMTP_USER && SMTP_PASS
 
 export const hayCorreo = () => !!transporte
 
-export async function enviar({ to = AVISOS_EMAIL || SMTP_USER, subject, text, attachments }) {
+export async function enviar({ to = AVISOS_EMAIL || SMTP_USER, subject, text, html, attachments }) {
   if (!transporte || !to) return false
-  await transporte.sendMail({ from: `Terranea Casa Rural <${SMTP_USER}>`, to, subject, text, attachments })
+  await transporte.sendMail({ from: `Terranea Casa Rural <${SMTP_USER}>`, to, subject, text, html, attachments })
   return true
 }
 export const avisar = (subject, text) => enviar({ subject, text }).catch((e) => console.warn('Correo:', e.message))

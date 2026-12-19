@@ -1,4 +1,14 @@
-import { q } from '../db.js'
+import { q, ajustes } from '../db.js'
+import { avisar, enviar } from './correo.js'
+import { confirmacion } from './textos.js'
+
+// Correo de confirmación al huésped, en el idioma de su reserva (con el PDF si lo arma el panel)
+export async function confirmarPorCorreo(r, pdfBase64) {
+  if (!r.email) return false
+  const a = ajustes()
+  const c = confirmacion(r.idioma, { nombre: r.nombre, entrada: r.entrada, salida: r.salida, checkin: a.checkin, checkout: a.checkout, conPdf: !!pdfBase64 })
+  return enviar({ to: r.email, subject: c.asunto, text: c.text, html: c.html, attachments: pdfBase64 ? [{ filename: `terranea-${r.codigo}.pdf`, content: Buffer.from(pdfBase64, 'base64') }] : undefined })
+}
 
 const token = process.env.MP_ACCESS_TOKEN
 export const simulados = () => !token && process.env.PAGOS_SIMULADOS === 'true'
@@ -26,11 +36,24 @@ export async function iniciarPago(reserva, montoArs) {
   return { url: p.init_point }
 }
 
+const redondear = (n) => Math.round(n * 100) / 100
+
+// Registra un cobro y, si la reserva esperaba la seña, la pasa a "señada"
+export function registrarPago(r, { proveedor, medio, referencia, montoUsd, montoArs, moneda }) {
+  q.correr('INSERT OR IGNORE INTO pagos (reserva_id, proveedor, referencia, monto_ars, monto_usd, cotizacion, medio, moneda, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    r.id, proveedor, referencia, montoArs || 0, redondear(montoUsd), r.cotizacion, medio, moneda, 'aprobado')
+  if (r.estado === 'pendiente') {
+    q.correr("UPDATE reservas SET estado = 'señada', medio_pago = ? WHERE id = ?", medio, r.id)
+    // Si pagó solo en la web, el huésped recibe la confirmación sin esperar a Facundo
+    if (proveedor !== 'manual' && r.canal === 'web') confirmarPorCorreo(r).catch((e) => console.warn('Correo:', e.message))
+  }
+  avisar(`Cobro recibido ${r.codigo}`, `${r.nombre}: USD ${redondear(montoUsd)} (${medio}). Reserva del ${r.entrada} al ${r.salida}.`)
+}
+
 export function acreditar(codigoReserva, proveedor, referencia, montoArs) {
   const r = q.uno('SELECT * FROM reservas WHERE codigo = ?', codigoReserva)
   if (!r || montoArs + 1 < Math.round(r.sena_usd * r.cotizacion)) return null
-  q.correr('INSERT OR IGNORE INTO pagos (reserva_id, proveedor, referencia, monto_ars, estado) VALUES (?, ?, ?, ?, ?)', r.id, proveedor, referencia, montoArs, 'aprobado')
-  if (r.estado === 'pendiente') q.correr("UPDATE reservas SET estado = 'señada' WHERE id = ?", r.id)
+  registrarPago(r, { proveedor, medio: proveedor === 'mercadopago' ? 'mercadopago' : proveedor, referencia, montoUsd: montoArs / r.cotizacion, montoArs, moneda: 'ARS' })
   return r
 }
 

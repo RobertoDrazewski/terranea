@@ -1,6 +1,10 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import { q, ajustes, codigo } from '../db.js'
+import { PROVINCIAS } from '../lugares.js'
+import { textos } from '../servicios/textos.js'
+import { registrarPago, confirmarPorCorreo } from '../servicios/pagos.js'
+import { aplicarCotizacion } from '../servicios/dolar.js'
 import { firmar, soloAdmin, limite } from '../auth.js'
 import { esFecha, hayCruce, hoy, cotizar } from '../precios.js'
 import { enviar, hayCorreo } from '../servicios/correo.js'
@@ -21,7 +25,8 @@ const mal = (res, error) => res.status(400).json({ error })
 
 admin.get('/datos', (req, res) => {
   res.json({
-    reservas: q.todos('SELECT * FROM reservas ORDER BY entrada DESC'),
+    reservas: q.todos(`SELECT r.*, COALESCE((SELECT SUM(monto_usd) FROM pagos p WHERE p.reserva_id = r.id AND p.estado = 'aprobado'), 0) AS pagado_usd
+      FROM reservas r ORDER BY entrada DESC`),
     pagos: q.todos('SELECT * FROM pagos ORDER BY id DESC'),
     mensajes: q.todos('SELECT * FROM mensajes ORDER BY id DESC'),
     presupuestos: q.todos('SELECT * FROM presupuestos ORDER BY id DESC').map((p) => ({ ...p, items: JSON.parse(p.items) })),
@@ -54,22 +59,94 @@ admin.get('/cotizar', (req, res) => {
 })
 
 const ESTADOS = ['pendiente', 'señada', 'confirmada', 'cancelada']
+const MEDIOS = ['mercadopago', 'transferencia_usd', 'payoneer', 'posnet', 'efectivo', 'otro']
+const ahora = () => new Date().toISOString().replace('T', ' ').slice(0, 19)
+
 admin.post('/reservas', (req, res) => {
   const b = req.body
   if (!esFecha(b.entrada) || !esFecha(b.salida) || b.salida <= b.entrada) return mal(res, 'Revisá las fechas.')
   if (hayCruce(b.entrada, b.salida)) return mal(res, 'Esas fechas ya están ocupadas.')
   const c = cotizar(b.entrada, b.salida)
-  q.correr(`INSERT INTO reservas (codigo, nombre, email, telefono, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmada', 'manual')`,
+  q.correr(`INSERT INTO reservas (codigo, nombre, email, telefono, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen, canal)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmada', 'manual', 'manual')`,
     codigo(), b.nombre || 'Bloqueo', b.email || '', b.telefono || '', b.entrada, b.salida, Number(b.huespedes) || 0, c.total, c.sena, c.cotizacion)
   res.json({ ok: true })
 })
-admin.put('/reservas/:id', (req, res) => {
+
+const enlacePago = (codigoReserva) => `${process.env.URL_PUBLICA || ''}/pagar/${codigoReserva}`
+
+// Reserva de Booking: Facundo carga los datos del huésped y la web le manda el enlace para pagar la seña
+admin.post('/reservas/booking', async (req, res) => {
+  const b = req.body
+  const idioma = String(b.idioma || 'es').slice(0, 2)
+  const sena = Number(b.sena_usd)
+  const total = Number(b.total_usd) || 0
+  const ref = String(b.ref_externa || '').trim().slice(0, 40)
+  if (!esFecha(b.entrada) || !esFecha(b.salida) || b.salida <= b.entrada) return mal(res, 'Revisá las fechas.')
+  if (!String(b.nombre || '').trim()) return mal(res, 'Falta el nombre del huésped.')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || '').trim())) return mal(res, 'Revisá el mail del huésped.')
+  if (!ref) return mal(res, 'Falta el número de reserva de Booking.')
+  if (!(sena > 0)) return mal(res, 'Escribí cuánto cobra Booking de seña, en dólares.')
+  if (q.uno("SELECT 1 FROM reservas WHERE canal = 'booking' AND estado <> 'cancelada' AND origen = 'manual' AND lower(replace(ref_externa, ' ', '')) = ?", ref.replace(/\s/g, '').toLowerCase())) return mal(res, 'Esa reserva de Booking ya está cargada.')
+  // El bloqueo que llegó por el calendario de Booking se reemplaza por esta reserva con datos
+  q.correr("DELETE FROM reservas WHERE origen = 'externo' AND canal = 'booking' AND entrada = ? AND salida = ?", b.entrada, b.salida)
+  if (hayCruce(b.entrada, b.salida)) return mal(res, 'Esas fechas ya están ocupadas por otra reserva.')
+  const a = ajustes()
+  const cod = codigo()
+  const plazo = Math.max(5, Number(a.booking_plazo_min) || 30)
+  q.correr(`INSERT INTO reservas (codigo, nombre, email, telefono, pais, provincia, idioma, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen, canal, ref_externa, vence_en)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'manual', 'booking', ?, datetime('now', ?))`,
+    cod, String(b.nombre).trim(), String(b.email).trim(), String(b.telefono || '').trim(), String(b.pais || '').toUpperCase().slice(0, 2), PROVINCIAS.includes(b.provincia) ? b.provincia : '',
+    idioma, b.entrada, b.salida, Number(b.huespedes) || 0, total, sena, Number(a.cotizacion), ref, `+${plazo} minutes`)
+  const url = enlacePago(cod)
+  const t = textos(idioma)
+  let enviado = false
+  try {
+    enviado = await enviar({ to: String(b.email).trim(), subject: t.pagoAsunto, text: t.pagoCuerpo(String(b.nombre).trim(), `${fecha(b.entrada)} - ${fecha(b.salida)}`, url) })
+  } catch (e) { console.warn('Correo:', e.message) }
+  res.json({ ok: true, codigo: cod, enlace: url, enviado })
+})
+
+function actualizar(req, res) {
   const r = q.uno('SELECT * FROM reservas WHERE id = ?', Number(req.params.id))
-  const { estado } = req.body
+  const { estado, cancelada_por: por, devuelto_usd: devuelto } = req.body
   if (!r || !ESTADOS.includes(estado)) return mal(res, 'Reserva o estado no válido.')
+  if (r.origen === 'externo') return mal(res, 'Esta reserva viene de Airbnb o Booking: se cambia ahí.')
   if (['señada', 'confirmada'].includes(estado) && hayCruce(r.entrada, r.salida, r.id)) return mal(res, 'Esas fechas ya están ocupadas por otra reserva.')
-  q.correr('UPDATE reservas SET estado = ? WHERE id = ?', estado, r.id)
+  if (estado === 'cancelada') {
+    if (!['cliente', 'terranea'].includes(por)) return mal(res, 'Indicá quién canceló la reserva.')
+    const dev = Number(devuelto) || 0
+    if (dev < 0 || dev > r.total_usd + 1) return mal(res, 'Revisá el monto devuelto.')
+    q.correr('UPDATE reservas SET estado = ?, cancelada_por = ?, devuelto_usd = ? WHERE id = ?', estado, por, dev, r.id)
+  } else {
+    q.correr(`UPDATE reservas SET estado = ?, cancelada_por = NULL, devuelto_usd = 0${estado === 'pendiente' ? ", vence_en = datetime('now','+30 minutes')" : ''} WHERE id = ?`, estado, r.id)
+  }
+  res.json({ ok: true })
+}
+admin.put('/reservas/:id', actualizar)
+
+// Confirmación al huésped con el PDF que arma el panel
+admin.post('/reservas/:id/correo', async (req, res) => {
+  const r = q.uno('SELECT * FROM reservas WHERE id = ?', Number(req.params.id))
+  if (!r || r.origen === 'externo' || r.estado === 'cancelada') return mal(res, 'Esta reserva no admite correo.')
+  if (!r.email) return mal(res, 'La reserva no tiene email.')
+  const pdf = String(req.body.pdf || '')
+  if (pdf.length > 3_000_000) return mal(res, 'El PDF es demasiado grande.')
+  try {
+    res.json({ enviado: await confirmarPorCorreo(r, pdf || undefined) })
+  } catch (e) { mal(res, `No se pudo enviar el correo: ${e.message}`) }
+})
+
+// Cobro registrado a mano: transferencia, Payoneer, posnet o efectivo en la finca
+admin.post('/reservas/:id/pago', (req, res) => {
+  const r = q.uno('SELECT * FROM reservas WHERE id = ?', Number(req.params.id))
+  const { medio, moneda } = req.body
+  const monto = Number(req.body.monto)
+  if (!r || r.estado === 'cancelada' || r.origen === 'externo') return mal(res, 'Esta reserva no admite cobros.')
+  if (!MEDIOS.includes(medio) || !['USD', 'ARS'].includes(moneda) || !(monto > 0)) return mal(res, 'Revisá el medio, la moneda y el monto.')
+  const montoUsd = moneda === 'USD' ? monto : monto / r.cotizacion
+  if (r.estado === 'pendiente' && r.canal === 'web' && hayCruce(r.entrada, r.salida, r.id)) return mal(res, 'Esas fechas ya están ocupadas por otra reserva.')
+  registrarPago(r, { proveedor: 'manual', medio, referencia: `MAN-${r.codigo}-${Date.now()}`, montoUsd, montoArs: moneda === 'ARS' ? monto : 0, moneda })
   res.json({ ok: true })
 })
 
@@ -113,11 +190,15 @@ admin.put('/tarifas', (req, res) => {
   }
   res.json({ ok: true })
 })
+const EDITABLES = ['limpieza_usd', 'sena_pct', 'cotizacion_modo', 'cotizacion_fija', 'transf_usd_alias', 'transf_usd_titular', 'payoneer_email', 'retencion_manual_horas', 'booking_plazo_min', 'checkin', 'checkout', 'capacidad']
 admin.put('/ajustes', (req, res) => {
-  const actuales = ajustes()
-  const { limpieza_usd: l, sena_pct: sp } = req.body
+  const { limpieza_usd: l, sena_pct: sp, cotizacion_modo: modo, cotizacion_fija: fija } = req.body
   if ((l !== undefined && !(Number(l) >= 0)) || (sp !== undefined && !(Number(sp) >= 1 && Number(sp) <= 100))) return mal(res, 'Revisá la limpieza y el porcentaje de seña.')
-  for (const [k, v] of Object.entries(req.body)) if (k in actuales) q.correr('UPDATE ajustes SET valor = ? WHERE clave = ?', String(v), k)
+  if (modo !== undefined && !['auto', 'fija'].includes(modo)) return mal(res, 'Elegí dólar automático o fijo.')
+  if (fija !== undefined && fija !== '' && !(Number(fija) >= 100 && Number(fija) <= 100_000)) return mal(res, 'Escribí el valor del dólar en pesos.')
+  if ((modo === 'fija' && !(Number(fija ?? ajustes().cotizacion_fija) > 0))) return mal(res, 'Para fijar el dólar escribí su valor.')
+  for (const [k, v] of Object.entries(req.body)) if (EDITABLES.includes(k)) q.correr('INSERT INTO ajustes VALUES (?, ?) ON CONFLICT (clave) DO UPDATE SET valor = excluded.valor', k, String(v))
+  aplicarCotizacion()
   res.json({ ok: true })
 })
 
@@ -167,3 +248,4 @@ admin.delete('/usuarios/:id', (req, res) => {
   res.json({ ok: true })
 })
 export { hoy }
+const fecha = (f) => f.split('-').reverse().join('/')

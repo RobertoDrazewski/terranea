@@ -61,3 +61,46 @@ code { overflow-wrap: anywhere; }
 .precio-mes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
 .precio-mes > strong { grid-column: 1 / -1; }
 .precio-mes .aprox { grid-column: 1 / -1; color: var(--gris); margin: 0; }
+
+/* Estados, canales y filtros de las reservas */
+.reserva { border-left: 8px solid var(--linea); }
+.reserva.c-web { border-left-color: #6f8f5a; }
+.reserva.c-booking { border-left-color: #2f5fa7; }
+.reserva.c-airbnb { border-left-color: #d9534f; }
+.reserva.c-manual, .reserva.c-externo { border-left-color: #8a7a5c; }
+.reserva-cabeza { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+.reserva p { margin: 0; }
+.estado { display: inline-flex; gap: .45rem; align-items: center; padding: .45rem .8rem; font-weight: 600; font-size: 1.05rem; border-radius: 999px; }
+.estado.pendiente { background: #fbe9b7; color: #5c4300; }
+.estado.vencida { background: #f6c9c4; color: #7a1d14; }
+.estado.senada { background: #cfe6c4; color: #234b14; }
+.estado.confirmada { background: #bfe0d9; color: #0f4a3e; }
+.estado.cancelada { background: #e3e0d9; color: #4a463b; }
+.canal { display: inline-block; padding: .1rem .55rem; border-radius: 4px; color: #fff; font-size: .95rem; }
+.canal.c-web { background: #6f8f5a; } .canal.c-booking { background: #2f5fa7; } .canal.c-airbnb { background: #d9534f; } .canal.c-manual, .canal.c-externo { background: #8a7a5c; }
+.dinero { color: var(--tinta); }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 .5rem; }
+.filtros button { min-height: 52px; padding: .6rem 1.1rem; border: 1px solid var(--linea); background: #fff; font: inherit; font-size: 1.05rem; cursor: pointer; }
+.filtros button.activo { background: var(--hondo); border-color: var(--hondo); color: #fff; }
+.aviso { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.25rem; margin: 0 0 1rem; max-width: 46rem; background: #f6c9c4; color: #5d140d; }
+.aviso svg { flex: none; }
+.aviso p { margin: 0; }
+.leyenda-canales { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 1rem 0 0; font-size: 1rem; }
+.leyenda-canales span { display: inline-flex; gap: .4rem; align-items: center; }
+.leyenda-canales i { width: 1rem; height: 1rem; border-radius: 50%; background: #8a7a5c; }
+.leyenda-canales i.c-web { background: #6f8f5a; } .leyenda-canales i.c-booking { background: #2f5fa7; } .leyenda-canales i.c-airbnb { background: #d9534f; }
+.leyenda-canales i.c-pendiente { background: repeating-linear-gradient(45deg, #fff 0 3px, #8a7a5c 3px 6px); border: 1px solid #8a7a5c; }
+.calendario-dias button.c-web { background: #6f8f5a; color: #fff; text-decoration: none; }
+.calendario-dias button.c-booking { background: #2f5fa7; color: #fff; text-decoration: none; }
+.calendario-dias button.c-airbnb { background: #d9534f; color: #fff; text-decoration: none; }
+.calendario-dias button.c-manual, .calendario-dias button.c-externo { background: #8a7a5c; color: #fff; text-decoration: none; }
+.calendario-dias button.pend { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .35) 0 4px, transparent 4px 8px); }
+.panel .medio { background: #fff; }
+.panel .cobro { background: #fff; }
+
+/* Las reglas de las tarjetas del sitio no deben pintar de blanco el texto del panel */
+.panel .tarjeta { color: var(--tinta); height: auto; overflow: visible; }
+.panel .tarjeta p { color: var(--tinta); font-size: 1.08rem; line-height: 1.5; }
+.panel .tarjeta h3 { color: var(--tinta); font-weight: 600; font-size: 1.35rem; margin: 0 0 .5rem; }
+.panel .tarjeta svg { position: static; }
+.medios .medio, .pagar .medios .medio { display: flex; flex-direction: row; align-items: center; gap: .8rem; }

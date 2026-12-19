@@ -3,6 +3,7 @@ import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
 import { cotizar, esFecha, hayCruce, ocupadas, hoy } from '../precios.js'
 import { iniciarPago, acreditar, confirmarPagoMP, simulados } from '../servicios/pagos.js'
+import { PROVINCIAS } from '../lugares.js'
 import { avisar } from '../servicios/correo.js'
 import { responder, hayChat } from '../servicios/chat.js'
 import { exportar } from '../servicios/ical.js'
@@ -14,6 +15,22 @@ const esCorreo = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 // Solo las fechas que la finca autorizó y que todavía no pasaron
 publicas.get('/sunsets', (req, res) => res.json(q.todos('SELECT fecha, menu, maridaje FROM sunsets WHERE publicado = 1 AND fecha >= ? ORDER BY fecha', hoy())))
 
+const mpActivo = () => !!process.env.MP_ACCESS_TOKEN || simulados()
+const medios = (a) => ({ mercadopago: mpActivo(), transferencia_usd: !!a.transf_usd_alias, payoneer: true })
+const MEDIOS = ['mercadopago', 'transferencia_usd', 'payoneer']
+
+// Lo que el huésped tiene que hacer según el medio elegido
+async function cobrar(reserva, medio, montoArs, a) {
+  if (medio === 'mercadopago') {
+    q.correr("UPDATE reservas SET medio_pago = ?, vence_en = datetime('now','+30 minutes') WHERE id = ?", medio, reserva.id)
+    return { medio, ...(await iniciarPago(reserva, montoArs)) }
+  }
+  q.correr("UPDATE reservas SET medio_pago = ?, vence_en = datetime('now', ?) WHERE id = ?", medio, `+${Math.max(1, Number(a.retencion_manual_horas) || 12)} hours`, reserva.id)
+  return medio === 'transferencia_usd'
+    ? { medio, alias: a.transf_usd_alias, titular: a.transf_usd_titular, horas: Number(a.retencion_manual_horas) || 12 }
+    : { medio, horas: Number(a.retencion_manual_horas) || 12 }
+}
+
 publicas.get('/sitio', (req, res) => {
   const a = ajustes()
   res.json({
@@ -22,6 +39,7 @@ publicas.get('/sitio', (req, res) => {
     requisitos: q.todos('SELECT texto_es, texto_en FROM requisitos ORDER BY id'),
     capacidad: Number(a.capacidad), checkin: a.checkin, checkout: a.checkout,
     pagoSimulado: simulados(),
+    medios: medios(a),
   })
 })
 
@@ -42,27 +60,83 @@ publicas.get('/cotizacion', (req, res) => {
 
 publicas.post('/reservas', limite(10, 60), async (req, res) => {
   const b = req.body
-  const d = { nombre: texto(b.nombre), email: texto(b.email), telefono: texto(b.telefono, 40), pais: texto(b.pais, 60), idioma: texto(b.idioma, 5), notas: texto(b.notas, 1000) }
+  const d = { nombre: texto(b.nombre), email: texto(b.email), telefono: texto(b.telefono, 40), pais: texto(b.pais, 2).toUpperCase(), provincia: texto(b.provincia, 40), idioma: texto(b.idioma, 5), notas: texto(b.notas, 1000) }
   const huespedes = Number(b.huespedes)
-  if (!d.nombre || !esCorreo(d.email) || !d.telefono || !(huespedes >= 1 && huespedes <= Number(ajustes().capacidad))) {
+  const a = ajustes()
+  const medio = MEDIOS.includes(b.medio) ? b.medio : 'mercadopago'
+  if (!d.nombre || !esCorreo(d.email) || !d.telefono || !/^[A-Z]{2}$/.test(d.pais) || !(huespedes >= 1 && huespedes <= Number(a.capacidad))) {
     return res.status(400).json({ error: 'datos' })
   }
+  if (d.pais === 'AR' ? !PROVINCIAS.includes(d.provincia) : (d.provincia = '')) return res.status(400).json({ error: 'datos' })
+  if (!medios(a)[medio]) return res.status(400).json({ error: 'medio' })
   const error = validar(b.entrada, b.salida)
   if (error) return res.status(409).json({ error })
   const c = cotizar(b.entrada, b.salida) // el precio siempre se calcula acá
   if (c.noches < c.minimo) return res.status(400).json({ error: 'minimo', minimo: c.minimo })
 
-  const reserva = { codigo: codigo(), ...d, entrada: b.entrada, salida: b.salida, huespedes }
-  db.prepare(`INSERT INTO reservas (codigo, nombre, email, telefono, pais, idioma, notas, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'web')`)
-    .run(reserva.codigo, d.nombre, d.email, d.telefono, d.pais, d.idioma, d.notas, b.entrada, b.salida, huespedes, c.total, c.sena, c.cotizacion)
-  avisar(`Nueva reserva ${reserva.codigo}`, `${d.nombre} (${d.email}, ${d.telefono})\n${b.entrada} al ${b.salida}, ${huespedes} huéspedes\nTotal USD ${c.total}, seña USD ${c.sena}`)
+  const reserva = { id: 0, codigo: codigo(), ...d, entrada: b.entrada, salida: b.salida, huespedes }
+  const r = db.prepare(`INSERT INTO reservas (codigo, nombre, email, telefono, pais, provincia, idioma, notas, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen, canal)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'web', 'web')`)
+    .run(reserva.codigo, d.nombre, d.email, d.telefono, d.pais, d.provincia, d.idioma, d.notas, b.entrada, b.salida, huespedes, c.total, c.sena, c.cotizacion)
+  reserva.id = Number(r.lastInsertRowid)
+  avisar(`Nueva reserva ${reserva.codigo}`, `${d.nombre} (${d.email}, ${d.telefono})\n${b.entrada} al ${b.salida}, ${huespedes} huéspedes\nTotal USD ${c.total}, seña USD ${c.sena}\nMedio elegido: ${medio}`)
   try {
-    res.json({ reserva, detalle: c, pago: await iniciarPago(reserva, c.senaArs) })
+    res.json({ reserva, detalle: c, pago: await cobrar(reserva, medio, c.senaArs, a) })
   } catch (e) {
     console.error(e.message)
-    res.json({ reserva, detalle: c, pago: { sinPagos: true } })
+    res.json({ reserva, detalle: c, pago: { medio, sinPagos: true } })
   }
+})
+
+// Pagar la seña de una reserva ya cargada (Booking): el código es el que llega en el enlace
+const PENDIENTE = "SELECT * FROM reservas WHERE codigo = ? AND estado IN ('pendiente','señada')"
+const resumen = (r, a) => ({
+  codigo: r.codigo, nombre: r.nombre, entrada: r.entrada, salida: r.salida, estado: r.estado, canal: r.canal, idioma: r.idioma,
+  senaUsd: r.sena_usd, senaArs: Math.round(r.sena_usd * r.cotizacion), medios: medios(a),
+  pais: r.pais, requierePais: !r.pais,
+})
+
+publicas.get('/pagar/:codigo', limite(60, 10), (req, res) => {
+  const r = q.uno(PENDIENTE, texto(req.params.codigo, 20))
+  r ? res.json(resumen(r, ajustes())) : res.status(404).json({ error: 'noencontrada' })
+})
+
+publicas.post('/pagar/:codigo', limite(20, 10), async (req, res) => {
+  const a = ajustes()
+  const r = q.uno("SELECT * FROM reservas WHERE codigo = ? AND estado = 'pendiente'", texto(req.params.codigo, 20))
+  const medio = req.body.medio
+  if (!r) return res.status(404).json({ error: 'noencontrada' })
+  if (!MEDIOS.includes(medio) || !medios(a)[medio]) return res.status(400).json({ error: 'medio' })
+  const vencida = r.canal === 'web' && r.vence_en && r.vence_en < new Date().toISOString().replace('T', ' ').slice(0, 19)
+  if (vencida && hayCruce(r.entrada, r.salida, r.id)) return res.status(409).json({ error: 'ocupado' })
+  const pais = texto(req.body.pais, 2).toUpperCase()
+  const provincia = texto(req.body.provincia, 40)
+  if (!r.pais && /^[A-Z]{2}$/.test(pais) && (pais !== 'AR' || PROVINCIAS.includes(provincia))) {
+    q.correr('UPDATE reservas SET pais = ?, provincia = ? WHERE id = ?', pais, pais === 'AR' ? provincia : '', r.id)
+  }
+  try {
+    res.json({ pago: await cobrar(r, medio, Math.round(r.sena_usd * r.cotizacion), a) })
+  } catch (e) {
+    console.error(e.message)
+    res.json({ pago: { medio, sinPagos: true } })
+  }
+})
+
+// El huésped de Booking busca su reserva con el número y el mismo mail que usó en Booking
+publicas.post('/booking/buscar', limite(10, 10), (req, res) => {
+  const numero = texto(req.body.numero, 40).replace(/\s/g, '').toLowerCase()
+  const email = texto(req.body.email, 120).toLowerCase()
+  const r = numero && email && q.uno("SELECT codigo FROM reservas WHERE canal = 'booking' AND estado = 'pendiente' AND lower(replace(ref_externa, ' ', '')) = ? AND lower(email) = ?", numero, email)
+  if (r) return res.json({ codigo: r.codigo })
+  // Si Facundo todavía no la cargó, le llega el aviso con los datos que dejó el huésped
+  if (numero && esCorreo(email)) {
+    const nombre = texto(req.body.nombre)
+    q.correr('INSERT INTO mensajes (nombre, email, telefono, texto) VALUES (?, ?, ?, ?)', nombre || email, email, texto(req.body.telefono, 40),
+      `Quiere pagar la seña de su reserva de Booking n° ${texto(req.body.numero, 40)}. Cargala en Reservas > Cargar reserva de Booking para enviarle el enlace de pago.`)
+    avisar('Pago de seña de Booking', `${nombre} (${email}) pide pagar la seña de la reserva de Booking n° ${texto(req.body.numero, 40)}.`)
+    return res.status(404).json({ error: 'avisado' })
+  }
+  res.status(404).json({ error: 'noencontrada' })
 })
 
 // Solo para demostración, se activa con PAGOS_SIMULADOS=true y sin credenciales

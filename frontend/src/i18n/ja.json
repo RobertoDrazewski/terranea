@@ -135,12 +135,36 @@
       "minimo": "最低宿泊数は{{minimo}}泊です。",
       "fechas": "選択した日付をご確認ください。",
       "datos": "入力内容をご確認ください。",
-      "red": "接続できません。WhatsAppでご連絡ください。"
+      "red": "接続できません。WhatsAppでご連絡ください。",
+      "medio": "このお支払い方法はご利用いただけません。",
+      "vencida": "このご予約の期限が過ぎました。",
+      "avisado": "ご予約はまだ登録されていません。Terranea に通知しました。お支払いリンクをご連絡します。",
+      "noencontrada": "ご予約が見つかりません。番号とメールをご確認ください。"
     },
     "libre": "空き",
     "ocupado": "予約済み",
     "elegido": "選択中",
-    "maximo": "最大宿泊人数：{{n}}名。"
+    "maximo": "最大宿泊人数：{{n}}名。",
+    "provincia": "州",
+    "elegirPais": "国を選択してください",
+    "elegirProvincia": "州を選択してください",
+    "medioTitulo": "手付金のお支払い方法を選んでください",
+    "medios": {
+      "mercadopago": "Mercado Pago（ペソ）",
+      "transferencia_usd": "ドル建て銀行振込",
+      "payoneer": "Payoneer（ドル）"
+    },
+    "transf": {
+      "titulo": "ご予約を仮押さえしました",
+      "texto": "{{monto}} を振り込み、WhatsApp で控えをお送りください。日程は {{horas}} 時間確保します。",
+      "alias": "エイリアスまたは口座",
+      "titular": "口座名義",
+      "comprobante": "控えを送る"
+    },
+    "payoneer": {
+      "titulo": "ご予約を仮押さえしました",
+      "texto": "{{monto}} の Payoneer 支払いリクエストをメールでお送りします。日程は {{horas}} 時間確保します。"
+    }
   },
   "nosotros": {
     "titulo": "私たちについて",
@@ -377,5 +401,18 @@
     "titulo": "マイプーのワインルート",
     "texto": "マイプーはメンドーサのワイン造りの発祥の地で、州内でも特に歴史のあるボデガが集まっています。そのほとんどが日帰りで見学でき、Terranea から数分の距離です。",
     "boton": "ボデガ見学について問い合わせる"
+  },
+  "pagar": {
+    "titulo": "ご予約の手付金のお支払い",
+    "texto": "{{nombre}} 様のご予約、{{entrada}} から {{salida}}。",
+    "monto": "お支払い額",
+    "yaPagada": "このご予約の手付金はお支払い済みです。ありがとうございます。",
+    "noEncontrada": "ご予約が見つかりません。リンクをご確認いただくか、WhatsApp でご連絡ください。",
+    "buscarTitulo": "Booking のご予約の手付金を支払う",
+    "buscarTexto": "Booking の予約番号と、予約時のメールアドレスを入力してください。",
+    "numero": "Booking の予約番号",
+    "buscar": "予約を検索",
+    "continuar": "続ける",
+    "volver": "サイトに戻る"
   }
 }

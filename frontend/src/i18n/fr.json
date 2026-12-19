@@ -135,12 +135,36 @@
       "minimo": "Le séjour minimum est de {{minimo}} nuits.",
       "fechas": "Vérifiez les dates choisies.",
       "datos": "Vérifiez vos informations.",
-      "red": "Connexion impossible. Écrivez-nous sur WhatsApp."
+      "red": "Connexion impossible. Écrivez-nous sur WhatsApp.",
+      "medio": "Ce moyen de paiement n’est pas disponible.",
+      "vencida": "Le délai de cette réservation est dépassé.",
+      "avisado": "Votre réservation n’est pas encore enregistrée. Terranea est prévenue et vous écrira avec le lien de paiement.",
+      "noencontrada": "Réservation introuvable. Vérifiez le numéro et l’e-mail."
     },
     "libre": "Libre",
     "ocupado": "Occupé",
     "elegido": "Votre choix",
-    "maximo": "Capacité maximale de couchage : {{n}} personnes."
+    "maximo": "Capacité maximale de couchage : {{n}} personnes.",
+    "provincia": "Province",
+    "elegirPais": "Choisissez votre pays",
+    "elegirProvincia": "Choisissez votre province",
+    "medioTitulo": "Comment souhaitez-vous régler l’acompte ?",
+    "medios": {
+      "mercadopago": "Mercado Pago, en pesos",
+      "transferencia_usd": "Virement en dollars",
+      "payoneer": "Payoneer, en dollars"
+    },
+    "transf": {
+      "titulo": "Votre réservation est retenue",
+      "texto": "Virez {{monto}} et envoyez-nous le justificatif par WhatsApp. Nous retenons les dates pendant {{horas}} heures.",
+      "alias": "Alias ou compte",
+      "titular": "Titulaire",
+      "comprobante": "Envoyer le justificatif"
+    },
+    "payoneer": {
+      "titulo": "Votre réservation est retenue",
+      "texto": "Nous vous enverrons par e-mail une demande de paiement Payoneer de {{monto}}. Nous retenons les dates pendant {{horas}} heures."
+    }
   },
   "nosotros": {
     "titulo": "Qui sommes-nous",
@@ -388,5 +412,18 @@
     "titulo": "La route du vin de Maipú",
     "texto": "Maipú est le berceau de la viticulture de Mendoza et abrite certaines des caves les plus anciennes de toute la province. La grande majorité se visitent dans la journée, à quelques minutes de Terranea.",
     "boton": "Se renseigner sur les visites de caves"
+  },
+  "pagar": {
+    "titulo": "Réglez l’acompte de votre réservation",
+    "texto": "Réservation de {{nombre}}, du {{entrada}} au {{salida}}.",
+    "monto": "Acompte à régler",
+    "yaPagada": "L’acompte de cette réservation est déjà réglé. Merci.",
+    "noEncontrada": "Nous n’avons pas trouvé cette réservation. Vérifiez le lien ou écrivez-nous sur WhatsApp.",
+    "buscarTitulo": "Régler l’acompte de ma réservation Booking",
+    "buscarTexto": "Saisissez le numéro de réservation Booking et l’e-mail utilisé pour réserver.",
+    "numero": "Numéro de réservation Booking",
+    "buscar": "Trouver ma réservation",
+    "continuar": "Continuer",
+    "volver": "Retour au site"
   }
 }

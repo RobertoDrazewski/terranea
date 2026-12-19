@@ -135,12 +135,36 @@
       "minimo": "최소 숙박은 {{minimo}}박입니다.",
       "fechas": "선택한 날짜를 확인하세요.",
       "datos": "입력한 정보를 확인하세요.",
-      "red": "연결할 수 없습니다. WhatsApp으로 문의해 주세요."
+      "red": "연결할 수 없습니다. WhatsApp으로 문의해 주세요.",
+      "medio": "해당 결제 수단은 사용할 수 없습니다.",
+      "vencida": "이 예약의 기한이 지났습니다.",
+      "avisado": "예약이 아직 등록되지 않았습니다. Terranea에 알렸으며 결제 링크를 보내 드립니다.",
+      "noencontrada": "예약을 찾을 수 없습니다. 번호와 이메일을 확인하세요."
     },
     "libre": "예약 가능",
     "ocupado": "예약됨",
     "elegido": "선택한 날짜",
-    "maximo": "최대 숙박 인원: {{n}}명."
+    "maximo": "최대 숙박 인원: {{n}}명.",
+    "provincia": "주",
+    "elegirPais": "국가를 선택하세요",
+    "elegirProvincia": "주를 선택하세요",
+    "medioTitulo": "보증금을 어떻게 결제하시겠습니까?",
+    "medios": {
+      "mercadopago": "Mercado Pago (페소)",
+      "transferencia_usd": "달러 계좌이체",
+      "payoneer": "Payoneer (달러)"
+    },
+    "transf": {
+      "titulo": "예약이 보류되었습니다",
+      "texto": "{{monto}}을(를) 이체하고 영수증을 WhatsApp으로 보내 주세요. 날짜는 {{horas}}시간 동안 보류됩니다.",
+      "alias": "별칭 또는 계좌",
+      "titular": "예금주",
+      "comprobante": "영수증 보내기"
+    },
+    "payoneer": {
+      "titulo": "예약이 보류되었습니다",
+      "texto": "{{monto}} 금액의 Payoneer 결제 요청을 이메일로 보내 드립니다. 날짜는 {{horas}}시간 동안 보류됩니다."
+    }
   },
   "nosotros": {
     "titulo": "소개",
@@ -377,5 +401,18 @@
     "titulo": "마이푸 와인 루트",
     "texto": "마이푸는 멘도사 포도주 산업의 요람으로, 주 전체에서 가장 오래된 와이너리들이 모여 있습니다. 대부분 하루 만에 방문할 수 있으며 Terranea에서 몇 분 거리입니다.",
     "boton": "와이너리 방문 문의"
+  },
+  "pagar": {
+    "titulo": "예약 보증금 결제",
+    "texto": "{{nombre}} 님의 예약, {{entrada}}부터 {{salida}}까지.",
+    "monto": "결제할 보증금",
+    "yaPagada": "이 예약의 보증금은 이미 결제되었습니다. 감사합니다.",
+    "noEncontrada": "예약을 찾을 수 없습니다. 링크를 확인하거나 WhatsApp으로 문의해 주세요.",
+    "buscarTitulo": "Booking 예약 보증금 결제",
+    "buscarTexto": "Booking 예약 번호와 예약 시 사용한 이메일을 입력하세요.",
+    "numero": "Booking 예약 번호",
+    "buscar": "내 예약 찾기",
+    "continuar": "계속",
+    "volver": "웹사이트로 돌아가기"
   }
 }

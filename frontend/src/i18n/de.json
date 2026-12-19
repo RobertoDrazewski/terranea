@@ -135,12 +135,36 @@
       "minimo": "Der Mindestaufenthalt beträgt {{minimo}} Nächte.",
       "fechas": "Bitte prüfen Sie die Daten.",
       "datos": "Bitte prüfen Sie Ihre Angaben.",
-      "red": "Keine Verbindung. Schreiben Sie uns per WhatsApp."
+      "red": "Keine Verbindung. Schreiben Sie uns per WhatsApp.",
+      "medio": "Diese Zahlungsart ist nicht verfügbar.",
+      "vencida": "Die Frist dieser Buchung ist abgelaufen.",
+      "avisado": "Ihre Buchung ist noch nicht erfasst. Terranea wurde benachrichtigt und schreibt Ihnen mit dem Zahlungslink.",
+      "noencontrada": "Buchung nicht gefunden. Prüfen Sie Nummer und E-Mail."
     },
     "libre": "Frei",
     "ocupado": "Belegt",
     "elegido": "Ihre Auswahl",
-    "maximo": "Maximale Schlafplatzkapazität: {{n}} Gäste."
+    "maximo": "Maximale Schlafplatzkapazität: {{n}} Gäste.",
+    "provincia": "Provinz",
+    "elegirPais": "Wählen Sie Ihr Land",
+    "elegirProvincia": "Wählen Sie Ihre Provinz",
+    "medioTitulo": "Wie möchten Sie die Anzahlung leisten?",
+    "medios": {
+      "mercadopago": "Mercado Pago, in Pesos",
+      "transferencia_usd": "Überweisung in Dollar",
+      "payoneer": "Payoneer, in Dollar"
+    },
+    "transf": {
+      "titulo": "Ihre Buchung ist reserviert",
+      "texto": "Überweisen Sie {{monto}} und senden Sie uns den Beleg per WhatsApp. Wir halten die Termine {{horas}} Stunden frei.",
+      "alias": "Alias oder Konto",
+      "titular": "Kontoinhaber",
+      "comprobante": "Beleg senden"
+    },
+    "payoneer": {
+      "titulo": "Ihre Buchung ist reserviert",
+      "texto": "Wir senden Ihnen per E-Mail eine Payoneer-Zahlungsanforderung über {{monto}}. Wir halten die Termine {{horas}} Stunden frei."
+    }
   },
   "nosotros": {
     "titulo": "Über uns",
@@ -388,5 +412,18 @@
     "titulo": "Die Weinstraße von Maipú",
     "texto": "Maipú ist die Wiege des Weinbaus in Mendoza und beherbergt einige der ältesten Bodegas der ganzen Provinz. Die allermeisten lassen sich an einem Tag besichtigen, nur wenige Minuten von Terranea entfernt.",
     "boton": "Bodega-Besuche anfragen"
+  },
+  "pagar": {
+    "titulo": "Anzahlung für Ihre Buchung",
+    "texto": "Buchung von {{nombre}}, vom {{entrada}} bis {{salida}}.",
+    "monto": "Zu zahlende Anzahlung",
+    "yaPagada": "Die Anzahlung für diese Buchung ist bereits bezahlt. Danke.",
+    "noEncontrada": "Diese Buchung wurde nicht gefunden. Prüfen Sie den Link oder schreiben Sie uns per WhatsApp.",
+    "buscarTitulo": "Anzahlung für meine Booking-Reservierung",
+    "buscarTexto": "Geben Sie Ihre Booking-Reservierungsnummer und die bei der Buchung verwendete E-Mail ein.",
+    "numero": "Booking-Reservierungsnummer",
+    "buscar": "Meine Buchung suchen",
+    "continuar": "Weiter",
+    "volver": "Zurück zur Website"
   }
 }

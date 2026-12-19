@@ -135,12 +135,36 @@
       "minimo": "Il soggiorno minimo è di {{minimo}} notti.",
       "fechas": "Controlli le date scelte.",
       "datos": "Controlli i suoi dati.",
-      "red": "Connessione non riuscita. Ci scriva su WhatsApp."
+      "red": "Connessione non riuscita. Ci scriva su WhatsApp.",
+      "medio": "Questo metodo di pagamento non è disponibile.",
+      "vencida": "Il termine di questa prenotazione è scaduto.",
+      "avisado": "La sua prenotazione non è ancora caricata. Abbiamo avvisato Terranea: le scriverà con il link di pagamento.",
+      "noencontrada": "Prenotazione non trovata. Controlli numero ed e-mail."
     },
     "libre": "Libero",
     "ocupado": "Occupato",
     "elegido": "La sua scelta",
-    "maximo": "Capacità massima per dormire: {{n}} ospiti."
+    "maximo": "Capacità massima per dormire: {{n}} ospiti.",
+    "provincia": "Provincia",
+    "elegirPais": "Scelga il suo paese",
+    "elegirProvincia": "Scelga la sua provincia",
+    "medioTitulo": "Come desidera versare la caparra?",
+    "medios": {
+      "mercadopago": "Mercado Pago, in pesos",
+      "transferencia_usd": "Bonifico in dollari",
+      "payoneer": "Payoneer, in dollari"
+    },
+    "transf": {
+      "titulo": "La sua prenotazione è trattenuta",
+      "texto": "Effettui un bonifico di {{monto}} e ci invii la ricevuta su WhatsApp. Teniamo le date per {{horas}} ore.",
+      "alias": "Alias o conto",
+      "titular": "Intestatario",
+      "comprobante": "Invia la ricevuta"
+    },
+    "payoneer": {
+      "titulo": "La sua prenotazione è trattenuta",
+      "texto": "Le invieremo via e-mail una richiesta di pagamento Payoneer di {{monto}}. Teniamo le date per {{horas}} ore."
+    }
   },
   "nosotros": {
     "titulo": "Chi siamo",
@@ -388,5 +412,18 @@
     "titulo": "La strada del vino di Maipú",
     "texto": "Maipú è la culla della viticoltura di Mendoza e riunisce alcune delle cantine più antiche di tutta la provincia. La grande maggioranza si visita in giornata, a pochi minuti da Terranea.",
     "boton": "Richiedi informazioni sulle visite alle cantine"
+  },
+  "pagar": {
+    "titulo": "Versi la caparra della prenotazione",
+    "texto": "Prenotazione di {{nombre}}, dal {{entrada}} al {{salida}}.",
+    "monto": "Caparra da versare",
+    "yaPagada": "La caparra di questa prenotazione è già stata versata. Grazie.",
+    "noEncontrada": "Non abbiamo trovato questa prenotazione. Controlli il link o ci scriva su WhatsApp.",
+    "buscarTitulo": "Versare la caparra della mia prenotazione Booking",
+    "buscarTexto": "Inserisca il numero di prenotazione Booking e l’e-mail usata per prenotare.",
+    "numero": "Numero di prenotazione Booking",
+    "buscar": "Cerca la mia prenotazione",
+    "continuar": "Continua",
+    "volver": "Torna al sito"
   }
 }

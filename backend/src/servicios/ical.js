@@ -1,4 +1,4 @@
-import { q, codigo } from '../db.js'
+import { q, codigo, canalDe } from '../db.js'
 import { ocupadas, hoy } from '../precios.js'
 
 const compacta = (f) => f.replaceAll('-', '')
@@ -31,9 +31,13 @@ export async function sincronizar() {
       if (!r.ok || !texto.includes('BEGIN:VCALENDAR')) throw new Error(`Respuesta no válida (${r.status})`)
       const prefijo = `${c.id}:`
       q.correr("DELETE FROM reservas WHERE origen = 'externo' AND substr(uid, 1, ?) = ?", prefijo.length, prefijo)
+      const canal = canalDe(c.nombre)
       for (const e of leer(texto).filter((e) => e.salida >= hoy())) {
-        q.correr(`INSERT INTO reservas (codigo, nombre, entrada, salida, estado, origen, uid) VALUES (?, ?, ?, ?, 'confirmada', 'externo', ?)`,
-          codigo(), c.nombre, e.entrada, e.salida, prefijo + e.uid)
+        // Si Facundo ya cargó esa reserva con los datos del huésped, no se duplica el bloqueo
+        const cargada = q.uno("SELECT 1 FROM reservas WHERE origen = 'manual' AND canal = ? AND estado <> 'cancelada' AND entrada = ? AND salida = ?", canal, e.entrada, e.salida)
+        if (cargada) continue
+        q.correr(`INSERT INTO reservas (codigo, nombre, entrada, salida, estado, origen, canal, uid) VALUES (?, ?, ?, ?, 'confirmada', 'externo', ?, ?)`,
+          codigo(), c.nombre, e.entrada, e.salida, canal, prefijo + e.uid)
       }
       q.correr('UPDATE calendarios SET ultima_sync = CURRENT_TIMESTAMP, error = NULL WHERE id = ?', c.id)
     } catch (e) {

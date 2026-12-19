@@ -668,3 +668,20 @@ main { overflow-x: clip; }
   .chef .placa img { width: 13.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .chef-foto img { animation: none; } }
+
+/* Medios de pago y página de pago de la seña */
+.medios { border: 0; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; }
+.medios legend { padding: 0; margin-bottom: .5rem; font-weight: 600; }
+.medio { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; min-height: 52px; }
+.medio:has(input:checked) { border-color: var(--hondo); background: var(--bruma); }
+.medio input { width: 1.3rem; min-height: 0; height: 1.3rem; accent-color: var(--hondo); flex: none; }
+.cobro { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--turquesa); }
+.cobro h3 { margin: 0 0 .5rem; }
+.cobro .boton { margin-top: 1rem; }
+.pagar { max-width: 32rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; display: grid; gap: 1.25rem; }
+.pagar .marca { width: 7rem; justify-self: center; }
+.pagar form { display: grid; gap: 1rem; }
+.pagar h1 { font: 300 1.9rem var(--titulo); margin: 0; }
+.pagar label { display: grid; gap: .35rem; }
+.pagar .enlace { text-align: center; }
+.medios .medio, .pagar .medios .medio { display: flex; flex-direction: row; align-items: center; gap: .8rem; }
