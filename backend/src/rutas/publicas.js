@@ -31,11 +31,18 @@ async function cobrar(reserva, medio, montoArs, a) {
     : { medio, horas: Number(a.retencion_manual_horas) || 12 }
 }
 
+function promoVisible() {
+  const p = q.uno('SELECT titulo, texto, titulo_en, texto_en, textos, imagen, descuento_pct, hasta FROM promos WHERE activa = 1 AND hasta >= ? ORDER BY desde', hoy())
+  if (!p) return null
+  try { p.textos = p.textos ? JSON.parse(p.textos) : null } catch { p.textos = null }
+  return p
+}
+
 publicas.get('/sitio', (req, res) => {
   const a = ajustes()
   res.json({
     ocupadas: ocupadas(),
-    promo: q.uno('SELECT titulo, texto FROM promos WHERE activa = 1 AND hasta >= ? ORDER BY desde', hoy()) || null,
+    promo: promoVisible(),
     requisitos: q.todos('SELECT texto_es, texto_en FROM requisitos ORDER BY id'),
     capacidad: Number(a.capacidad), checkin: a.checkin, checkout: a.checkout,
     pagoSimulado: simulados(),

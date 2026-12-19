@@ -5,6 +5,7 @@ import { api } from './api'
 import Chat from './componentes/Chat'
 import Contacto from './componentes/Contacto'
 import { idiomas, rutaDe } from './i18n'
+import { textoPromo } from './promos'
 import { foto, logo } from './fotos'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
@@ -117,7 +118,17 @@ export default function App() {
           </Carrusel>
         </section>
 
-        {sitio?.promo && <aside className="promo"><Star size={24} /><div><strong>{sitio.promo.titulo}</strong><p>{sitio.promo.texto}</p></div></aside>}
+        {sitio?.promo && (() => {
+          const p = sitio.promo
+          const x = textoPromo(p, i18n.language)
+          return (
+            <aside className={`promo${p.imagen ? ' con-foto' : ''}`} style={p.imagen ? { backgroundImage: `url(${p.imagen})` } : undefined}>
+              {!p.imagen && <Star size={24} />}
+              <div><strong>{x.titulo}</strong><p>{x.texto}</p></div>
+              {p.descuento_pct > 0 && <span className="promo-sello"><b>-{p.descuento_pct}%</b>{x.etiqueta}</span>}
+            </aside>
+          )
+        })()}
 
         <section id="finca" className="finca oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="0.12" /><i data-deriva="-0.07" className="b" /></div>

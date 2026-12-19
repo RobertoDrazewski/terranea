@@ -153,3 +153,191 @@ code { overflow-wrap: anywhere; }
 .factura-previa { max-width: 14rem; border: 1px solid #e3e8e8; }
 .visor { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / .8); display: grid; place-items: center; gap: 1rem; padding: 1rem; overflow: auto; }
 .visor img { max-width: 100%; max-height: 80vh; }
+
+/* ===== Estructura nueva: una sola pantalla, navbar arriba y barra de herramientas abajo en el celular ===== */
+.panel { height: 100dvh; overflow: hidden; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); font-size: 1.05rem; }
+.panel-cabeza { grid-column: 1 / -1; padding: .25rem .6rem; }
+.panel-cabeza img { height: 44px; }
+.cabeza-acciones { display: flex; align-items: center; gap: .15rem; }
+.icono-cabeza { display: flex; gap: .5rem; align-items: center; justify-content: center; min-width: 46px; min-height: 46px; border: 0; background: none; font: inherit; font-size: .85rem; letter-spacing: .05em; color: var(--tinta); text-decoration: none; cursor: pointer; padding: 0 .5rem; }
+.icono-cabeza span { display: none; }
+.avatar-boton { padding: .2rem .35rem; font-size: 1rem; }
+.avatar-boton span { max-width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-lista { z-index: 50; }
+.menu-lista button { letter-spacing: .04em; font-size: .95rem; }
+
+.panel > nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; flex-direction: row; gap: 0; overflow-x: auto; padding: 0 0 env(safe-area-inset-bottom); background: #fff; border: 0; border-top: 1px solid #d9dede; scrollbar-width: none; }
+.panel > nav::-webkit-scrollbar { display: none; }
+.panel > nav button { flex: 1 0 4.4rem; flex-direction: column; justify-content: center; gap: .2rem; min-height: 3.7rem; padding: .45rem .2rem; font-size: .62rem; letter-spacing: .03em; font-weight: 600; }
+.panel > nav button.activo { background: none; color: var(--hondo); box-shadow: inset 0 3px 0 var(--hondo); }
+.panel > nav button svg { width: 24px; height: 24px; }
+.n-largo { display: none; }
+.panel > main { min-height: 0; overflow: auto; padding: .6rem .75rem calc(4.4rem + env(safe-area-inset-bottom)); }
+.vista-tarifas, .vista-calendario, .vista-banners { display: flex; flex-direction: column; overflow: hidden; }
+.vista-tarifas .bienvenida, .vista-calendario .bienvenida, .vista-banners .bienvenida { margin-bottom: .4rem; padding: .4rem .8rem; flex: none; }
+.pantalla { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .5rem; font-size: 1rem; }
+.pantalla-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; flex: none; }
+.pantalla h2, .panel .pantalla h2 { font-size: 1.5rem; margin: 0; letter-spacing: .04em; }
+.vista-tarifas, .vista-calendario, .vista-banners { overflow-y: auto; }
+
+@media (min-width: 900px) {
+  .panel { grid-template-columns: 15.5rem minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); font-size: 1.1rem; }
+  .panel-cabeza { padding: .3rem 1rem; }
+  .panel-cabeza img { height: 54px; }
+  .icono-cabeza span { display: inline; }
+  .panel > nav { position: static; flex-direction: column; overflow-y: auto; padding: .5rem 0; border-top: 0; border-right: 1px solid #e5e5e5; background: transparent; }
+  .panel > nav button { flex: none; flex-direction: row; justify-content: flex-start; gap: .9rem; min-height: 0; padding: .85rem 1.2rem; font-size: .95rem; letter-spacing: .06em; }
+  .panel > nav button.activo { background: var(--hondo); color: #fff; box-shadow: none; }
+  .n-largo { display: inline; } .n-corto { display: none; }
+  .panel > main { padding: 1rem 1.75rem 1rem; }
+  .vista-tarifas, .vista-calendario, .vista-banners { overflow-y: auto; }
+  .pantalla h2, .panel .pantalla h2 { font-size: 1.8rem; }
+}
+
+/* TARIFAS */
+.tarifas .nota { margin: 0; font-size: .95rem; flex: none; }
+.dolar-chip { display: flex; gap: .5rem; align-items: center; margin: 0 0 0 auto; background: #fff; border: 1px solid #e3e8e8; padding: .35rem .8rem; font-size: .9rem; line-height: 1.3; }
+.dolar-chip svg { flex: none; color: var(--hondo); }
+.meses { flex: 1; min-height: 0; display: grid; gap: .5rem; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(0, 1fr); }
+.panel .tarjeta.mes { display: grid; grid-template-columns: 1fr; gap: .1rem; align-content: center; padding: .35rem .45rem; min-width: 0; }
+.mes > strong { font-size: .85rem; color: var(--tinta); }
+.mes label { display: grid; gap: .05rem; font-size: .68rem; color: var(--gris); }
+.mes input { min-height: 34px; padding: .1rem .35rem; font-size: 1rem; width: 100%; }
+.panel .mes .aprox { display: none; margin: 0; font-size: .8rem; color: var(--gris); }
+.barra-guardar { flex: none; display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: end; padding: .5rem .7rem; }
+.barra-guardar label { display: grid; gap: .1rem; font-size: .8rem; flex: 1 1 7rem; }
+.barra-guardar input { min-height: 40px; padding: .2rem .5rem; }
+.barra-guardar .boton { margin: 0; min-height: 46px; flex: 1 1 100%; }
+@media (min-width: 900px) {
+  .meses { grid-template-columns: repeat(4, 1fr); gap: .65rem; }
+  .panel .tarjeta.mes { grid-template-columns: 1fr 1fr; gap: .15rem .7rem; padding: .45rem .8rem; align-content: space-evenly; }
+  .mes > strong { grid-column: 1 / -1; font-size: 1.1rem; }
+  .mes label { font-size: .8rem; }
+  .mes input { min-height: 36px; font-size: 1.05rem; }
+  .panel .mes .aprox { display: block; grid-column: 1 / -1; }
+  .barra-guardar { flex-wrap: nowrap; padding: .6rem 1rem; }
+  .barra-guardar label { flex: 0 0 11rem; }
+  .barra-guardar .boton { flex: 0 0 auto; margin-left: auto; padding: 0 2rem; }
+}
+
+/* CALENDARIO */
+.boton.chico { min-height: 44px; padding: .3rem .9rem; font-size: .9rem; margin: 0; width: auto; }
+.redondo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--hondo); flex: none; }
+.cal-nav { display: flex; align-items: center; gap: .35rem; }
+.cal-nav strong { font: 300 1.35rem var(--titulo); min-width: 8.5rem; text-align: center; color: var(--tinta); }
+.cal-botones { display: flex; gap: .4rem; margin-left: auto; flex-wrap: wrap; }
+.calendario-pantalla .leyenda-canales { margin: 0; font-size: .8rem; flex: none; gap: .2rem .8rem; }
+.cal-grande { flex: 1 1 0; min-height: 11rem; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto repeat(var(--filas), minmax(0, 1fr)); gap: 3px; }
+.cal-semana { text-align: center; font-size: .7rem; letter-spacing: .08em; color: var(--gris); }
+.cal-dia { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 3px; background: #fff; border: 1px solid #e3e8e8; text-align: left; font: inherit; color: var(--tinta); cursor: default; min-width: 0; min-height: 0; overflow: hidden; }
+.cal-dia:has(.cal-res) { cursor: pointer; }
+.cal-dia b { font-weight: 500; font-size: .85rem; line-height: 1; }
+.cal-dia.pasado { background: #f3f3ef; color: #8a8a80; }
+.cal-dia.es-hoy { outline: 2px solid var(--hondo); outline-offset: -2px; }
+.cal-dia.es-hoy b { color: var(--hondo); font-weight: 700; }
+.cal-dia.elegido { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.cal-res { display: block; flex: 1; min-height: 0; padding: 2px 4px; color: #fff; font-size: .6rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #8a7a5c; }
+.cal-res.c-web { background: #6f8f5a; } .cal-res.c-booking { background: #2f5fa7; } .cal-res.c-airbnb { background: #d9534f; } .cal-res.c-manual, .cal-res.c-externo { background: #8a7a5c; }
+.cal-res.pend { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .3) 0 4px, transparent 4px 8px); }
+.cal-res.entra { border-left: 4px solid rgb(255 255 255 / .85); }
+.cal-dia small { display: none; font-size: .62rem; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reservas-mes { flex: none; display: flex; gap: .5rem; overflow-x: auto; max-height: 9.5rem; padding-bottom: .15rem; }
+.reservas-mes .vacio { margin: 0; font-size: .95rem; }
+.panel .reserva-mini { flex: 0 0 16rem; display: grid; gap: .1rem; align-content: start; padding: .45rem .7rem; border-left: 6px solid var(--linea); cursor: pointer; overflow: hidden; }
+.panel .reserva-mini p { margin: 0; font-size: .82rem; line-height: 1.35; }
+.panel .reserva-mini .estado { width: fit-content; padding: .1rem .55rem; font-size: .8rem; }
+.panel .reserva-mini .enlace { font-size: .85rem; justify-self: start; min-height: 0; }
+.reserva-mini.c-web { border-left-color: #6f8f5a; } .reserva-mini.c-booking { border-left-color: #2f5fa7; } .reserva-mini.c-airbnb { border-left-color: #d9534f; } .reserva-mini.c-manual, .reserva-mini.c-externo { border-left-color: #8a7a5c; }
+.reserva-mini.elegida { box-shadow: 0 0 0 3px var(--tinta); }
+.mini-cabeza { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+.mini-cabeza strong { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-linea { vertical-align: -2px; }
+@media (min-width: 900px) {
+  .cal-grande { gap: 5px; }
+  .cal-semana { font-size: .8rem; }
+  .cal-dia { padding: 5px 6px; gap: 4px; }
+  .cal-dia b { font-size: 1.05rem; }
+  .cal-res { font-size: .85rem; padding: 4px 8px; display: flex; align-items: center; }
+  .cal-dia small { display: block; }
+  .reservas-mes { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); overflow-y: auto; overflow-x: hidden; max-height: 22vh; }
+  .panel .reserva-mini { flex: none; }
+}
+
+/* Ventanas (Airbnb y Booking, Sunsets) */
+.modal { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / .55); display: grid; place-items: center; padding: 1rem; }
+.modal-caja { background: #fff; color: var(--tinta); width: min(40rem, 100%); max-height: 90dvh; overflow: auto; padding: 1.25rem; }
+.modal-cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.panel .modal-cabeza h3 { margin: 0; }
+.modal .formulario { max-width: none; }
+
+/* BANNERS */
+.chips-ocasion { display: flex; gap: .4rem; overflow-x: auto; flex: 1; min-width: 0; padding-bottom: .15rem; }
+.chips-ocasion button { flex: none; display: grid; border: 1px solid var(--linea); background: #fff; padding: .25rem .7rem; font: inherit; font-size: .85rem; line-height: 1.25; cursor: pointer; text-align: left; color: var(--tinta); }
+.chips-ocasion button small { color: var(--gris); }
+.chips-ocasion button.activo { background: var(--hondo); border-color: var(--hondo); color: #fff; }
+.chips-ocasion button.activo small { color: #fff; }
+.banners-cuerpo { flex: 1; min-height: 0; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); overflow: auto; align-content: start; }
+.banners .tarjeta { padding: .7rem .8rem; }
+.banners-form { display: grid; gap: .4rem; align-content: start; }
+.banners-form label, .ia-foto label { display: grid; gap: .1rem; font-size: .82rem; color: var(--gris); }
+.banners-form input, .banners-form select, .ia-foto input { min-height: 40px; padding: .2rem .5rem; font-size: 1rem; }
+.banners-form .boton { margin: 0; min-height: 46px; }
+.banners-form .boton.grande { font-size: 1rem; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.banners-centro { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.banner-prev { width: 100%; aspect-ratio: 12 / 5; flex: none; border: 1px solid #e3e8e8; background: #3d3d32; }
+.tira-fotos { display: flex; gap: .35rem; overflow-x: auto; flex: none; padding-bottom: .15rem; }
+.tira-fotos button { flex: none; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.tira-fotos button.activo { border-color: var(--hondo); }
+.tira-fotos img { display: block; width: 76px; height: 50px; object-fit: cover; }
+.ia-foto { display: grid; gap: .4rem; }
+.ia-foto .boton { margin: 0; min-height: 44px; }
+.ia-foto .check { display: flex; flex-direction: row; gap: .5rem; align-items: center; }
+.ia-foto .check input { width: auto; min-height: 0; }
+.descargas { display: flex; gap: .5rem; flex-wrap: wrap; }
+.banners-lista { min-width: 0; }
+.banners-lista h3, .panel .banners-lista h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.banners-lista .reservas { margin: 0; }
+.panel .promo-item { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem; }
+.promo-item img { flex: none; width: 76px; height: 50px; object-fit: cover; }
+.promo-item strong { font-size: 1rem; }
+.panel .promo-item p { margin: 0; font-size: .82rem; }
+@media (min-width: 900px) {
+  .banners-cuerpo { grid-template-columns: 19rem minmax(0, 1fr) 16.5rem; overflow: hidden; align-content: stretch; }
+  .banners-form, .banners-lista { overflow: auto; min-height: 0; }
+  .banners-centro { overflow: auto; min-height: 0; }
+  .banner-prev { max-height: 32vh; width: auto; max-width: 100%; align-self: center; }
+}
+
+/* Día ocupado = bloque entero del color del canal */
+.cal-dia.ocupa { color: #fff; background: #8a7a5c; border-color: transparent; }
+.cal-dia.ocupa.c-web { background: #6f8f5a; } .cal-dia.ocupa.c-booking { background: #2f5fa7; } .cal-dia.ocupa.c-airbnb { background: #d9534f; } .cal-dia.ocupa.c-manual, .cal-dia.ocupa.c-externo { background: #8a7a5c; }
+.cal-dia.ocupa.pend { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .28) 0 5px, transparent 5px 10px); }
+.cal-dia.ocupa .cal-res { background: none !important; padding: 0; font-weight: 500; flex: 0 1 auto; display: block; overflow: hidden; text-overflow: ellipsis; }
+.cal-dia.ocupa .cal-res.entra::before { content: '→ '; }
+.cal-dia.ocupa small { color: rgb(255 255 255 / .85); }
+.cal-dia.es-hoy.ocupa b { color: #fff; }
+.mes label { white-space: nowrap; }
+@media (min-width: 900px) { .cal-dia.ocupa .cal-res { font-size: .95rem; padding: 0; } .cal-dia.ocupa b { font-size: 1.1rem; } }
+.banners-form { grid-template-columns: minmax(0, 1fr); }
+.banners-form label, .banners-form .dos { min-width: 0; }
+.dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.banners-form input, .banners-form select, .ia-foto input { width: 100%; min-width: 0; }
+@media (max-width: 899px) {
+  .panel > nav button { flex: 1 1 0; min-width: 0; font-size: .54rem; letter-spacing: 0; padding: .45rem .1rem; }
+  .panel > nav button svg { width: 22px; height: 22px; }
+  .calendario-pantalla .leyenda-canales { display: none; }
+  .calendario-pantalla .cal-botones { margin-left: 0; }
+}
+.anio { width: 6.5rem; min-height: 44px; padding: 0 .6rem; font-size: 1.2rem; font-weight: 600; text-align: center; background: #fff; border: 1px solid var(--linea); color: var(--tinta); }
+.redondo:disabled { opacity: .35; cursor: default; }
+@media (max-width: 899px) {
+  .vista-tarifas { overflow-y: auto; }
+  .tarifas { flex: none; min-height: auto; }
+  .tarifas .nota { display: none; }
+  .meses { flex: none; grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; }
+  .panel .tarjeta.mes { grid-template-columns: 1fr 1fr; gap: .1rem .5rem; padding: .45rem .55rem; }
+  .mes > strong { grid-column: 1 / -1; font-size: 1rem; }
+  .mes label { font-size: .7rem; }
+  .panel .mes .aprox { display: block; grid-column: 1 / -1; font-size: .72rem; }
+}

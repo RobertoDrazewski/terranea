@@ -62,3 +62,58 @@ export async function responder(mensajes) {
     fechas: fechas ? { entrada: fechas[1], salida: fechas[2] } : null,
   }
 }
+
+// Textos de un banner promocional en los 12 idiomas de la web, a pedido de quien administra (cuenta para el tope diario)
+export const IDIOMAS = ['es', 'en', 'pt', 'fr', 'it', 'de', 'nl', 'pl', 'zh', 'ja', 'ko', 'ru']
+export async function sugerirBanner({ idea, titulo, texto, ocasion, descuento, desde, hasta }) {
+  if (!CLAVE) throw new Error('El asistente no está configurado')
+  if (dia !== hoy()) { dia = hoy(); usados = 0 }
+  if (usados >= TOPE_DIARIO) throw new Error('Se alcanzó el tope diario del asistente')
+  usados++
+  const r = await fetch('https://api.openai.com/v1/responses', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${CLAVE}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(60_000),
+    body: JSON.stringify({
+      model: MODELO, store: false, max_output_tokens: 3000,
+      instructions: `Escribís textos para un banner de Terranea Casa Rural (Maipú, Mendoza): casa rural con viñedo, olivar y laguna.
+Tono profesional y cálido, sin exagerar ni inventar servicios ni datos. Título de hasta 6 palabras y texto de hasta 18 palabras.
+En español usá trato de usted. Si te dan un título y un texto en español, conservalos tal cual y solo traducilos.
+Respondé solo un JSON con una clave por idioma (${IDIOMAS.join(', ')}); cada una es un objeto con "titulo" y "texto".`,
+      input: `Ocasión: ${String(ocasion || 'ninguna').slice(0, 80)}. Idea: ${String(idea || '').slice(0, 300)}. Título en español: ${String(titulo || '').slice(0, 120)}. Texto en español: ${String(texto || '').slice(0, 300)}. Descuento: ${Number(descuento) || 0}% solo reservando en la web. Estadías del ${desde || '?'} al ${hasta || '?'}.`,
+    }),
+  })
+  const datos = await r.json()
+  if (!r.ok) throw new Error(`OpenAI ${r.status}: ${datos.error?.message}`)
+  const salida = (datos.output || []).flatMap((o) => o.content || []).filter((c) => c.type === 'output_text').map((c) => c.text).join('')
+  const json = salida.match(/\{[\s\S]*\}/)?.[0]
+  let t
+  try { t = json && JSON.parse(json) } catch { t = null }
+  if (!t?.es?.titulo || !t?.es?.texto) throw new Error('El asistente no devolvió un texto válido')
+  return Object.fromEntries(IDIOMAS.filter((l) => t[l]?.titulo).map((l) => [l, { titulo: String(t[l].titulo).slice(0, 200), texto: String(t[l].texto || '').slice(0, 300) }]))
+}
+
+// Edita una foto con IA para sumarle una ambientación (Navidad, Pascua, Día de la Madre...). Usa crédito de OpenAI: tope diario propio.
+const TOPE_FOTOS = Number(process.env.BANNER_IA_MAX_DIA || 10)
+let diaFotos = ''
+let fotos = 0
+export async function editarFoto(imagen, pedido) {
+  if (!CLAVE) throw new Error('El asistente no está configurado')
+  if (diaFotos !== hoy()) { diaFotos = hoy(); fotos = 0 }
+  if (fotos >= TOPE_FOTOS) throw new Error('Se alcanzó el tope diario de fotos con IA')
+  const m = String(imagen).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/)
+  if (!m) throw new Error('La foto no es válida')
+  fotos++
+  const form = new FormData()
+  form.set('model', process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1')
+  form.set('prompt', `Edit this photo of a country house with vineyard and olive grove in Mendoza, Argentina. Keep the place, the composition, the lighting and the realism exactly as they are; do not change buildings, plants or the landscape. Only add this, tastefully and realistically: ${String(pedido).slice(0, 400)}. Do not add any text, letters or logos.`)
+  form.set('size', '1536x1024')
+  form.set('n', '1')
+  form.set('image', new Blob([Buffer.from(m[2], 'base64')], { type: m[1] }), `foto.${m[1].split('/')[1]}`)
+  const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${CLAVE}` }, body: form, signal: AbortSignal.timeout(120_000) })
+  const datos = await r.json()
+  if (!r.ok) throw new Error(`OpenAI ${r.status}: ${datos.error?.message}`)
+  const b64 = datos.data?.[0]?.b64_json
+  if (!b64) throw new Error('La IA no devolvió la foto')
+  return `data:image/png;base64,${b64}`
+}

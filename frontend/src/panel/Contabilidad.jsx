@@ -39,7 +39,7 @@ export function Numeros({ token, api }) {
   const ficha = (t, v, s) => <li className="tarjeta ficha-num"><small>{t}</small><strong>{v}</strong>{s && <em>{s}</em>}</li>
   return (
     <>
-      <h2>Números</h2>
+      <h2>NÚMEROS</h2>
       <div className="filtros" role="tablist">{Object.entries(P).map(([k, [n]]) => <button key={k} role="tab" aria-selected={per === k} className={per === k ? 'activo' : ''} onClick={() => setPer(k)}>{n}</button>)}</div>
       {error && <p className="error" role="alert">{error}</p>}
       {!d ? <p>Cargando…</p> : (
@@ -109,7 +109,7 @@ export function Gastos({ token, api, setError }) {
   const verFoto = async (g) => { try { setVer((await api(`/admin/gastos/${g.id}/foto`, { token })).foto) } catch (err) { setError(err.message) } }
   return (
     <>
-      <h2>Gastos</h2>
+      <h2>GASTOS</h2>
       <p>Cargue cada gasto para saber la ganancia real. Puede sacarle una foto a la factura.</p>
       <form className="tarjeta formulario" onSubmit={guardar}>
         <label>Fecha<input type="date" name="fecha" defaultValue={hoyMza()} required /></label>

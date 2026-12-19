@@ -10,7 +10,8 @@ export function cotizar(entrada, salida) {
   const noches = []
   for (let t = Date.parse(entrada); t < Date.parse(salida); t += DIA) {
     const f = new Date(t)
-    const tarifa = q.uno('SELECT * FROM tarifas WHERE anio = ? AND mes = ?', f.getUTCFullYear(), f.getUTCMonth() + 1)
+    // Un año sin cargar repite el último año cargado para ese mes: así hay tarifas para cualquier año futuro
+    const tarifa = q.uno('SELECT * FROM tarifas WHERE mes = ? AND anio <= ? ORDER BY anio DESC LIMIT 1', f.getUTCMonth() + 1, f.getUTCFullYear())
     noches.push({ precio: tarifa?.precio_usd ?? Number(a.precio_base_usd), minimo: tarifa?.min_noches ?? Number(a.min_noches) })
   }
   const alojamiento = noches.reduce((s, n) => s + n.precio, 0)

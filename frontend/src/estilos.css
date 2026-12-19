@@ -685,3 +685,11 @@ main { overflow-x: clip; }
 .pagar label { display: grid; gap: .35rem; }
 .pagar .enlace { text-align: center; }
 .medios .medio, .pagar .medios .medio { display: flex; flex-direction: row; align-items: center; gap: .8rem; }
+
+/* Banner de promoción con foto */
+.promo.con-foto { position: relative; isolation: isolate; min-height: 16rem; flex-wrap: wrap; align-content: center; background-size: cover; background-position: center; text-align: center; padding: 2.5rem 1.5rem; }
+.promo.con-foto::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(0 0 0 / .62), rgb(0 0 0 / .12)); }
+.promo.con-foto strong { display: block; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 300; line-height: 1.1; }
+.promo.con-foto p { margin-top: .5rem; color: #fff; }
+.promo-sello { display: grid; place-items: center; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: var(--hondo); border: 2px solid #fff; font: 500 .7rem/1.1 var(--texto); text-align: center; padding: .5rem; }
+.promo-sello b { font: 600 1.6rem/1 var(--texto); }

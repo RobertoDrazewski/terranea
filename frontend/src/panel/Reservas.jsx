@@ -182,7 +182,7 @@ export function Reservas({ datos, pedir }) {
   const nuevas = datos.mensajes.filter((m) => m.estado === 'nuevo')
   return (
     <>
-      <h2>Reservas</h2>
+      <h2>RESERVAS</h2>
       {vencidasBooking.length > 0 && (
         <div className="aviso" role="alert"><AlertTriangle size={28} /><p><strong>{vencidasBooking.length === 1 ? 'Una reserva de Booking no pagó la seña a tiempo.' : `${vencidasBooking.length} reservas de Booking no pagaron la seña a tiempo.`}</strong> Revisela abajo y, si corresponde, cancelala también en Booking.</p></div>
       )}
@@ -239,7 +239,7 @@ export function Cobros({ datos, pedir }) {
   const fechaDolar = a.cotizacion_fecha ? new Date(a.cotizacion_fecha).toLocaleString('es-AR', { timeZone: 'America/Argentina/Mendoza', dateStyle: 'short', timeStyle: 'short' }) : null
   return (
     <>
-      <h2>Cobros y dólar</h2>
+      <h2>COBROS Y DÓLAR</h2>
       <form className="formulario" onSubmit={guardar}>
         <div className="tarjeta dolar">
           <DollarSign size={28} />

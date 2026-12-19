@@ -10,6 +10,7 @@ import { firmar, soloAdmin, limite } from '../auth.js'
 import { esFecha, hayCruce, hoy, cotizar } from '../precios.js'
 import { enviar, hayCorreo } from '../servicios/correo.js'
 import { sincronizar } from '../servicios/ical.js'
+import { sugerirBanner, editarFoto, IDIOMAS } from '../servicios/chat.js'
 import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
 
@@ -223,7 +224,7 @@ admin.post('/reservas/:id/pago', (req, res) => {
 
 // Altas, cambios y bajas de las tablas simples
 const TABLAS = {
-  promos: ['titulo', 'texto', 'descuento_pct', 'desde', 'hasta', 'activa'],
+  promos: ['titulo', 'texto', 'descuento_pct', 'desde', 'hasta', 'activa', 'imagen', 'titulo_en', 'texto_en', 'textos'],
   requisitos: ['texto_es', 'texto_en'],
   calendarios: ['nombre', 'url'],
   sunsets: ['fecha', 'menu', 'maridaje', 'publicado'],
@@ -236,6 +237,18 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
   admin.post(`/${tabla}`, (req, res) => {
     if (tabla === 'calendarios' && !String(req.body.url).startsWith('https://')) return mal(res, 'El enlace iCal tiene que empezar con https://')
     if (tabla === 'sunsets' && !esFecha(req.body.fecha)) return mal(res, 'Elegí una fecha.')
+    if (tabla === 'promos') {
+      const b = req.body
+      if (!String(b.titulo || '').trim() || !String(b.texto || '').trim()) return mal(res, 'Escribí el título y el texto del banner.')
+      if (!(Number(b.descuento_pct) >= 0 && Number(b.descuento_pct) <= 90)) return mal(res, 'El descuento tiene que estar entre 0 y 90.')
+      if (!esFecha(b.desde) || !esFecha(b.hasta) || b.hasta < b.desde) return mal(res, 'Revisá las fechas de la promoción.')
+      if (b.imagen && (!/^data:image\/(jpeg|png|webp);base64,/.test(b.imagen) || b.imagen.length > 700_000)) return mal(res, 'La imagen es demasiado pesada.')
+      b.activa = b.activa ?? 1
+      const t = b.textos && typeof b.textos === 'object' ? b.textos : {}
+      b.textos = Object.fromEntries(IDIOMAS.filter((l) => t[l]?.titulo?.trim()).map((l) => [l, { titulo: String(t[l].titulo).trim().slice(0, 200), texto: String(t[l].texto || '').trim().slice(0, 300) }]))
+      b.titulo_en = b.textos.en?.titulo || null
+      b.texto_en = b.textos.en?.texto || null
+    }
     const r = q.correr(`INSERT INTO ${tabla} (${campos.join(', ')}) VALUES (${campos.map(() => '?').join(', ')})`, ...campos.map((c) => valor(req.body[c])))
     res.json({ id: Number(r.lastInsertRowid) })
   })
@@ -250,11 +263,24 @@ admin.put('/sunsets/:id', (req, res) => {
   q.correr('UPDATE sunsets SET publicado = ? WHERE id = ?', Number(!!req.body.publicado), Number(req.params.id))
   res.json({ ok: true })
 })
+admin.put('/promos/:id', (req, res) => {
+  q.correr('UPDATE promos SET activa = ? WHERE id = ?', Number(!!req.body.activa), Number(req.params.id))
+  res.json({ ok: true })
+})
+admin.post('/banners/sugerir', async (req, res) => {
+  try { res.json(await sugerirBanner(req.body || {})) } catch (e) { mal(res, e.message) }
+})
+admin.post('/banners/foto', async (req, res) => {
+  try {
+    if (!String(req.body.pedido || '').trim()) return mal(res, 'Contá qué querés agregar a la foto.')
+    res.json({ imagen: await editarFoto(req.body.imagen, req.body.pedido) })
+  } catch (e) { mal(res, e.message) }
+})
 admin.post('/sincronizar', async (req, res) => { await sincronizar(); res.json({ ok: true }) })
 
 admin.put('/tarifas', (req, res) => {
   const lista = Array.isArray(req.body) ? req.body : [req.body]
-  const valida = lista.length > 0 && lista.every(({ anio, mes, precio_usd, min_noches }) => anio >= 2026 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)
+  const valida = lista.length > 0 && lista.every(({ anio, mes, precio_usd, min_noches }) => anio >= 2026 && anio <= 2100 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)
   if (!valida) return mal(res, 'Revisá los precios: tienen que ser números mayores a cero.')
   for (const { anio, mes, precio_usd, min_noches } of lista) {
     q.correr('INSERT INTO tarifas VALUES (?, ?, ?, ?) ON CONFLICT (anio, mes) DO UPDATE SET precio_usd = excluded.precio_usd, min_noches = excluded.min_noches', anio, mes, precio_usd, min_noches)
