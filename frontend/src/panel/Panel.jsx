@@ -9,6 +9,8 @@ import Banners from './Banners'
 import Eventos from './Eventos'
 import Ajustes from './Ajustes'
 import Visitas from './Visitas'
+import Avisos, { Campana, pendientes } from './Avisos'
+import { Bell } from 'lucide-react'
 import { marcarIcono } from './avisos'
 import { Reservas, Cobros } from './Reservas'
 import Inicio from './Inicio'
@@ -108,15 +110,17 @@ export default function Panel() {
 
   const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError(''); setLateral(false) }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
   const ir = props.ir
-  const Vista = { inicio: Inicio, reservas: Reservas, calendario: CalendarioPanel, cobros: Cobros, numeros: Numeros, gastos: Gastos, eventos: Eventos, tarifas: Tarifas, banners: Banners, ajustes: Ajustes, visitas: Visitas, perfil: Perfil, usuarios: Usuarios }[vista]
+  const sinAtender = pendientes(datos).length
+  const Vista = { inicio: Inicio, reservas: Reservas, calendario: CalendarioPanel, cobros: Cobros, numeros: Numeros, gastos: Gastos, eventos: Eventos, tarifas: Tarifas, banners: Banners, ajustes: Ajustes, visitas: Visitas, avisos: Avisos, perfil: Perfil, usuarios: Usuarios }[vista]
 
   return (
     <div className="panel">
       <header className="panel-cabeza">
-        <button className="hamburguesa" onClick={() => setLateral(true)} aria-label="Abrir el menú" aria-expanded={lateral}><Menu size={28} /></button>
+        <button className="hamburguesa" onClick={() => setLateral(true)} aria-label="Abrir el menú" aria-expanded={lateral}><Menu size={28} />{sinAtender > 0 && <b className="globo-rojo">{sinAtender > 99 ? '99+' : sinAtender}</b>}</button>
         <img src={logo} alt="Terranea" />
         <RelojClima />
         <div className="cabeza-acciones">
+          <Campana n={sinAtender} className="campana-cabeza" onClick={() => ir('avisos')} />
           <div className="menu-cuenta">
             <button className="avatar-boton" onClick={() => setMenuAbierto(!menuAbierto)} aria-expanded={menuAbierto} aria-label="Mi cuenta">
               <Avatar u={datos.yo} /><span className="nombre-cuenta">{(datos.yo?.nombre || '').split(' ')[0]}</span>
@@ -135,6 +139,7 @@ export default function Panel() {
       {lateral && <div className="velo-menu" onClick={() => setLateral(false)} aria-hidden="true" />}
       <nav ref={barra} className={lateral ? 'abierto' : ''} aria-label="Herramientas">
         <div className="menu-titulo"><strong>MENÚ</strong><button onClick={() => setLateral(false)} aria-label="Cerrar el menú"><X size={26} /></button></div>
+        <button className={`solo-movil ${vista === 'avisos' ? 'activo' : ''}`} onClick={() => ir('avisos')}><Bell size={24} /><span className="n-largo">AVISOS</span>{sinAtender > 0 && <b className="globo-rojo en-menu">{sinAtender > 99 ? '99+' : sinAtender}</b>}</button>
         {MENU.map(([id, n, Icono, corto]) => <button key={id} className={vista === id ? 'activo' : ''} onClick={() => ir(id)} aria-label={n}><Icono size={24} /><span className="n-largo">{n}</span><span className="n-corto">{corto}</span></button>)}
       </nav>
       <main className={`vista-${vista}`}>

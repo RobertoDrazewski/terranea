@@ -447,3 +447,22 @@ code { overflow-wrap: anywhere; }
 .perfil-foto { flex-wrap: nowrap; }
 .perfil-foto .acciones-reserva { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 .perfil-foto .boton { white-space: nowrap; padding-inline: 1rem; }
+
+/* Campana de avisos: en la barra de arriba en pantallas grandes; en el celular vive en el menú */
+.campana { position: relative; display: grid; place-items: center; min-width: 46px; height: 46px; border: 0; background: none; color: var(--tinta); cursor: pointer; padding: 0; }
+.globo-rojo { position: absolute; top: 3px; right: 1px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #d42b2b; color: #fff; font: 700 .72rem/20px var(--texto, inherit); text-align: center; box-shadow: 0 0 0 2px var(--crema, #fff); letter-spacing: 0; }
+.hamburguesa { position: relative; }
+.hamburguesa .globo-rojo { top: 2px; right: 0; }
+.panel > nav button .globo-rojo.en-menu { position: static; margin-left: auto; box-shadow: none; }
+.panel > nav button.solo-movil { display: none; }
+.campana-cabeza { display: none; }
+.avisos-lista { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .6rem; }
+.aviso-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.aviso-item span { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.aviso-item small { color: #5c6b6b; overflow-wrap: anywhere; font-size: .9rem; }
+@media (max-width: 899px) {
+  .panel > nav button.solo-movil { display: flex; }
+}
+@media (min-width: 900px) {
+  .campana-cabeza { display: grid; }
+}
