@@ -85,7 +85,7 @@ export default function Clima() {
         </ul>
         <div className="clima-plan">
           <Compass size={30} strokeWidth={1.4} aria-hidden="true" />
-          <div><strong>{t('clima.plan')}</strong><p>{t(`clima.${claveActividad(d)}`)}</p></div>
+          <div><strong>{t('clima.plan')}</strong><p>{t(`clima.${claveActividad({ cond, max: d.max })}`)}</p></div>
         </div>
         <small className="clima-fuente">{t('clima.fuente')}</small>
       </div>
