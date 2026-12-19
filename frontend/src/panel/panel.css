@@ -394,3 +394,14 @@ code { overflow-wrap: anywhere; }
 .instructivo .pasos { margin-top: 1rem; }
 .payoneer-conexion .aviso { margin-top: 1rem; }
 .payoneer-conexion .acciones-reserva { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+.titulo-ajustes { display: flex; align-items: center; gap: .6rem; }
+.ajuste { margin: .8rem 0; padding: 0; }
+.ajuste > summary { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; padding: 1rem 1.1rem; cursor: pointer; list-style: none; }
+.ajuste > summary::-webkit-details-marker { display: none; }
+.ajuste > summary > span { display: flex; flex-direction: column; gap: .2rem; }
+.ajuste-cuerpo { padding: 0 1.1rem 1.2rem; }
+.ajuste-cuerpo .payoneer-conexion { margin-top: 1rem; }
+.estado { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.estado.ok { color: #1f7a4d; }
+.estado.falta { color: #9a5b00; }

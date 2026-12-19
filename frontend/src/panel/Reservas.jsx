@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AlertTriangle, Ban, Banknote, CircleCheck, Clock, Copy, DollarSign, FileDown, Link2, Mail, MessageCircle, Plus } from 'lucide-react'
 import { usd, ars, fecha } from '../api'
-import PayoneerConexion from './PayoneerConexion'
 import { paisesOrdenados, PROVINCIAS, nombrePais } from '../paises'
 
 export const CANALES = { web: 'Web de Terranea', booking: 'Booking', airbnb: 'Airbnb', manual: 'Cargada a mano', externo: 'Otro calendario' }
@@ -270,7 +269,6 @@ export function Cobros({ datos, pedir }) {
         <label>Minutos para pagar una reserva de Booking<input type="number" min="5" max="1440" value={v.booking_plazo_min} onChange={poner('booking_plazo_min')} /></label>
         <button className="boton grande">{ok ? 'Guardado' : 'Guardar'}</button>
       </form>
-      <PayoneerConexion datos={datos} pedir={pedir} />
     </>
   )
 }

@@ -19,11 +19,20 @@ export function Modal({ titulo, cerrar, children }) {
   )
 }
 
-function Sincronizar({ datos, pedir }) {
+export function Sincronizar({ datos, pedir, api, token }) {
   const [copiado, setCopiado] = useState(false)
+  const [url, setUrl] = useState('')
+  const [prueba, setPrueba] = useState(null)
+  const [probando, setProbando] = useState(false)
+  const probarEnlace = async () => {
+    setProbando(true); setPrueba(null)
+    try { setPrueba(await api('/admin/calendarios/probar', { metodo: 'POST', cuerpo: { url }, token })) } catch (e) { setPrueba({ ok: false, mensaje: e.message }) }
+    setProbando(false)
+  }
+  const actualizar = async () => { setProbando(true); await pedir('/admin/sincronizar', 'POST'); setProbando(false) }
   const enlace = `${window.location.origin}/api/ical/terranea.ics`
   const copiar = async () => { try { await navigator.clipboard.writeText(enlace); setCopiado(true) } catch { window.prompt('Copiá este enlace:', enlace) } }
-  const alta = async (e) => { e.preventDefault(); const f = e.target; if (await pedir('/admin/calendarios', 'POST', campos(e))) f.reset() }
+  const alta = async (e) => { e.preventDefault(); const f = e.target; if (await pedir('/admin/calendarios', 'POST', campos(e))) { f.reset(); setUrl(''); setPrueba(null) } }
   return (
     <>
       <p>Así las reservas de todos lados quedan en un solo calendario y no se pisan.</p>
@@ -36,18 +45,22 @@ function Sincronizar({ datos, pedir }) {
       </ol>
       <form className="formulario" onSubmit={alta}>
         <label>Plataforma<select name="nombre"><option>Airbnb</option><option>Booking</option></select></label>
-        <label>Enlace del calendario<input name="url" type="url" placeholder="https://" required /></label>
-        <button className="boton grande">Conectar</button>
+        <label>Enlace del calendario<input name="url" type="url" placeholder="https://" required value={url} onChange={(e) => { setUrl(e.target.value); setPrueba(null) }} /></label>
+        <div className="acciones-reserva">
+          <button type="button" className="boton borde" onClick={probarEnlace} disabled={!url || probando}>Probar enlace</button>
+          <button className="boton grande">Conectar</button>
+        </div>
+        {prueba && <p className={prueba.ok ? 'aviso' : 'error'} role="status">{prueba.mensaje}</p>}
       </form>
       <ul className="reservas">
         {datos.calendarios.map((c) => (
           <li key={c.id} className="tarjeta">
-            <div><strong>{c.nombre}</strong><p>{c.error ? `No se pudo leer: ${c.error}` : c.ultima_sync ? `Actualizado ${c.ultima_sync}` : 'Todavía no se sincronizó'}</p></div>
+            <div><strong>{c.nombre}</strong><p>{c.error ? `No se pudo leer: ${c.error}` : c.ultima_sync ? `Conexión correcta. Última lectura: ${c.ultima_sync}` : 'Todavía no se leyó. Tocá "Actualizar ahora" para probar.'}</p></div>
             <div className="acciones-reserva"><Borrar onClick={() => window.confirm('¿Desconectar este calendario? Se sacan sus reservas de acá.') && pedir(`/admin/calendarios/${c.id}`, 'DELETE')} /></div>
           </li>
         ))}
       </ul>
-      {datos.calendarios.length > 0 && <button className="boton borde" onClick={() => pedir('/admin/sincronizar', 'POST')}><RefreshCw size={18} />Actualizar ahora</button>}
+      {datos.calendarios.length > 0 && <button className="boton borde" onClick={actualizar} disabled={probando}><RefreshCw size={18} />Actualizar ahora</button>}
     </>
   )
 }
@@ -104,7 +117,7 @@ export default function CalendarioPanel({ datos, pedir, ir }) {
           <button className="boton borde chico" onClick={() => { setMes(new Date(`${hoy.slice(0, 7)}-01T00:00:00`)); setElegida(null) }}>Hoy</button>
         </div>
         <div className="cal-botones">
-          <button className="boton borde chico" onClick={() => setModal('sync')}><Link2 size={18} />Airbnb y Booking</button>
+          <button className="boton borde chico" onClick={() => ir('ajustes')}><Link2 size={18} />Airbnb y Booking</button>
           <button className="boton borde chico" onClick={() => setModal('sunsets')}><Sunset size={18} />Sunsets</button>
         </div>
       </div>

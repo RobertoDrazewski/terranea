@@ -1,27 +1,14 @@
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHmac, timingSafeEqual } from 'node:crypto'
+import { cifrar as cifrarSecreto, descifrar as descifrarSecreto } from './secretos.js'
 import { q } from '../db.js'
 import { registrarPago } from './pagos.js'
 import { avisar } from './correo.js'
 
 // Credenciales de Payoneer Checkout cargadas por la finca desde el panel. El token se guarda cifrado y nunca vuelve al navegador.
-const llave = () => createHash('sha256').update(`payoneer:${process.env.JWT_SECRET || 'local'}`).digest()
 const leer = (n) => q.uno('SELECT valor FROM claves WHERE nombre = ?', n)?.valor || ''
 const poner = (n, v) => q.correr('INSERT OR REPLACE INTO claves VALUES (?, ?)', n, v)
-
-const cifrar = (txt) => {
-  const iv = randomBytes(12)
-  const c = createCipheriv('aes-256-gcm', llave(), iv)
-  const dato = Buffer.concat([c.update(txt, 'utf8'), c.final()])
-  return [iv, c.getAuthTag(), dato].map((b) => b.toString('base64')).join('.')
-}
-const descifrar = (s) => {
-  try {
-    const [iv, tag, dato] = s.split('.').map((x) => Buffer.from(x, 'base64'))
-    const d = createDecipheriv('aes-256-gcm', llave(), iv)
-    d.setAuthTag(tag)
-    return Buffer.concat([d.update(dato), d.final()]).toString('utf8')
-  } catch { return '' }
-}
+const cifrar = (t) => cifrarSecreto(t, 'payoneer')
+const descifrar = (t) => descifrarSecreto(t, 'payoneer')
 
 const BASES = { prueba: 'https://api.sandbox.oscato.com/api', real: 'https://api.live.oscato.com/api' }
 const MIME = 'application/vnd.optile.payment.enterprise-v1-extensible+json'

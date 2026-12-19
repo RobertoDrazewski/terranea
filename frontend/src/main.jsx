@@ -10,6 +10,8 @@ import './estilos.css'
 
 const Panel = lazy(() => import('./panel/Panel'))
 const Pagar = lazy(() => import('./componentes/Pagar'))
+// Guarda el aviso de instalación del navegador para el botón de Ajustes
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__instalar = e })
 const ruta = window.location.pathname
 const pantalla = ruta.startsWith('/panel') ? <Panel /> : ruta.startsWith('/pagar') ? <Pagar /> : null
 

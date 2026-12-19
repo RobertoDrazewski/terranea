@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CalendarDays, ChefHat, ClipboardList, ChartColumn, Globe, House, LogOut, Megaphone, Receipt, DollarSign, Tag, UserRound, Users } from 'lucide-react'
+import { CalendarDays, ChefHat, ClipboardList, ChartColumn, Globe, House, LogOut, Megaphone, Receipt, Settings, DollarSign, Tag, UserRound, Users } from 'lucide-react'
 import { api } from '../api'
 import { logo } from '../fotos'
 import { IconoClima } from '../componentes/Clima'
@@ -7,6 +7,7 @@ import CalendarioPanel from './CalendarioPanel'
 import Tarifas from './Tarifas'
 import Banners from './Banners'
 import Eventos from './Eventos'
+import Ajustes from './Ajustes'
 import { marcarIcono } from './avisos'
 import { Reservas, Cobros } from './Reservas'
 import Inicio from './Inicio'
@@ -15,7 +16,7 @@ import { Numeros, Gastos } from './Contabilidad'
 import './panel.css'
 
 // id, nombre, ícono, nombre corto para la barra de abajo del celular
-const MENU = [['inicio', 'INICIO', House, 'INICIO'], ['reservas', 'RESERVAS', ClipboardList, 'RESERVAS'], ['calendario', 'CALENDARIO', CalendarDays, 'CALEND.'], ['cobros', 'COBROS Y DÓLAR', DollarSign, 'COBROS'], ['numeros', 'NÚMEROS', ChartColumn, 'NÚMEROS'], ['gastos', 'GASTOS', Receipt, 'GASTOS'], ['eventos', 'EVENTOS', ChefHat, 'EVENTOS'], ['tarifas', 'TARIFAS', Tag, 'TARIFAS'], ['banners', 'BANNERS', Megaphone, 'BANNERS']]
+const MENU = [['inicio', 'INICIO', House, 'INICIO'], ['reservas', 'RESERVAS', ClipboardList, 'RESERVAS'], ['calendario', 'CALENDARIO', CalendarDays, 'CALEND.'], ['cobros', 'COBROS Y DÓLAR', DollarSign, 'COBROS'], ['numeros', 'NÚMEROS', ChartColumn, 'NÚMEROS'], ['gastos', 'GASTOS', Receipt, 'GASTOS'], ['eventos', 'EVENTOS', ChefHat, 'EVENTOS'], ['tarifas', 'TARIFAS', Tag, 'TARIFAS'], ['banners', 'BANNERS', Megaphone, 'BANNERS'], ['ajustes', 'AJUSTES', Settings, 'AJUSTES']]
 
 const ZONA = 'America/Argentina/Mendoza'
 const horaMza = () => new Date().toLocaleTimeString('es-AR', { timeZone: ZONA, hour: '2-digit', minute: '2-digit', hour12: false })
@@ -104,7 +105,7 @@ export default function Panel() {
 
   const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError('') }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
   const ir = props.ir
-  const Vista = { inicio: Inicio, reservas: Reservas, calendario: CalendarioPanel, cobros: Cobros, numeros: Numeros, gastos: Gastos, eventos: Eventos, tarifas: Tarifas, banners: Banners, perfil: Perfil, usuarios: Usuarios }[vista]
+  const Vista = { inicio: Inicio, reservas: Reservas, calendario: CalendarioPanel, cobros: Cobros, numeros: Numeros, gastos: Gastos, eventos: Eventos, tarifas: Tarifas, banners: Banners, ajustes: Ajustes, perfil: Perfil, usuarios: Usuarios }[vista]
 
   return (
     <div className="panel">

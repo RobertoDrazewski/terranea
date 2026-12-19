@@ -8,8 +8,8 @@ import { registrarPago, confirmarPorCorreo } from '../servicios/pagos.js'
 import { aplicarCotizacion } from '../servicios/dolar.js'
 import { firmar, soloAdmin, limite } from '../auth.js'
 import { esFecha, hayCruce, hoy, cotizar } from '../precios.js'
-import { enviar, hayCorreo } from '../servicios/correo.js'
-import { sincronizar } from '../servicios/ical.js'
+import { enviar, hayCorreo, estadoCorreo, guardarCorreo, desconectarCorreo, probarCorreo } from '../servicios/correo.js'
+import { sincronizar, leer as leerIcal } from '../servicios/ical.js'
 import { clavePublica, guardarSuscripcion, quitarSuscripcion, notificar } from '../servicios/push.js'
 import { sugerirBanner, editarFoto, asesorar, IDIOMAS } from '../servicios/chat.js'
 import { nodos } from '../servicios/agrotech.js'
@@ -49,6 +49,7 @@ admin.get('/datos', (req, res) => {
     ajustes: ajustes(),
     payoneer: payoneer.estado(),
     correo: hayCorreo(),
+    correoConfig: estadoCorreo(),
   })
 })
 admin.get('/nodos', async (req, res) => {
@@ -311,6 +312,36 @@ admin.put('/tarifas', (req, res) => {
   }
   res.json({ ok: true })
 })
+admin.put('/correo', (req, res) => {
+  const lim = (v, n) => String(v ?? '').trim().slice(0, n)
+  const usuario = lim(req.body.usuario, 120).toLowerCase(), destino = lim(req.body.destino, 120).toLowerCase()
+  const clave = lim(req.body.clave, 80).replace(/\s/g, '')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(usuario)) return mal(res, 'Escribí el correo de Gmail desde el que se mandan los mails.')
+  if (destino && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(destino)) return mal(res, 'El correo donde recibís los avisos no es válido.')
+  if (!clave && !estadoCorreo().conClave) return mal(res, 'Pegá la contraseña de aplicación que te dio Google.')
+  guardarCorreo({ usuario, destino, clave })
+  res.json({ ok: true })
+})
+admin.post('/correo/probar', limite(10, 5), async (req, res) => res.json(await probarCorreo()))
+admin.delete('/correo', (req, res) => { desconectarCorreo(); res.json({ ok: true }) })
+
+// Comprueba un enlace de calendario antes de conectarlo
+admin.post('/calendarios/probar', limite(20, 5), async (req, res) => {
+  const url = String(req.body.url || '').trim()
+  let host = ''
+  try { host = new URL(url).hostname } catch { /* se informa abajo */ }
+  if (!url.startsWith('https://') || !host || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host)) return res.json({ ok: false, mensaje: 'El enlace tiene que empezar con https:// y ser el de exportar calendario.' })
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(15_000) })
+    const texto = await r.text()
+    if (!r.ok || !texto.includes('BEGIN:VCALENDAR')) return res.json({ ok: false, mensaje: `Ese enlace no devolvió un calendario (respuesta ${r.status}). Copialo de nuevo desde "Exportar calendario".` })
+    const n = leerIcal(texto).filter((e) => e.salida >= hoy()).length
+    res.json({ ok: true, mensaje: `Enlace correcto: se leyeron ${n} ${n === 1 ? 'reserva futura' : 'reservas futuras'}.` })
+  } catch {
+    res.json({ ok: false, mensaje: 'No se pudo abrir el enlace. Revisá que esté completo.' })
+  }
+})
+
 admin.put('/payoneer', (req, res) => {
   const lim = (v, n) => String(v ?? '').trim().slice(0, n)
   const usuario = lim(req.body.usuario, 120), tienda = lim(req.body.tienda, 120), token = lim(req.body.token, 400)
