@@ -448,5 +448,27 @@
     "a_calor": "Día de calor: recorra la finca temprano, haga la siesta y disfrute de la laguna y del sunset al caer la tarde.",
     "a_lluvia_frio": "La lluvia es poco frecuente en Mendoza y tiene su encanto: cena con chef privado, un buen Malbec y la chimenea.",
     "a_frio": "Día fresco: recorra la finca a media mañana, visite una bodega y cierre la tarde junto a la chimenea."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Dese sus",
+      "b": "gustos",
+      "linea": "Un desayuno de estación, cenas con chef privado y una bodeguita con vinos propios y locales."
+    },
+    "finca": {
+      "a": "Conozca",
+      "b": "la finca",
+      "linea": "Paseos en un entorno privado, frente a la laguna."
+    },
+    "vino": {
+      "a": "Disfrute",
+      "b": "nuestro vino",
+      "linea": "Malbec y un blend hechos con uvas de la finca."
+    },
+    "aceite": {
+      "a": "Llévese",
+      "b": "la finca",
+      "linea": "Aceite de oliva orgánico, elaborado con olivas de la finca, para llevar a su casa."
+    }
   }
 }

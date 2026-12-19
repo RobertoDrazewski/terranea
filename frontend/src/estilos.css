@@ -939,3 +939,29 @@ main { overflow-x: clip; }
 .portada .portada-intro h2 { margin: 0 0 .7rem; max-width: none; color: #fff; font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 400; letter-spacing: .14em; line-height: 1.25; }
 .portada .portada-intro p { margin: 0; max-width: none; color: #fff; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.55; }
 @media (min-width: 900px) { .portada .portada-intro { bottom: 5.5rem; } .portada .portada-texto { padding-bottom: 6rem; } }
+
+/* ===== Capítulos de la experiencia ===== */
+.capitulo { font-size: clamp(2.4rem, 10.4vw, 8rem); position: relative; padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); background: var(--crema, #efece3); overflow: clip; }
+.capitulo-titulo { position: relative; z-index: 0; margin: 0 auto; padding-inline: 1.25rem; max-width: 76rem; font: 300 1em/.96 var(--texto); overflow-wrap: anywhere; letter-spacing: -.035em; text-transform: uppercase; color: var(--hondo); transform: translateX(var(--dx, 0)); will-change: transform; }
+.capitulo-titulo span, .capitulo-titulo b { display: block; }
+.capitulo-titulo b { font-weight: 700; letter-spacing: -.045em; }
+.capitulo.izq .capitulo-titulo { text-align: left; }
+.capitulo.der .capitulo-titulo { text-align: right; }
+.capitulo-foto { position: relative; z-index: 1; margin: -.2em 0 0; width: min(100% - 2.5rem, 70rem); aspect-ratio: 4 / 3; overflow: hidden; background: var(--oscuro, #2b261c); }
+.capitulo.izq .capitulo-foto { margin-left: 0; margin-right: auto; }
+.capitulo.der .capitulo-foto { margin-left: auto; margin-right: 0; }
+.capitulo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); transition: transform 2.2s cubic-bezier(.16, .84, .3, 1); }
+.capitulo-linea { position: relative; z-index: 1; margin: 1.4rem auto 0; padding-inline: 1.25rem; max-width: 76rem; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.5; color: #2b261c; }
+.capitulo.der .capitulo-linea { text-align: right; }
+.capitulo.der .capitulo-linea, .capitulo.izq .capitulo-linea { width: min(100%, 76rem); }
+.capitulo.espera .capitulo-foto { clip-path: inset(0 0 0 100%); transition: clip-path 1.4s cubic-bezier(.16, .84, .3, 1); }
+.capitulo.izq.espera .capitulo-foto { clip-path: inset(0 100% 0 0); }
+.capitulo.espera.entro .capitulo-foto { clip-path: inset(0); }
+.capitulo.espera:not(.entro) .capitulo-foto img { transform: scale(1.3); }
+.capitulo.entro .capitulo-foto img { transform: scale(1); }
+.capitulo.espera .capitulo-linea { opacity: 0; transition: opacity 1.2s ease .5s; }
+.capitulo.espera.entro .capitulo-linea { opacity: 1; }
+@media (min-width: 900px) { .capitulo-foto { aspect-ratio: 16 / 8; } .capitulo-linea { max-width: 44rem; margin-inline: auto; } .capitulo.der .capitulo-linea { margin-left: calc(50% + 12rem); margin-right: 0; width: auto; max-width: 40rem; } }
+/* Palabras gigantes de cada sección: también se deslizan al costado */
+.palabra { transform: translateX(var(--dx, 0)); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .capitulo-titulo, .palabra { transform: none; } .capitulo.espera .capitulo-foto { clip-path: none; } }

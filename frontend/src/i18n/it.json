@@ -448,5 +448,27 @@
     "a_calor": "Giornata calda: la tenuta di buon mattino, una siesta e poi la laguna e il tramonto a fine pomeriggio.",
     "a_lluvia_frio": "La pioggia a Mendoza è rara e piena di fascino: cena con chef privato, un buon Malbec e il camino.",
     "a_frio": "Giornata fresca: percorra la tenuta a metà mattina, visiti una cantina e chiuda il pomeriggio accanto al camino."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Si conceda",
+      "b": "i suoi gusti",
+      "linea": "Una colazione di stagione, cene con chef privato e una piccola cantina con vini propri e locali."
+    },
+    "finca": {
+      "a": "Scopra",
+      "b": "la tenuta",
+      "linea": "Passeggiate in un ambiente privato, di fronte alla laguna."
+    },
+    "vino": {
+      "a": "Gusti",
+      "b": "il nostro vino",
+      "linea": "Malbec e un blend realizzati con uve della tenuta."
+    },
+    "aceite": {
+      "a": "Porti con sé",
+      "b": "la tenuta",
+      "linea": "Olio d'oliva biologico, prodotto con le olive della tenuta, da portare a casa."
+    }
   }
 }

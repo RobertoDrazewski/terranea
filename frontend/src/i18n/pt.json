@@ -448,5 +448,27 @@
     "a_calor": "Dia de calor: percorra a propriedade cedo, faça uma sesta e aproveite a lagoa e o pôr do sol no fim da tarde.",
     "a_lluvia_frio": "A chuva é rara em Mendoza e cheia de charme: jantar com chef privado, um bom Malbec e a lareira.",
     "a_frio": "Dia fresco: percorra a finca no meio da manhã, visite uma vinícola e termine a tarde junto à lareira."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Permita-se",
+      "b": "seus gostos",
+      "linea": "Um café da manhã de estação, jantares com chef privado e uma pequena adega com vinhos próprios e locais."
+    },
+    "finca": {
+      "a": "Conheça",
+      "b": "a finca",
+      "linea": "Passeios em um ambiente privado, de frente para a lagoa."
+    },
+    "vino": {
+      "a": "Aproveite",
+      "b": "nosso vinho",
+      "linea": "Malbec e um blend feitos com uvas da finca."
+    },
+    "aceite": {
+      "a": "Leve",
+      "b": "a finca",
+      "linea": "Azeite de oliva orgânico, elaborado com azeitonas da finca, para levar para casa."
+    }
   }
 }

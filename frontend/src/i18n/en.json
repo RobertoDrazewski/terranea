@@ -448,5 +448,27 @@
     "a_calor": "A hot day: explore the estate early, take a siesta, then enjoy the lagoon and the sunset late in the afternoon.",
     "a_lluvia_frio": "Rain is rare in Mendoza and full of charm: dinner with a private chef, a good Malbec and the fireplace.",
     "a_frio": "A cool day: walk the estate mid-morning, visit a winery and end the afternoon by the fireplace."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Treat",
+      "b": "yourself",
+      "linea": "A seasonal breakfast, dinners with a private chef and a small cellar of our own and local wines."
+    },
+    "finca": {
+      "a": "Discover",
+      "b": "the estate",
+      "linea": "Walks in a private setting, right by the lagoon."
+    },
+    "vino": {
+      "a": "Enjoy",
+      "b": "our wine",
+      "linea": "Malbec and a blend made with grapes from the estate."
+    },
+    "aceite": {
+      "a": "Take home",
+      "b": "the estate",
+      "linea": "Organic olive oil made from the estate's own olives, to take back home."
+    }
   }
 }

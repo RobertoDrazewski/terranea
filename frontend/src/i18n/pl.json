@@ -437,5 +437,27 @@
     "a_calor": "Upalny dzień: posiadłość wcześnie rano, sjesta, a pod wieczór laguna i zachód słońca.",
     "a_lluvia_frio": "Deszcz w Mendozie to rzadkość i ma swój urok: kolacja z prywatnym szefem kuchni, dobre Malbec i kominek.",
     "a_frio": "Chłodny dzień: spacer po posiadłości przed południem, wizyta w winiarni i wieczór przy kominku."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Proszę sobie",
+      "b": "dogodzić",
+      "linea": "Sezonowe śniadanie, kolacje z prywatnym szefem kuchni i mała piwniczka z winami własnymi i lokalnymi."
+    },
+    "finca": {
+      "a": "Poznaj",
+      "b": "posiadłość",
+      "linea": "Spacery w prywatnym otoczeniu, tuż nad laguną."
+    },
+    "vino": {
+      "a": "Smakuj",
+      "b": "nasze wino",
+      "linea": "Malbec i blend z winogron z posiadłości."
+    },
+    "aceite": {
+      "a": "Zabierz",
+      "b": "posiadłość",
+      "linea": "Ekologiczna oliwa z oliwek z posiadłości, do zabrania do domu."
+    }
   }
 }

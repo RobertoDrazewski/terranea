@@ -8,6 +8,7 @@ import Contacto from './componentes/Contacto'
 import { idiomas, rutaDe } from './i18n'
 import Promos from './componentes/Promos'
 import Experiencias from './componentes/Experiencias'
+import Capitulo from './componentes/Capitulo'
 import { foto, logo } from './fotos'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
 import Portada from './componentes/Portada'
@@ -62,10 +63,36 @@ function useEntradas() {
   }, [])
 }
 
+
+// Las palabras gigantes de cada sección se corren hacia un lado mientras se baja
+function useDeriva() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const els = [...document.querySelectorAll('.palabra')]
+    let raf = 0
+    const ver = () => {
+      raf = 0
+      const vh = window.innerHeight
+      els.forEach((el, i) => {
+        const r = el.getBoundingClientRect()
+        if (r.bottom < -vh * .5 || r.top > vh * 1.5) return
+        const p = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh))
+        el.style.setProperty('--dx', `${(p * 12 * (i % 2 ? 1 : -1)).toFixed(2)}vw`)
+      })
+    }
+    const pedir = () => { if (!raf) raf = requestAnimationFrame(ver) }
+    ver()
+    window.addEventListener('scroll', pedir, { passive: true })
+    window.addEventListener('resize', pedir)
+    return () => { window.removeEventListener('scroll', pedir); window.removeEventListener('resize', pedir); cancelAnimationFrame(raf) }
+  }, [])
+}
+
 export default function App() {
   const { t, i18n } = useTranslation()
   const [menu, setMenu] = useState(false)
   useEntradas()
+  useDeriva()
   const [arriba, setArriba] = useState(true)
   const cerrarRef = useRef(null)
   useEffect(() => {
@@ -139,7 +166,24 @@ export default function App() {
 
         <Promos promos={sitio?.promos} />
 
-        <section id="finca" className="finca oliva">
+        <Capitulo id="gustos" fino={t('cap.gustos.a')} fuerte={t('cap.gustos.b')} linea={t('cap.gustos.linea')} imagen="w-desayuno" lado={-1} />
+
+        <section id="servicios" className="deslizable tierra">
+          <div className="hierba" aria-hidden="true"><i data-deriva="0.05" /><i data-deriva="-0.09" className="b" /></div>
+          <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
+          <Carrusel etiqueta={t('servicios.titulo')} clase="tarjetas chicas" velocidad={0.35}>
+            {servicios.map(([k, Icono, img]) => (
+              <article className={`tarjeta${img ? '' : ' sin-foto'}`} key={k}>
+                {img && <img src={foto(img)} alt="" loading="lazy" draggable="false" />}
+                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></div>
+              </article>
+            ))}
+          </Carrusel>
+        </section>
+
+        <Capitulo id="finca" fino={t('cap.finca.a')} fuerte={t('cap.finca.b')} linea={t('cap.finca.linea')} imagen="v-laguna-nubes" lado={1} />
+
+        <section id="finca-partes" className="finca oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="0.12" /><i data-deriva="-0.07" className="b" /></div>
           <p className="palabra" aria-hidden="true">{t('nav.finca')}</p>
           <div className="bloque"><h2>{t('finca.titulo')}</h2><p>{t('finca.texto')}</p></div>
@@ -159,18 +203,6 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section id="nosotros" className="nosotros">
-          <div className="nosotros-fotos">
-            <img className="ancha" src={foto('h-anfitriones')} alt="" loading="lazy" />
-            {['q-vendimia', 'q-vinedo', 'q-perro', 'q-don'].map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" />)}
-          </div>
-          <div className="bloque">
-            <h2>{t('nosotros.titulo')}</h2>
-            <p>{t('nosotros.p1')}</p>
-            <p>{t('nosotros.p2')}</p>
-          </div>
-        </section>
-
         <section id="eco" className="deslizable patina">
           <div className="bloque"><h2>{t('eco.titulo')}</h2><p>{t('eco.texto')}</p></div>
           <Carrusel etiqueta={t('eco.titulo')} clase="tarjetas chicas" velocidad={0.35}>
@@ -183,20 +215,7 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section id="servicios" className="deslizable tierra">
-          <div className="hierba" aria-hidden="true"><i data-deriva="0.05" /><i data-deriva="-0.09" className="b" /></div>
-          <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
-          <Carrusel etiqueta={t('servicios.titulo')} clase="tarjetas chicas" velocidad={0.35}>
-            {servicios.map(([k, Icono, img]) => (
-              <article className={`tarjeta${img ? '' : ' sin-foto'}`} key={k}>
-                {img && <img src={foto(img)} alt="" loading="lazy" draggable="false" />}
-                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`servicios.${k}.nombre`)}</h3><p>{t(`servicios.${k}.texto`)}</p></div></div>
-              </article>
-            ))}
-          </Carrusel>
-        </section>
-
-        <Experiencias />
+        <Capitulo id="vino-cap" fino={t('cap.vino.a')} fuerte={t('cap.vino.b')} linea={t('cap.vino.linea')} imagen="v-vinedo-cielo" lado={-1} />
 
         <section id="vino" className="vino oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="-0.1" /><i data-deriva="0.06" className="b" /></div>
@@ -218,6 +237,8 @@ export default function App() {
           </Carrusel>
         </section>
 
+        <Capitulo id="aceite-cap" fino={t('cap.aceite.a')} fuerte={t('cap.aceite.b')} linea={t('cap.aceite.linea')} imagen="v-olivar-verano" lado={1} />
+
         <section id="aceite" className="vino oliva verde">
           <div className="nubes" aria-hidden="true"><i data-deriva="0.08" /></div>
           <div className="vino-texto">
@@ -232,6 +253,20 @@ export default function App() {
             <article className="tarjeta"><img src={foto('v-olivar-claro')} alt="" loading="lazy" draggable="false" /></article>
           </Carrusel>
         </section>
+
+        <section id="nosotros" className="nosotros">
+          <div className="nosotros-fotos">
+            <img className="ancha" src={foto('h-anfitriones')} alt="" loading="lazy" />
+            {['q-vendimia', 'q-vinedo', 'q-perro', 'q-don'].map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" />)}
+          </div>
+          <div className="bloque">
+            <h2>{t('nosotros.titulo')}</h2>
+            <p>{t('nosotros.p1')}</p>
+            <p>{t('nosotros.p2')}</p>
+          </div>
+        </section>
+
+        <Experiencias />
 
         <section id="experiencias" className="deslizable tierra">
           <div className="hierba" aria-hidden="true"><i data-deriva="-0.06" /><i data-deriva="0.08" className="b" /></div>

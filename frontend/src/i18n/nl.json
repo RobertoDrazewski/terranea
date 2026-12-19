@@ -448,5 +448,27 @@
     "a_calor": "Een hete dag: vroeg over het landgoed, siësta en aan het eind van de middag de lagune en de zonsondergang.",
     "a_lluvia_frio": "Regen is zeldzaam in Mendoza en vol charme: diner met een privékok, een goede Malbec en de open haard.",
     "a_frio": "Een frisse dag: loop halverwege de ochtend over het landgoed, bezoek een wijnhuis en sluit de middag af bij de open haard."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Gun uzelf",
+      "b": "uw genoegens",
+      "linea": "Een seizoensontbijt, diners met privékok en een kleine wijnkelder met eigen en lokale wijnen."
+    },
+    "finca": {
+      "a": "Ontdek",
+      "b": "het landgoed",
+      "linea": "Wandelingen in een besloten omgeving, aan de lagune."
+    },
+    "vino": {
+      "a": "Geniet van",
+      "b": "onze wijn",
+      "linea": "Malbec en een blend van druiven van het landgoed."
+    },
+    "aceite": {
+      "a": "Neem mee",
+      "b": "het landgoed",
+      "linea": "Biologische olijfolie van de eigen olijven van het landgoed, om mee naar huis te nemen."
+    }
   }
 }

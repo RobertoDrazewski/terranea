@@ -448,5 +448,27 @@
     "a_calor": "Ein heißer Tag: früh über das Anwesen, dann Siesta und am späten Nachmittag Lagune und Sonnenuntergang.",
     "a_lluvia_frio": "Regen ist in Mendoza selten und voller Charme: Abendessen mit Privatkoch, ein guter Malbec und der Kamin.",
     "a_frio": "Ein kühler Tag: Rundgang über das Anwesen am späten Vormittag, ein Weingut besuchen und den Nachmittag am Kamin ausklingen lassen."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Gönnen Sie sich",
+      "b": "Genuss",
+      "linea": "Ein Frühstück der Saison, Abendessen mit Privatkoch und ein kleiner Weinkeller mit eigenen und regionalen Weinen."
+    },
+    "finca": {
+      "a": "Entdecken Sie",
+      "b": "das Anwesen",
+      "linea": "Spaziergänge in privater Umgebung, direkt an der Lagune."
+    },
+    "vino": {
+      "a": "Genießen Sie",
+      "b": "unseren Wein",
+      "linea": "Malbec und eine Cuvée aus Trauben des Anwesens."
+    },
+    "aceite": {
+      "a": "Nehmen Sie mit",
+      "b": "das Anwesen",
+      "linea": "Bio-Olivenöl aus den Oliven des Anwesens, zum Mitnehmen nach Hause."
+    }
   }
 }

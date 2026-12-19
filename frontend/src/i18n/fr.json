@@ -448,5 +448,27 @@
     "a_calor": "Journée chaude : le domaine tôt le matin, une sieste, puis la lagune et le coucher de soleil en fin d'après-midi.",
     "a_lluvia_frio": "La pluie est rare à Mendoza et pleine de charme : dîner avec chef privé, un bon Malbec et la cheminée.",
     "a_frio": "Journée fraîche : parcourez le domaine en milieu de matinée, visitez un domaine viticole et terminez l'après-midi près de la cheminée."
+  },
+  "cap": {
+    "gustos": {
+      "a": "Offrez-vous",
+      "b": "vos plaisirs",
+      "linea": "Un petit-déjeuner de saison, des dîners avec chef privé et une petite cave de vins du domaine et de la région."
+    },
+    "finca": {
+      "a": "Découvrez",
+      "b": "le domaine",
+      "linea": "Des promenades dans un cadre privé, face à la lagune."
+    },
+    "vino": {
+      "a": "Savourez",
+      "b": "notre vin",
+      "linea": "Un Malbec et un assemblage élaborés avec les raisins du domaine."
+    },
+    "aceite": {
+      "a": "Emportez",
+      "b": "le domaine",
+      "linea": "Une huile d'olive biologique, produite avec les olives du domaine, à rapporter chez vous."
+    }
   }
 }
