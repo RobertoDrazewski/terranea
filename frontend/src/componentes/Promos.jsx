@@ -57,7 +57,7 @@ export default function Promos({ promos }) {
         {promos.map((p, k) => {
           const x = textoPromo(p, i18n.language)
           return (
-            <article key={k} className="promo-slide" aria-hidden={k !== i} style={p.imagen ? { backgroundImage: `url(${p.imagen})` } : undefined}>
+            <article key={k} className="promo-slide" aria-hidden={k !== i} style={p.imagen ? { backgroundImage: `url(${p.imagen})`, '--img': `url(${p.imagen})` } : undefined}>
               <div className="promo-cuerpo">
                 <div className="promo-texto">
                   {!p.imagen && <Star size={28} />}
