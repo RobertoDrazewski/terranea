@@ -240,6 +240,7 @@ export default function App() {
             <VideoVino />
           </div>
           <Carrusel etiqueta={t('proceso.titulo')} clase="tarjetas" velocidad={0.4}>
+            <article className="tarjeta"><img src={foto('h-vino')} alt={t('vino.titulo')} loading="lazy" draggable="false" /></article>
             {proceso.map(([k, Icono]) => (
               <article className="tarjeta" key={k}>
                 <img src={foto(`h-proc-${k}`)} alt={t(`proceso.${k}.nombre`)} loading="lazy" draggable="false" />
