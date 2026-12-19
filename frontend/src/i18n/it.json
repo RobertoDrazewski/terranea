@@ -441,10 +441,12 @@
     "tormenta": "Temporale",
     "nieve": "Neve",
     "niebla": "Nebbia",
-    "a_sol": "Giornata ideale per percorrere il vigneto e l'uliveto, pranzare all'aperto e chiudere il pomeriggio con un tramonto.",
-    "a_parcial": "Una bella giornata per passeggiare nella tenuta, girare tra gli ulivi e visitare una cantina della zona.",
-    "a_nublado": "Una giornata tranquilla: una degustazione in cantina, un pranzo senza fretta e il pomeriggio accanto al camino.",
-    "a_lluvia": "La pioggia a Mendoza è rara e piena di fascino: cena con chef privato, un buon Malbec e il camino.",
-    "a_calor": "Giornata calda: la tenuta di buon mattino, una siesta e poi la laguna e il tramonto a fine pomeriggio."
+    "a_sol": "Prima la tenuta: percorra il vigneto e l'uliveto e pranzi all'aperto. Poi visiti una cantina della zona e torni per il tramonto.",
+    "a_parcial": "Bella giornata per camminare nella tenuta e passeggiare tra gli ulivi. Nel pomeriggio, una cantina della zona.",
+    "a_nublado": "Una giornata tranquilla: la tenuta al mattino, un pranzo senza fretta e una degustazione in una cantina della zona.",
+    "a_lluvia": "La pioggia è rara a Mendoza: colazione lunga, cena con chef privato e un buon Malbec. Se schiarisce, una breve passeggiata nell'uliveto.",
+    "a_calor": "Giornata calda: la tenuta di buon mattino, una siesta e poi la laguna e il tramonto a fine pomeriggio.",
+    "a_lluvia_frio": "La pioggia a Mendoza è rara e piena di fascino: cena con chef privato, un buon Malbec e il camino.",
+    "a_frio": "Giornata fresca: percorra la tenuta a metà mattina, visiti una cantina e chiuda il pomeriggio accanto al camino."
   }
 }

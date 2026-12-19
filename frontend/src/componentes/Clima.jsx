@@ -34,8 +34,10 @@ function Cielo({ cond, noche }) {
 }
 
 const claveActividad = (d) => {
-  if (d.cond === 'lluvia' || d.cond === 'tormenta') return 'a_lluvia'
-  if ((d.cond === 'sol' || d.cond === 'parcial') && d.max >= 33) return 'a_calor'
+  const llueve = d.cond === 'lluvia' || d.cond === 'tormenta'
+  if (d.max <= 15 || d.cond === 'nieve') return llueve ? 'a_lluvia_frio' : 'a_frio'
+  if (llueve) return 'a_lluvia'
+  if (d.max >= 33) return 'a_calor'
   if (d.cond === 'sol') return 'a_sol'
   if (d.cond === 'parcial') return 'a_parcial'
   return 'a_nublado'

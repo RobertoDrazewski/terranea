@@ -441,10 +441,12 @@
     "tormenta": "Orage",
     "nieve": "Neige",
     "niebla": "Brouillard",
-    "a_sol": "Journée idéale pour parcourir le vignoble et l'oliveraie, déjeuner dehors et terminer l'après-midi par un coucher de soleil.",
-    "a_parcial": "Belle journée pour marcher dans le domaine, flâner entre les oliviers et visiter un domaine viticole voisin.",
-    "a_nublado": "Une journée tranquille : une dégustation dans une cave, un déjeuner sans hâte et la fin d'après-midi près de la cheminée.",
-    "a_lluvia": "La pluie est rare à Mendoza et pleine de charme : dîner avec chef privé, un bon Malbec et la cheminée.",
-    "a_calor": "Journée chaude : le domaine tôt le matin, une sieste, puis la lagune et le coucher de soleil en fin d'après-midi."
+    "a_sol": "D'abord le domaine : parcourez le vignoble et l'oliveraie et déjeunez en plein air. Puis rendez-vous dans un domaine viticole voisin et revenez pour le coucher du soleil.",
+    "a_parcial": "Belle journée pour marcher dans le domaine et flâner entre les oliviers. L'après-midi, un domaine viticole de la région.",
+    "a_nublado": "Une journée tranquille : le domaine le matin, un déjeuner sans hâte et une dégustation dans un domaine viticole de la région.",
+    "a_lluvia": "La pluie est rare à Mendoza : un long petit-déjeuner, un dîner avec chef privé et un bon Malbec. Si le ciel se dégage, une courte promenade dans l'oliveraie.",
+    "a_calor": "Journée chaude : le domaine tôt le matin, une sieste, puis la lagune et le coucher de soleil en fin d'après-midi.",
+    "a_lluvia_frio": "La pluie est rare à Mendoza et pleine de charme : dîner avec chef privé, un bon Malbec et la cheminée.",
+    "a_frio": "Journée fraîche : parcourez le domaine en milieu de matinée, visitez un domaine viticole et terminez l'après-midi près de la cheminée."
   }
 }

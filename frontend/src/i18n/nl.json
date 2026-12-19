@@ -441,10 +441,12 @@
     "tormenta": "Onweer",
     "nieve": "Sneeuw",
     "niebla": "Mist",
-    "a_sol": "Een ideale dag om de wijngaard en de olijfgaard te verkennen, buiten te lunchen en de middag af te sluiten met een zonsondergang.",
-    "a_parcial": "Een fijne dag om over het landgoed te wandelen, tussen de olijfbomen te fietsen en een wijnhuis in de buurt te bezoeken.",
-    "a_nublado": "Een rustige dag: een proeverij in een wijnhuis, een ontspannen lunch en de middag bij de open haard.",
-    "a_lluvia": "Regen is zeldzaam in Mendoza en vol charme: diner met een privékok, een goede Malbec en de open haard.",
-    "a_calor": "Een hete dag: vroeg over het landgoed, siësta en aan het eind van de middag de lagune en de zonsondergang."
+    "a_sol": "Eerst het landgoed: wandel door de wijngaard en de olijfgaard en lunch buiten. Bezoek daarna een wijnhuis in de buurt en kom terug voor de zonsondergang.",
+    "a_parcial": "Een mooie dag om over het landgoed te wandelen en tussen de olijfbomen te slenteren. In de middag een wijnhuis in de buurt.",
+    "a_nublado": "Een rustige dag: 's ochtends het landgoed, een lunch zonder haast en een proeverij bij een wijnhuis in de buurt.",
+    "a_lluvia": "Regen is zeldzaam in Mendoza: een uitgebreid ontbijt, diner met privékok en een goede Malbec. Klaart het op, dan een korte wandeling door de olijfgaard.",
+    "a_calor": "Een hete dag: vroeg over het landgoed, siësta en aan het eind van de middag de lagune en de zonsondergang.",
+    "a_lluvia_frio": "Regen is zeldzaam in Mendoza en vol charme: diner met een privékok, een goede Malbec en de open haard.",
+    "a_frio": "Een frisse dag: loop halverwege de ochtend over het landgoed, bezoek een wijnhuis en sluit de middag af bij de open haard."
   }
 }

@@ -441,10 +441,12 @@
     "tormenta": "Thunderstorm",
     "nieve": "Snow",
     "niebla": "Fog",
-    "a_sol": "A perfect day to stroll the vineyard and olive grove, lunch outdoors and end the afternoon with a sunset.",
-    "a_parcial": "A good day to walk the estate, ride among the olive trees and visit a nearby winery.",
-    "a_nublado": "A calm day: a winery tasting, a leisurely lunch and the afternoon by the fireplace.",
-    "a_lluvia": "Rain is rare in Mendoza and full of charm: dinner with a private chef, a good Malbec and the fireplace.",
-    "a_calor": "A hot day: explore the estate early, take a siesta, then enjoy the lagoon and the sunset late in the afternoon."
+    "a_sol": "Start with the estate: walk the vineyard and the olive grove and lunch outdoors. Then head out to a nearby winery and come back for the sunset.",
+    "a_parcial": "A good day to walk the estate and stroll among the olive trees. In the afternoon, visit a nearby winery.",
+    "a_nublado": "A quiet day: the estate in the morning, an unhurried lunch and a tasting at a nearby winery.",
+    "a_lluvia": "Rain is uncommon in Mendoza: a long breakfast, dinner with a private chef and a good Malbec. If it clears, a short walk through the olive grove.",
+    "a_calor": "A hot day: explore the estate early, take a siesta, then enjoy the lagoon and the sunset late in the afternoon.",
+    "a_lluvia_frio": "Rain is rare in Mendoza and full of charm: dinner with a private chef, a good Malbec and the fireplace.",
+    "a_frio": "A cool day: walk the estate mid-morning, visit a winery and end the afternoon by the fireplace."
   }
 }

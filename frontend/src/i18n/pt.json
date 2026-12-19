@@ -441,10 +441,12 @@
     "tormenta": "Tempestade",
     "nieve": "Neve",
     "niebla": "Neblina",
-    "a_sol": "Dia perfeito para percorrer o vinhedo e o olival, almoçar ao ar livre e encerrar a tarde com um pôr do sol.",
-    "a_parcial": "Bom dia para caminhar pela propriedade, passear entre as oliveiras e visitar uma vinícola da região.",
-    "a_nublado": "Um dia tranquilo: uma degustação em vinícola, um almoço sem pressa e a tarde junto à lareira.",
-    "a_lluvia": "A chuva é rara em Mendoza e cheia de charme: jantar com chef privado, um bom Malbec e a lareira.",
-    "a_calor": "Dia de calor: percorra a propriedade cedo, faça uma sesta e aproveite a lagoa e o pôr do sol no fim da tarde."
+    "a_sol": "Primeiro a finca: percorra o vinhedo e o olival e almoce ao ar livre. Depois conheça uma vinícola da região e volte para o pôr do sol.",
+    "a_parcial": "Bom dia para caminhar pela finca e passear entre as oliveiras. À tarde, uma vinícola da região.",
+    "a_nublado": "Um dia tranquilo: a finca pela manhã, um almoço sem pressa e uma degustação em uma vinícola da região.",
+    "a_lluvia": "A chuva é pouco frequente em Mendoza: café da manhã demorado, jantar com chef privado e um bom Malbec. Se abrir o tempo, um passeio curto pelo olival.",
+    "a_calor": "Dia de calor: percorra a propriedade cedo, faça uma sesta e aproveite a lagoa e o pôr do sol no fim da tarde.",
+    "a_lluvia_frio": "A chuva é rara em Mendoza e cheia de charme: jantar com chef privado, um bom Malbec e a lareira.",
+    "a_frio": "Dia fresco: percorra a finca no meio da manhã, visite uma vinícola e termine a tarde junto à lareira."
   }
 }
