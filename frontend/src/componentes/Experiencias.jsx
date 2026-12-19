@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, ChefHat, ChevronLeft, ChevronRight, CircleParking, Disc3, ExternalLink, Info, Leaf, MessageCircle, Send, ShieldCheck, Sunset, Toilet, Utensils, Wine } from 'lucide-react'
+import { Camera, ChefHat, ChevronLeft, ChevronRight, CircleParking, Disc3, ExternalLink, Info, MessageCircle, Send, ShieldCheck, Sunset, Toilet, Utensils, Wine } from 'lucide-react'
 import { api } from '../api'
 import { foto } from '../fotos'
 import { hora, tramos } from '../sol'
@@ -79,7 +79,6 @@ function Eventos() {
             <ul className="duo-lista">
               <li><Info size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.mas20')}</p></li>
               <li><ShieldCheck size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.casa')}</p></li>
-              <li><Leaf size={22} strokeWidth={1.4} aria-hidden="true" /><p>{t('eventos.tranquilidad')}</p></li>
             </ul>
             <button type="button" className="boton claro" onClick={() => setAbierto(true)}><Send size={20} />{t('eventos.enviar')}</button>
           </>

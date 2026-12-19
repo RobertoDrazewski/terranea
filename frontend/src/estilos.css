@@ -888,3 +888,9 @@ p, li, label { font-size: inherit; }
 /* El parlante queda debajo del reloj del sol, sin tapar el texto */
 .portada, .portada:is(section) { padding-bottom: 6.5rem; }
 .sonido { bottom: 1.4rem; }
+
+/* Intro compacta: título a un lado, texto al otro, sin huecos */
+#casa.intro { padding-block: clamp(1.75rem, 4vw, 3rem); align-items: center; }
+#casa.intro h2 { grid-row: auto; margin: 0; }
+#casa.intro p { margin: 0; font-size: 1.2rem; line-height: 1.6; }
+@media (max-width: 899px) { #casa.intro h2 { margin-bottom: .8rem; } }

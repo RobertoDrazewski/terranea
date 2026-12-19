@@ -17,14 +17,14 @@ import Clima from './componentes/Clima'
 import IconoInstagram from './componentes/Icono'
 
 const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
-  ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi, 'w-wifi'], ['parrilla', Flame, 'w-parrilla'], ['chef', ChefHat, 'w-chef'], ['estacionamiento', Car, 'w-estacionamiento']]
+  ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi, 'w-wifi'], ['parrilla', Flame, 'w-parrilla'], ['estacionamiento', Car, 'w-estacionamiento']]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
-const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde'], ['aceite', Leaf, 'v-olivar-claro'], ['casa', House, 'w-noche']]
+const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
 const experiencias = [['bodegas', Wine, 'e-bodega'], ['gastronomia', Utensils, 'e-gastro'], ['vinedo', Grape, 'e-vine'], ['aventura', Mountain, 'e-aventura'], ['cultura', BookOpen, 'e-cultura'], ['city', Landmark, 'e-city']]
 const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol']
 
-const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape], ['olivar', 'v-olivar-sendero', Trees], ['frutales', 'v-parra-luz', Apple]]
+const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape]]
 const galeriaCasa = ['w-estar', 'w-comedor', 'w-cocina', 'w-dormitorio', 'w-sala', 'w-chimenea', 'w-ajedrez', 'w-bano', 'w-desayuno', 'w-vinos']
 const galeriaFinca = ['v-laguna-orilla', 'w-olivos-bici', 'v-vinedo-cielo', 'w-muelle', 'v-olivar-verano', 'w-jardin', 'v-laguna-lavanda', 'w-olivos-paseo', 'v-olivar-claro', 'w-noche', 'v-pradera-laguna', 'v-vinedo-alto', 'v-laguna-nubes']
 const racimos = ['uvas-racimos', 'parra-uvas', 'hoja-roja', 'parra-luz']
@@ -107,7 +107,6 @@ export default function App() {
         <section id="casa" className="intro">
           <h2>{t('intro.titulo')}</h2>
           <p>{t('intro.p1')}</p>
-          <p>{t('intro.p2')}</p>
         </section>
 
         <section className="franja">
@@ -183,7 +182,6 @@ export default function App() {
           <div className="vino-texto">
             <h2>{t('vino.titulo')}</h2>
             <p>{t('vino.texto')}</p>
-            <p>{t('vino.detalle')}</p>
           </div>
           <Carrusel etiqueta={t('proceso.titulo')} clase="tarjetas" velocidad={0.4}>
             <article className="tarjeta"><img src={foto('h-vino')} alt="" loading="lazy" draggable="false" /></article>
