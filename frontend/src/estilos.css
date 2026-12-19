@@ -990,3 +990,14 @@ main { overflow-x: clip; }
 .capitulo-foto::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 55%; background: linear-gradient(rgb(0 0 0 / .42), transparent); pointer-events: none; }
 .capitulo { padding-bottom: clamp(2rem, 5vw, 3.5rem); }
 @media (min-width: 900px) { .capitulo-foto { width: min(100%, 70rem); } }
+
+/* Estilo Entre Cielos: dos líneas en negrita, mismo color, la segunda a mitad de camino sobre la foto */
+.capitulo { font-size: clamp(2.8rem, 16vw, 8.5rem); }
+.capitulo-titulo { font-weight: 700; line-height: .9; letter-spacing: -.045em; }
+.capitulo-titulo span { font-weight: 700; }
+.capitulo-titulo b { color: var(--hondo); text-shadow: none; }
+.capitulo-foto { margin-top: -.5em; }
+.capitulo-foto::after { display: none; }
+
+/* Dos líneas siempre en celular */
+.capitulo { font-size: clamp(2.2rem, 11.4vw, 8.5rem); }
