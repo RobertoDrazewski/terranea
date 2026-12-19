@@ -1014,3 +1014,5 @@ section#chef.chef .placa img { background: #fff; border-radius: 50%; padding: .5
 @media (min-width: 1000px) { section#chef.chef { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr) auto; } section#chef.chef > * { max-width: none; } section#chef.chef .placa img { width: 11rem; } }
 section#chef.chef::before { content: none !important; background: none !important; }
 section#chef .chef-foto { aspect-ratio: 3 / 4; } section#chef .chef-foto img { object-position: 50% 30%; }
+
+section#chef.chef .placa img { background: none; border-radius: 0; padding: 0; box-shadow: none; filter: drop-shadow(0 10px 22px rgb(0 0 0 / .45)); }

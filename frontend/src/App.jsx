@@ -178,6 +178,8 @@ export default function App() {
 
         <Capitulo id="gustos" fino={t('cap.gustos.a')} fuerte={t('cap.gustos.b')} linea={t('cap.gustos.linea')} imagen="w-desayuno" lado={-1} />
 
+        <ChefPrivado />
+
         <section id="servicios" className="deslizable tierra">
           <div className="hierba" aria-hidden="true"><i data-deriva="0.05" /><i data-deriva="-0.09" className="b" /></div>
           <div className="bloque"><h2>{t('servicios.titulo')}</h2></div>
@@ -190,8 +192,6 @@ export default function App() {
             ))}
           </Carrusel>
         </section>
-
-        <ChefPrivado />
 
         <Capitulo id="finca" fino={t('cap.finca.a')} fuerte={t('cap.finca.b')} linea={t('cap.finca.linea')} imagen="v-laguna-nubes" lado={1} />
 
