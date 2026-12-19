@@ -137,3 +137,19 @@ code { overflow-wrap: anywhere; }
   .panel-cabeza img { height: 56px; }
   .panel > nav img { display: none; }
 }
+
+/* Números y gastos */
+.fichas-num { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; list-style: none; margin: 1rem 0; }
+.ficha-num { display: grid; gap: .2rem; }
+.ficha-num small { font-size: 1.05rem; color: var(--gris); }
+.ficha-num strong { font-size: 1.9rem; }
+.ficha-num em { font-style: normal; color: var(--gris); }
+.barras { display: grid; gap: .6rem; max-width: 46rem; margin: .5rem 0 1rem; padding: 0; list-style: none; }
+.barras li { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr auto; gap: .75rem; align-items: center; }
+.barra-nombre { overflow-wrap: anywhere; }
+.barra-pista { background: #e6e2d5; height: 1.1rem; border-radius: 3px; overflow: hidden; }
+.barra-pista i { display: block; height: 100%; min-width: 4px; }
+.foto-factura { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; cursor: pointer; text-align: center; }
+.factura-previa { max-width: 14rem; border: 1px solid #e3e8e8; }
+.visor { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / .8); display: grid; place-items: center; gap: 1rem; padding: 1rem; overflow: auto; }
+.visor img { max-width: 100%; max-height: 80vh; }

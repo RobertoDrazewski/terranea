@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS sunsets (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL,
 CREATE TABLE IF NOT EXISTS zonas (id INTEGER PRIMARY KEY, tipo TEXT, nombre TEXT, puntos TEXT);
 CREATE TABLE IF NOT EXISTS lecturas (id INTEGER PRIMARY KEY, vinedo_id TEXT, node_id TEXT, source TEXT, temp_aire REAL, humedad_aire REAL, presion_atm REAL,
   humedad_suelo REAL, temp_suelo REAL, bateria_v REAL, rssi INTEGER, lat REAL, lon REAL, leido_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS gastos (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL, categoria TEXT, descripcion TEXT, monto_ars REAL DEFAULT 0, monto_usd REAL DEFAULT 0, moneda TEXT, cotizacion REAL, foto TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS riego (sector TEXT PRIMARY KEY, abierta INTEGER DEFAULT 0, modo TEXT DEFAULT 'manual', actualizado_en TEXT DEFAULT CURRENT_TIMESTAMP);
 `)
 

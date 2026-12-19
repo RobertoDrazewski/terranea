@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, House, LogOut, DollarSign, RefreshCw, Trash2, UserRound, Users } from 'lucide-react'
+import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, ChartColumn, House, LogOut, Receipt, DollarSign, RefreshCw, Trash2, UserRound, Users } from 'lucide-react'
 import { api, usd, ars, fecha } from '../api'
 import { logo } from '../fotos'
 import Calendario from '../componentes/Calendario'
 import { Reservas, Cobros, CANALES, estadoDe } from './Reservas'
 import Inicio from './Inicio'
 import { Perfil, Usuarios, Avatar } from './Cuenta'
+import { Numeros, Gastos } from './Contabilidad'
 import './panel.css'
 
-const MENU = [['inicio', 'Inicio', House], ['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays], ['cobros', 'Cobros y dólar', DollarSign]]
+const MENU = [['inicio', 'Inicio', House], ['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays], ['cobros', 'Cobros y dólar', DollarSign], ['numeros', 'Números', ChartColumn], ['gastos', 'Gastos', Receipt]]
 
 const leer = () => { try { return sessionStorage.getItem('terranea') } catch { return null } }
 const campos = (e) => Object.fromEntries(new FormData(e.target))
@@ -66,7 +67,7 @@ export default function Panel() {
 
   const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError('') }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
   const ir = props.ir
-  const Vista = { inicio: Inicio, reservas: Reservas, calendario: VistaCalendario, cobros: Cobros, perfil: Perfil, usuarios: Usuarios }[vista]
+  const Vista = { inicio: Inicio, reservas: Reservas, calendario: VistaCalendario, cobros: Cobros, numeros: Numeros, gastos: Gastos, perfil: Perfil, usuarios: Usuarios }[vista]
 
   return (
     <div className="panel">

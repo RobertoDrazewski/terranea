@@ -127,6 +127,75 @@ function actualizar(req, res) {
 }
 admin.put('/reservas/:id', actualizar)
 
+// Gastos de la finca: internet, tasas, luz, agua... a mano o con foto de la factura
+const r2 = (n) => Math.round(n * 100) / 100
+admin.get('/gastos', (req, res) => res.json(q.todos('SELECT id, fecha, categoria, descripcion, monto_ars, monto_usd, moneda, cotizacion, foto IS NOT NULL AS tiene_foto FROM gastos ORDER BY fecha DESC, id DESC')))
+admin.get('/gastos/:id/foto', (req, res) => {
+  const g = q.uno('SELECT foto FROM gastos WHERE id = ?', Number(req.params.id))
+  g?.foto ? res.json({ foto: g.foto }) : res.status(404).json({ error: 'Sin foto.' })
+})
+admin.post('/gastos', (req, res) => {
+  const { fecha: f, categoria, descripcion, moneda, foto } = req.body
+  const monto = Number(req.body.monto)
+  const cot = Number(ajustes().cotizacion)
+  if (!esFecha(f)) return mal(res, 'Revisá la fecha.')
+  if (!(monto > 0) || !['USD', 'ARS'].includes(moneda)) return mal(res, 'Escribí el monto y elegí la moneda.')
+  if (foto && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(foto) || foto.length > 900_000)) return mal(res, 'La foto no es válida o pesa demasiado.')
+  const ars = moneda === 'ARS' ? monto : monto * cot
+  const usd = moneda === 'USD' ? monto : monto / cot
+  q.correr('INSERT INTO gastos (fecha, categoria, descripcion, monto_ars, monto_usd, moneda, cotizacion, foto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    f, String(categoria || 'Otros').slice(0, 40), String(descripcion || '').slice(0, 200), r2(ars), r2(usd), moneda, cot, foto || null)
+  res.json({ ok: true })
+})
+admin.delete('/gastos/:id', (req, res) => { q.correr('DELETE FROM gastos WHERE id = ?', Number(req.params.id)); res.json({ ok: true }) })
+
+// Números del negocio en un período: ingresos por canal y moneda, cancelaciones, gastos y de dónde vienen los huéspedes
+admin.get('/estadisticas', (req, res) => {
+  const desde = esFecha(req.query.desde) ? req.query.desde : '0000-01-01'
+  const hasta = esFecha(req.query.hasta) ? req.query.hasta : '9999-12-31'
+  const reservas = q.todos('SELECT * FROM reservas WHERE entrada >= ? AND entrada <= ?', desde, hasta)
+  const canales = {}
+  const canal = (c) => (canales[c] ||= { reservas: 0, noches: 0, total_usd: 0, cobrado_usd: 0, canceladas: 0 })
+  const noches = (r) => Math.round((Date.parse(r.salida) - Date.parse(r.entrada)) / 86_400_000)
+  const origen = { argentina: {}, mundo: {} }
+  let devuelto = 0
+  const cancel = { cliente: 0, terranea: 0 }
+  for (const r of reservas) {
+    const c = canal(r.canal || 'manual')
+    if (r.estado === 'cancelada') {
+      c.canceladas++
+      cancel[r.cancelada_por === 'terranea' ? 'terranea' : 'cliente']++
+      devuelto += r.devuelto_usd || 0
+      continue
+    }
+    c.reservas++
+    c.noches += noches(r)
+    c.total_usd += r.total_usd || 0
+    if (r.origen !== 'externo' && r.pais) {
+      if (r.pais === 'AR') origen.argentina[r.provincia || 'Sin dato'] = (origen.argentina[r.provincia || 'Sin dato'] || 0) + 1
+      else origen.mundo[r.pais] = (origen.mundo[r.pais] || 0) + 1
+    }
+  }
+  const pagos = q.todos(`SELECT p.*, r.canal FROM pagos p JOIN reservas r ON r.id = p.reserva_id WHERE p.estado = 'aprobado' AND substr(p.creado_en, 1, 10) >= ? AND substr(p.creado_en, 1, 10) <= ?`, desde, hasta)
+  const monedas = { USD: { recibido: 0, equivalente_usd: 0 }, ARS: { recibido: 0, equivalente_usd: 0 } }
+  const medios = {}
+  for (const p of pagos) {
+    const m = monedas[p.moneda === 'USD' ? 'USD' : 'ARS']
+    m.recibido += p.moneda === 'USD' ? p.monto_usd : p.monto_ars
+    m.equivalente_usd += p.monto_usd
+    medios[p.medio || p.proveedor] = (medios[p.medio || p.proveedor] || 0) + p.monto_usd
+    canal(p.canal || 'manual').cobrado_usd += p.monto_usd
+  }
+  const gastos = q.todos('SELECT categoria, SUM(monto_usd) AS usd, SUM(monto_ars) AS ars FROM gastos WHERE fecha >= ? AND fecha <= ? GROUP BY categoria ORDER BY usd DESC', desde, hasta)
+  const gastosUsd = gastos.reduce((s, g) => s + g.usd, 0)
+  const cobradoUsd = monedas.USD.equivalente_usd + monedas.ARS.equivalente_usd
+  const redondear = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' ? r2(v) : v)))
+  res.json(redondear({
+    canales, cancelaciones: cancel, devuelto_usd: devuelto, monedas, medios, origen,
+    gastos, gastos_usd: gastosUsd, cobrado_usd: cobradoUsd, ganancia_usd: cobradoUsd - devuelto - gastosUsd,
+  }))
+})
+
 // Confirmación al huésped con el PDF que arma el panel
 admin.post('/reservas/:id/correo', async (req, res) => {
   const r = q.uno('SELECT * FROM reservas WHERE id = ?', Number(req.params.id))
