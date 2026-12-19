@@ -414,5 +414,27 @@
     "buscar": "Znajdź moją rezerwację",
     "continuar": "Dalej",
     "volver": "Powrót do strony"
+  },
+  "clima": {
+    "titulo": "Przed rezerwacją sprawdź pogodę",
+    "subtitulo": "Jesteś już w Mendozie albo planujesz wizytę? Zobacz prognozę na 7 dni i wybierz zajęcie na każdy dzień.",
+    "ahora": "Teraz w Maipú",
+    "hoy": "Dziś",
+    "viento": "Wiatr",
+    "lluvia": "Deszcz",
+    "plan": "Co robić",
+    "fuente": "Dane: MET Norway",
+    "sol": "Bezchmurnie",
+    "parcial": "Częściowe zachmurzenie",
+    "nublado": "Pochmurno",
+    "llueve": "Deszcz",
+    "tormenta": "Burza",
+    "nieve": "Śnieg",
+    "niebla": "Mgła",
+    "a_sol": "Idealny dzień na spacer po winnicy i gaju oliwnym, lunch na świeżym powietrzu i zachód słońca na zakończenie popołudnia.",
+    "a_parcial": "Dobry dzień na spacer po posiadłości, przejażdżkę wśród drzew oliwnych i wizytę w pobliskiej winiarni.",
+    "a_nublado": "Spokojny dzień: degustacja w winiarni, niespieszny lunch i popołudnie przy kominku.",
+    "a_lluvia": "Deszcz w Mendozie to rzadkość i ma swój urok: kolacja z prywatnym szefem kuchni, dobre Malbec i kominek.",
+    "a_calor": "Upalny dzień: posiadłość wcześnie rano, sjesta, a pod wieczór laguna i zachód słońca."
   }
 }

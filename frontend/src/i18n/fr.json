@@ -425,5 +425,27 @@
     "buscar": "Trouver ma réservation",
     "continuar": "Continuer",
     "volver": "Retour au site"
+  },
+  "clima": {
+    "titulo": "Avant de réserver, consultez la météo",
+    "subtitulo": "Déjà à Mendoza ou en train de planifier votre visite ? Consultez les 7 prochains jours et choisissez une activité pour chacun.",
+    "ahora": "Maintenant à Maipú",
+    "hoy": "Aujourd'hui",
+    "viento": "Vent",
+    "lluvia": "Pluie",
+    "plan": "Que faire",
+    "fuente": "Données : MET Norway",
+    "sol": "Dégagé",
+    "parcial": "Partiellement nuageux",
+    "nublado": "Nuageux",
+    "llueve": "Pluie",
+    "tormenta": "Orage",
+    "nieve": "Neige",
+    "niebla": "Brouillard",
+    "a_sol": "Journée idéale pour parcourir le vignoble et l'oliveraie, déjeuner dehors et terminer l'après-midi par un coucher de soleil.",
+    "a_parcial": "Belle journée pour marcher dans le domaine, flâner entre les oliviers et visiter un domaine viticole voisin.",
+    "a_nublado": "Une journée tranquille : une dégustation dans une cave, un déjeuner sans hâte et la fin d'après-midi près de la cheminée.",
+    "a_lluvia": "La pluie est rare à Mendoza et pleine de charme : dîner avec chef privé, un bon Malbec et la cheminée.",
+    "a_calor": "Journée chaude : le domaine tôt le matin, une sieste, puis la lagune et le coucher de soleil en fin d'après-midi."
   }
 }

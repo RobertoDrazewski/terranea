@@ -425,5 +425,27 @@
     "buscar": "Mijn boeking zoeken",
     "continuar": "Doorgaan",
     "volver": "Terug naar de website"
+  },
+  "clima": {
+    "titulo": "Bekijk het weer voordat u boekt",
+    "subtitulo": "Al in Mendoza of nog aan het plannen? Bekijk de komende 7 dagen en kies per dag een activiteit.",
+    "ahora": "Nu in Maipú",
+    "hoy": "Vandaag",
+    "viento": "Wind",
+    "lluvia": "Regen",
+    "plan": "Wat te doen",
+    "fuente": "Gegevens: MET Norway",
+    "sol": "Helder",
+    "parcial": "Half bewolkt",
+    "nublado": "Bewolkt",
+    "llueve": "Regen",
+    "tormenta": "Onweer",
+    "nieve": "Sneeuw",
+    "niebla": "Mist",
+    "a_sol": "Een ideale dag om de wijngaard en de olijfgaard te verkennen, buiten te lunchen en de middag af te sluiten met een zonsondergang.",
+    "a_parcial": "Een fijne dag om over het landgoed te wandelen, tussen de olijfbomen te fietsen en een wijnhuis in de buurt te bezoeken.",
+    "a_nublado": "Een rustige dag: een proeverij in een wijnhuis, een ontspannen lunch en de middag bij de open haard.",
+    "a_lluvia": "Regen is zeldzaam in Mendoza en vol charme: diner met een privékok, een goede Malbec en de open haard.",
+    "a_calor": "Een hete dag: vroeg over het landgoed, siësta en aan het eind van de middag de lagune en de zonsondergang."
   }
 }

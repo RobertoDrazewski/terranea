@@ -7,6 +7,7 @@ import { PROVINCIAS } from '../lugares.js'
 import { avisar } from '../servicios/correo.js'
 import { responder, hayChat } from '../servicios/chat.js'
 import { exportar } from '../servicios/ical.js'
+import { clima } from '../servicios/clima.js'
 
 export const publicas = Router()
 const texto = (v, n = 200) => String(v ?? '').trim().slice(0, n)
@@ -14,6 +15,11 @@ const esCorreo = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
 // Solo las fechas que la finca autorizó y que todavía no pasaron
 publicas.get('/sunsets', (req, res) => res.json(q.todos('SELECT fecha, menu, maridaje FROM sunsets WHERE publicado = 1 AND fecha >= ? ORDER BY fecha', hoy())))
+
+// Pronóstico de 7 días para el widget de la web y el encabezado del panel
+publicas.get('/clima', async (req, res) => {
+  try { res.json(await clima()) } catch (e) { res.status(502).json({ error: e.message }) }
+})
 
 const mpActivo = () => !!process.env.MP_ACCESS_TOKEN || simulados()
 const medios = (a) => ({ mercadopago: mpActivo(), transferencia_usd: !!a.transf_usd_alias, payoneer: true })

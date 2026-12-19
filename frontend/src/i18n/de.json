@@ -425,5 +425,27 @@
     "buscar": "Meine Buchung suchen",
     "continuar": "Weiter",
     "volver": "Zurück zur Website"
+  },
+  "clima": {
+    "titulo": "Prüfen Sie vor der Buchung das Wetter",
+    "subtitulo": "Schon in Mendoza oder noch in der Planung? Sehen Sie die nächsten 7 Tage und wählen Sie für jeden Tag eine Aktivität.",
+    "ahora": "Jetzt in Maipú",
+    "hoy": "Heute",
+    "viento": "Wind",
+    "lluvia": "Regen",
+    "plan": "Was unternehmen",
+    "fuente": "Daten: MET Norway",
+    "sol": "Klar",
+    "parcial": "Teilweise bewölkt",
+    "nublado": "Bewölkt",
+    "llueve": "Regen",
+    "tormenta": "Gewitter",
+    "nieve": "Schnee",
+    "niebla": "Nebel",
+    "a_sol": "Ein idealer Tag, um Weinberg und Olivenhain zu erkunden, im Freien zu essen und den Nachmittag mit einem Sonnenuntergang ausklingen zu lassen.",
+    "a_parcial": "Ein guter Tag für einen Spaziergang über das Anwesen, eine Fahrt zwischen den Olivenbäumen und den Besuch eines nahen Weinguts.",
+    "a_nublado": "Ein ruhiger Tag: eine Weinprobe im Weingut, ein gemütliches Mittagessen und der Nachmittag am Kamin.",
+    "a_lluvia": "Regen ist in Mendoza selten und voller Charme: Abendessen mit Privatkoch, ein guter Malbec und der Kamin.",
+    "a_calor": "Ein heißer Tag: früh über das Anwesen, dann Siesta und am späten Nachmittag Lagune und Sonnenuntergang."
   }
 }

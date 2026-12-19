@@ -425,5 +425,27 @@
     "buscar": "Buscar mi reserva",
     "continuar": "Continuar",
     "volver": "Volver a la web"
+  },
+  "clima": {
+    "titulo": "Antes de reservar, consulte el clima",
+    "subtitulo": "Si ya está en Mendoza o piensa visitarnos, vea los próximos 7 días y elija qué hacer cada día.",
+    "ahora": "Ahora en Maipú",
+    "hoy": "Hoy",
+    "viento": "Viento",
+    "lluvia": "Lluvia",
+    "plan": "Qué hacer",
+    "fuente": "Datos: MET Norway",
+    "sol": "Despejado",
+    "parcial": "Parcialmente nublado",
+    "nublado": "Nublado",
+    "llueve": "Lluvia",
+    "tormenta": "Tormenta",
+    "nieve": "Nieve",
+    "niebla": "Niebla",
+    "a_sol": "Día ideal para recorrer el viñedo y el olivar, almorzar al aire libre y despedir la tarde con un sunset.",
+    "a_parcial": "Buen día para caminar la finca, pasear entre los olivos y visitar una bodega de la zona.",
+    "a_nublado": "Un día tranquilo: una cata en bodega, un almuerzo sin apuro y la tarde junto a la chimenea.",
+    "a_lluvia": "La lluvia es poco frecuente en Mendoza y tiene su encanto: cena con chef privado, un buen Malbec y la chimenea.",
+    "a_calor": "Día de calor: recorra la finca temprano, haga la siesta y disfrute de la laguna y del sunset al caer la tarde."
   }
 }

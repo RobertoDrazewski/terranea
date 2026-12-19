@@ -425,5 +425,27 @@
     "buscar": "Find my booking",
     "continuar": "Continue",
     "volver": "Back to the website"
+  },
+  "clima": {
+    "titulo": "Check the weather before you book",
+    "subtitulo": "Already in Mendoza, or planning your visit? See the next 7 days and choose what to do each day.",
+    "ahora": "Now in Maipú",
+    "hoy": "Today",
+    "viento": "Wind",
+    "lluvia": "Rain",
+    "plan": "What to do",
+    "fuente": "Data: MET Norway",
+    "sol": "Clear",
+    "parcial": "Partly cloudy",
+    "nublado": "Cloudy",
+    "llueve": "Rain",
+    "tormenta": "Thunderstorm",
+    "nieve": "Snow",
+    "niebla": "Fog",
+    "a_sol": "A perfect day to stroll the vineyard and olive grove, lunch outdoors and end the afternoon with a sunset.",
+    "a_parcial": "A good day to walk the estate, ride among the olive trees and visit a nearby winery.",
+    "a_nublado": "A calm day: a winery tasting, a leisurely lunch and the afternoon by the fireplace.",
+    "a_lluvia": "Rain is rare in Mendoza and full of charm: dinner with a private chef, a good Malbec and the fireplace.",
+    "a_calor": "A hot day: explore the estate early, take a siesta, then enjoy the lagoon and the sunset late in the afternoon."
   }
 }

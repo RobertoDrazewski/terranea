@@ -162,7 +162,7 @@ code { overflow-wrap: anywhere; }
 .icono-cabeza { display: flex; gap: .5rem; align-items: center; justify-content: center; min-width: 46px; min-height: 46px; border: 0; background: none; font: inherit; font-size: .85rem; letter-spacing: .05em; color: var(--tinta); text-decoration: none; cursor: pointer; padding: 0 .5rem; }
 .icono-cabeza span { display: none; }
 .avatar-boton { padding: .2rem .35rem; font-size: 1rem; }
-.avatar-boton span { max-width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nombre-cuenta { max-width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu-lista { z-index: 50; }
 .menu-lista button { letter-spacing: .04em; font-size: .95rem; }
 
@@ -341,3 +341,13 @@ code { overflow-wrap: anywhere; }
   .mes label { font-size: .7rem; }
   .panel .mes .aprox { display: block; grid-column: 1 / -1; font-size: .72rem; }
 }
+
+/* Hora y clima en el encabezado */
+.reloj-clima { display: flex; align-items: center; gap: .55rem; margin-left: auto; margin-right: .35rem; color: var(--tinta); }
+.reloj { display: grid; line-height: 1.1; text-align: right; }
+.reloj time { font: 500 1.2rem var(--texto); font-variant-numeric: tabular-nums; }
+.reloj small { display: none; font-size: .75rem; color: var(--gris); text-transform: capitalize; }
+.clima-mini { display: inline-flex; align-items: center; gap: .25rem; color: var(--hondo); }
+.clima-mini b { font-weight: 600; font-size: 1.1rem; }
+@media (min-width: 900px) { .reloj small { display: block; } .reloj-clima { gap: .9rem; margin-right: 1rem; } }
+@media (max-width: 420px) { .nombre-cuenta { display: none; } }

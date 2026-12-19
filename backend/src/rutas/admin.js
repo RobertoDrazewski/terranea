@@ -280,7 +280,7 @@ admin.post('/sincronizar', async (req, res) => { await sincronizar(); res.json({
 
 admin.put('/tarifas', (req, res) => {
   const lista = Array.isArray(req.body) ? req.body : [req.body]
-  const valida = lista.length > 0 && lista.every(({ anio, mes, precio_usd, min_noches }) => anio >= 2026 && anio <= 2100 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)
+  const valida = lista.length > 0 && lista.every(({ anio, mes, precio_usd, min_noches }) => anio >= 2000 && anio <= 2200 && mes >= 1 && mes <= 12 && precio_usd > 0 && min_noches >= 1)
   if (!valida) return mal(res, 'Revisá los precios: tienen que ser números mayores a cero.')
   for (const { anio, mes, precio_usd, min_noches } of lista) {
     q.correr('INSERT INTO tarifas VALUES (?, ?, ?, ?) ON CONFLICT (anio, mes) DO UPDATE SET precio_usd = excluded.precio_usd, min_noches = excluded.min_noches', anio, mes, precio_usd, min_noches)

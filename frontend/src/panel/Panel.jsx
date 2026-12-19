@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CalendarDays, ClipboardList, ChartColumn, Globe, House, LogOut, Megaphone, Receipt, DollarSign, Tag, UserRound, Users } from 'lucide-react'
 import { api } from '../api'
 import { logo } from '../fotos'
+import { IconoClima } from '../componentes/Clima'
 import CalendarioPanel from './CalendarioPanel'
 import Tarifas from './Tarifas'
 import Banners from './Banners'
@@ -13,6 +14,30 @@ import './panel.css'
 
 // id, nombre, ícono, nombre corto para la barra de abajo del celular
 const MENU = [['inicio', 'INICIO', House, 'INICIO'], ['reservas', 'RESERVAS', ClipboardList, 'RESERVAS'], ['calendario', 'CALENDARIO', CalendarDays, 'CALEND.'], ['cobros', 'COBROS Y DÓLAR', DollarSign, 'COBROS'], ['numeros', 'NÚMEROS', ChartColumn, 'NÚMEROS'], ['gastos', 'GASTOS', Receipt, 'GASTOS'], ['tarifas', 'TARIFAS', Tag, 'TARIFAS'], ['banners', 'BANNERS', Megaphone, 'BANNERS']]
+
+const ZONA = 'America/Argentina/Mendoza'
+const horaMza = () => new Date().toLocaleTimeString('es-AR', { timeZone: ZONA, hour: '2-digit', minute: '2-digit', hour12: false })
+const fechaMza = () => new Date().toLocaleDateString('es-AR', { timeZone: ZONA, weekday: 'short', day: 'numeric', month: 'short' })
+
+// Hora de Mendoza y tiempo de ahora, siempre a la vista en el encabezado
+function RelojClima() {
+  const [hora, setHora] = useState(horaMza)
+  const [fecha, setFecha] = useState(fechaMza)
+  const [clima, setClima] = useState(null)
+  useEffect(() => { const id = setInterval(() => { setHora(horaMza()); setFecha(fechaMza()) }, 15_000); return () => clearInterval(id) }, [])
+  useEffect(() => {
+    const leerClima = () => api('/clima').then((c) => setClima(c.ahora)).catch(() => {})
+    leerClima()
+    const id = setInterval(leerClima, 1_800_000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <div className="reloj-clima" aria-label="Hora y clima en Mendoza">
+      <span className="reloj"><time>{hora}</time><small>{fecha}</small></span>
+      {clima && <span className="clima-mini"><IconoClima cond={clima.cond} noche={clima.noche} size={26} /><b>{clima.temp}°</b></span>}
+    </div>
+  )
+}
 
 const leer = () => { try { return sessionStorage.getItem('terranea') } catch { return null } }
 const campos = (e) => Object.fromEntries(new FormData(e.target))
@@ -78,10 +103,11 @@ export default function Panel() {
     <div className="panel">
       <header className="panel-cabeza">
         <img src={logo} alt="Terranea" />
+        <RelojClima />
         <div className="cabeza-acciones">
           <div className="menu-cuenta">
             <button className="avatar-boton" onClick={() => setMenuAbierto(!menuAbierto)} aria-expanded={menuAbierto} aria-label="Mi cuenta">
-              <Avatar u={datos.yo} /><span>{(datos.yo?.nombre || '').split(' ')[0]}</span>
+              <Avatar u={datos.yo} /><span className="nombre-cuenta">{(datos.yo?.nombre || '').split(' ')[0]}</span>
             </button>
             {menuAbierto && (
               <div className="menu-lista" onClick={() => setMenuAbierto(false)}>

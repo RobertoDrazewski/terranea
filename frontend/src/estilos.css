@@ -693,3 +693,64 @@ main { overflow-x: clip; }
 .promo.con-foto p { margin-top: .5rem; color: #fff; }
 .promo-sello { display: grid; place-items: center; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: var(--hondo); border: 2px solid #fff; font: 500 .7rem/1.1 var(--texto); text-align: center; padding: .5rem; }
 .promo-sello b { font: 600 1.6rem/1 var(--texto); }
+
+/* El clima: el cielo cambia con el tiempo que hace */
+.clima { position: relative; isolation: isolate; overflow: hidden; color: #fff; padding: var(--aire) 1.25rem; min-height: 38rem; }
+.clima-cuerpo { position: relative; z-index: 2; max-width: 64rem; margin: 0 auto; display: grid; gap: 1.75rem; text-shadow: 0 1px 14px rgb(0 0 0 / .28); }
+.clima header h2 { color: #fff; font-weight: 300; font-size: clamp(2rem, 5vw, 3.4rem); }
+.clima header p { max-width: 40rem; margin-top: .6rem; color: rgb(255 255 255 / .92); font-size: 1.1rem; }
+.clima-principal { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.clima-icono { flex: none; filter: drop-shadow(0 4px 18px rgb(0 0 0 / .25)); }
+.clima-temp { font: 200 clamp(4.5rem, 12vw, 8rem)/1 var(--titulo); letter-spacing: -.03em; color: #fff; }
+.clima-detalle { display: grid; gap: .15rem; }
+.clima-detalle p, .clima-detalle strong { color: #fff; }
+.clima-detalle strong { font: 300 1.6rem var(--titulo); }
+.clima-lugar { font-size: .95rem; opacity: .9; }
+.clima-lugar::first-letter { text-transform: uppercase; }
+.clima-detalle p:last-child { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: 1rem; }
+.clima-detalle p span { display: inline-flex; gap: .35rem; align-items: center; }
+.clima-dias { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(5.4rem, 1fr); gap: .6rem; overflow-x: auto; padding: .25rem .1rem .6rem; scroll-snap-type: x proximity; list-style: none; scrollbar-width: thin; }
+.clima-dias li { scroll-snap-align: start; }
+.clima-dias button { width: 100%; display: grid; justify-items: center; gap: .3rem; padding: 1rem .5rem; color: #fff; font: inherit; cursor: pointer; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .28); border-radius: 22px; backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); transition: background .25s, transform .25s; }
+.clima-dias button:hover { background: rgb(255 255 255 / .22); }
+.clima-dias button.activo { background: rgb(255 255 255 / .3); border-color: rgb(255 255 255 / .7); transform: translateY(-3px); }
+.dia-nombre { font-weight: 600; text-transform: capitalize; }
+.dia-fecha, .dia-min { font-size: .85rem; opacity: .85; }
+.clima-dias b { font-size: 1.35rem; font-weight: 500; }
+.clima-plan { display: flex; gap: 1rem; align-items: flex-start; max-width: 44rem; padding: 1.1rem 1.4rem; background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .3); border-radius: 22px; backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
+.clima-plan svg { flex: none; margin-top: .2rem; }
+.clima-plan strong { font: 300 1.35rem var(--titulo); color: #fff; }
+.clima-plan p { color: #fff; margin-top: .2rem; }
+.clima-fuente { opacity: .7; font-size: .8rem; }
+
+.cielo { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #1f6fc5 0%, #4aa0e6 55%, #9bd0f2 100%); transition: background 1s; }
+.cielo.noche { background: linear-gradient(180deg, #040a1f 0%, #14224f 60%, #2f3f78 100%); }
+.cielo-parcial { background: linear-gradient(180deg, #3b7fc4 0%, #6aa9dc 60%, #b0d4ee 100%); }
+.cielo-nublado { background: linear-gradient(180deg, #5d6d80 0%, #8795a5 60%, #b3bdc7 100%); --nube: 226 231 237; }
+.cielo-nublado.noche { background: linear-gradient(180deg, #131a26 0%, #2a3445 70%, #3d4859 100%); --nube: 120 132 150; }
+.cielo-lluvia { background: linear-gradient(180deg, #2f3b4b 0%, #4c5b6d 60%, #6c7b8c 100%); --nube: 120 132 148; }
+.cielo-lluvia.noche { background: linear-gradient(180deg, #0c121b 0%, #1d2735 70%, #2e3a4a 100%); --nube: 62 74 92; }
+.cielo-tormenta { background: linear-gradient(180deg, #1a202b 0%, #343e50 70%, #4b576b 100%); --nube: 74 84 102; }
+.cielo-nieve { background: linear-gradient(180deg, #7f93a8 0%, #b6c6d5 70%, #dbe6ef 100%); --nube: 238 242 246; }
+.cielo-niebla { background: linear-gradient(180deg, #8d99a2 0%, #b4bdc3 70%, #d0d6da 100%); --nube: 240 242 244; }
+.cielo-niebla .nube { filter: blur(30px); }
+
+.sol { position: absolute; top: 9%; right: 11%; width: 8.5rem; height: 8.5rem; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0 30%, #ffdb6a 52%, rgb(255 205 70 / 0) 72%); box-shadow: 0 0 110px 50px rgb(255 217 100 / .42); animation: pulso 7s ease-in-out infinite; }
+.luna { position: absolute; top: 11%; right: 13%; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf0, #dcd7b8); box-shadow: 0 0 70px 24px rgb(230 232 255 / .3); }
+.estrellas { position: absolute; inset: 0 0 40%; background-image: radial-gradient(1.6px 1.6px at 8% 22%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 17% 62%, #fff 50%, transparent), radial-gradient(1.8px 1.8px at 27% 14%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 36% 48%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 46% 26%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 55% 70%, #fff 50%, transparent), radial-gradient(1.8px 1.8px at 64% 16%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 73% 52%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 82% 34%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 91% 66%, #fff 50%, transparent), radial-gradient(1.4px 1.4px at 96% 12%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 3% 78%, #fff 50%, transparent); animation: titilar 5s ease-in-out infinite alternate; }
+.nube { position: absolute; left: -36rem; width: calc(18rem * var(--esc)); height: calc(4.6rem * var(--esc)); border-radius: 999px; background: rgb(var(--nube, 255 255 255) / var(--op)); filter: blur(12px); animation: deriva var(--dur) linear infinite; animation-delay: var(--ret); }
+.nube::before, .nube::after { content: ''; position: absolute; border-radius: 50%; background: inherit; }
+.nube::before { width: 48%; height: 150%; left: 14%; top: -70%; }
+.nube::after { width: 38%; height: 120%; right: 16%; top: -45%; }
+.gota { position: absolute; top: -12%; width: 1.5px; height: calc(20px * var(--tam)); background: linear-gradient(transparent, rgb(255 255 255 / .6)); animation: cae var(--dur) linear infinite; animation-delay: var(--ret); transform: rotate(8deg); }
+.copo { position: absolute; top: -6%; width: calc(6px * var(--tam)); height: calc(6px * var(--tam)); border-radius: 50%; background: rgb(255 255 255 / .9); animation: nieva var(--dur) linear infinite; animation-delay: var(--ret); }
+.rayo { position: absolute; inset: 0; background: rgb(255 255 255 / .9); opacity: 0; animation: relampago 7s infinite; }
+
+@keyframes deriva { to { transform: translateX(calc(100vw + 40rem)); } }
+@keyframes pulso { 50% { transform: scale(1.07); box-shadow: 0 0 130px 62px rgb(255 217 100 / .5); } }
+@keyframes titilar { to { opacity: .55; } }
+@keyframes cae { to { transform: translate(-3vh, 118vh) rotate(8deg); } }
+@keyframes nieva { 0% { transform: translate(0, 0); } 50% { transform: translate(24px, 60vh); } 100% { transform: translate(-12px, 118%); } }
+@keyframes relampago { 0%, 92%, 100% { opacity: 0; } 93% { opacity: .75; } 94% { opacity: 0; } 95% { opacity: .5; } 96% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sol, .estrellas, .nube, .gota, .copo, .rayo { animation: none; } .nube { left: 10%; } .gota, .copo { display: none; } }
+@media (max-width: 640px) { .clima { min-height: 0; } .clima-principal { justify-content: center; text-align: center; } .sol { right: 4%; width: 6rem; height: 6rem; } }

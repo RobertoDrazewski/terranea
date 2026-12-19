@@ -13,6 +13,7 @@ import Carrusel from './componentes/Carrusel'
 import Sonido from './componentes/Sonido'
 import { iniciarParalaje } from './paralaje'
 import Sunsets from './componentes/Sunsets'
+import Clima from './componentes/Clima'
 import SunsetsPromo from './componentes/SunsetsPromo'
 import { Eventos, EventoTarjeta, ChefPrivado } from './componentes/Eventos'
 import IconoInstagram from './componentes/Icono'
@@ -259,6 +260,8 @@ export default function App() {
           </div>
           <iframe title={t('extra.mapa')} loading="lazy" src="https://www.google.com/maps?q=-33.0178017,-68.7336303&z=15&output=embed" />
         </section>
+
+        <Clima />
 
         <Reserva sitio={sitio} />
         <Contacto />
