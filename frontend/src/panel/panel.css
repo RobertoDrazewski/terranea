@@ -466,3 +466,7 @@ code { overflow-wrap: anywhere; }
 @media (min-width: 900px) {
   .campana-cabeza { display: grid; }
 }
+
+/* Las imágenes dentro de tarjetas del panel van en su lugar y no tapan el texto (la regla de la web pública las estira) */
+.panel .tarjeta img:not(.avatar) { position: static; inset: auto; height: auto; max-width: 100%; border-radius: 0; }
+.panel .promo-item img { width: 100%; max-width: 100%; aspect-ratio: 12 / 5; object-fit: cover; }
