@@ -1016,3 +1016,13 @@ section#chef.chef::before { content: none !important; background: none !importan
 section#chef .chef-foto { aspect-ratio: 3 / 4; } section#chef .chef-foto img { object-position: 50% 30%; }
 
 section#chef.chef .placa img { background: none; border-radius: 0; padding: 0; box-shadow: none; filter: drop-shadow(0 10px 22px rgb(0 0 0 / .45)); }
+
+/* Chef: dos fotos chicas juntas y botones centrados del mismo tamaño */
+section#chef .chef-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; width: 100%; max-width: 22rem; justify-self: center; }
+section#chef .chef-fotos .chef-foto { aspect-ratio: 3 / 4; box-shadow: 0 1rem 1.6rem -1rem rgb(0 0 0 / .6); }
+section#chef .chef-fotos .chef-foto img { object-position: 50% 30%; animation: none; }
+section#chef .chef-fotos .chef-foto:nth-child(2) img { object-position: 30% 30%; }
+section#chef .acciones { display: grid; grid-template-columns: 1fr; gap: .7rem; width: min(100%, 19rem); margin: 1.5rem auto 0; justify-content: center; }
+section#chef .acciones .boton { width: 100%; justify-content: center; text-align: center; }
+@media (min-width: 640px) { section#chef .acciones { grid-template-columns: 1fr 1fr; width: min(100%, 36rem); } }
+@media (min-width: 1000px) { section#chef.chef { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) auto; } section#chef .chef-fotos { max-width: 24rem; } section#chef .chef-texto { justify-self: center; } }

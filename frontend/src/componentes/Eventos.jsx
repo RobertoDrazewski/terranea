@@ -71,9 +71,14 @@ export function ChefPrivado() {
   const { t } = useTranslation()
   return (
     <section id="chef" className="chef">
-      <figure className="chef-foto">
-        <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="864" height="1152" loading="lazy" />
-      </figure>
+      <div className="chef-fotos">
+        <figure className="chef-foto">
+          <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="864" height="1152" loading="lazy" />
+        </figure>
+        <figure className="chef-foto">
+          <img src={foto('w-chef-parrilla')} alt={t('chef.titulo')} width="892" height="1120" loading="lazy" />
+        </figure>
+      </div>
       <div className="chef-texto">
         <div className="duo-titulo"><ChefHat size={34} strokeWidth={1.3} aria-hidden="true" /><h2>{t('chef.titulo')}</h2></div>
         <p>{t('chef.texto')}</p>
