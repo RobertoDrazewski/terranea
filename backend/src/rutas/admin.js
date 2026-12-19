@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
+import { randomBytes } from 'node:crypto'
 import { q, ajustes, codigo } from '../db.js'
 import { PROVINCIAS } from '../lugares.js'
 import { textos } from '../servicios/textos.js'
@@ -17,7 +18,7 @@ export const admin = Router()
 admin.post('/ingresar', limite(10, 15), (req, res) => {
   const u = q.uno('SELECT * FROM usuarios WHERE email = ?', String(req.body.email || '').toLowerCase())
   if (!u || !bcrypt.compareSync(String(req.body.clave || ''), u.password_hash)) return res.status(401).json({ error: 'Email o contraseña incorrectos.' })
-  res.json({ token: firmar(u), nombre: u.nombre })
+  res.json({ token: firmar(u), nombre: u.nombre, rol: u.rol, foto: u.foto || '' })
 })
 
 admin.use(soloAdmin)
@@ -35,7 +36,8 @@ admin.get('/datos', (req, res) => {
     requisitos: q.todos('SELECT * FROM requisitos ORDER BY id'),
     calendarios: q.todos('SELECT * FROM calendarios'),
     sunsets: q.todos('SELECT * FROM sunsets ORDER BY fecha'),
-    usuarios: q.todos("SELECT id, email, nombre FROM usuarios WHERE rol = 'propietario' OR ? = 'puma'", req.usuario.rol),
+    usuarios: q.todos("SELECT id, email, nombre, rol, foto FROM usuarios WHERE rol IN ('propietario', 'admin') OR ? = 'puma'", req.usuario.rol),
+    yo: q.uno('SELECT id, email, nombre, rol, foto FROM usuarios WHERE id = ?', req.usuario.id),
     rol: req.usuario.rol,
     zonas: q.todos('SELECT * FROM zonas').map((z) => ({ ...z, puntos: JSON.parse(z.puntos) })),
     lecturas: q.todos('SELECT * FROM lecturas ORDER BY id DESC LIMIT 100'),
@@ -234,17 +236,53 @@ admin.put('/riego', (req, res) => {
   res.json({ ok: true })
 })
 
-admin.post('/usuarios', (req, res) => {
-  const { email, nombre, clave } = req.body
-  if (!email || String(clave || '').length < 10) return mal(res, 'La contraseña necesita al menos 10 caracteres.')
+const gestiona = (req) => ['propietario', 'puma'].includes(req.usuario.rol)
+
+// Facundo es el administrador principal: invita a otras personas, que reciben su clave por mail
+admin.post('/usuarios', async (req, res) => {
+  if (!gestiona(req)) return mal(res, 'Solo el administrador principal puede agregar personas.')
+  const email = String(req.body.email || '').trim().toLowerCase()
+  const nombre = String(req.body.nombre || '').trim().slice(0, 60)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mal(res, 'Revisá el email.')
+  if (!nombre) return mal(res, 'Escribí el nombre de la persona.')
+  const clave = randomBytes(9).toString('base64url')
   try {
-    q.correr('INSERT INTO usuarios (email, nombre, password_hash) VALUES (?, ?, ?)', email.toLowerCase(), nombre || '', bcrypt.hashSync(clave, 12))
-    res.json({ ok: true })
-  } catch { mal(res, 'Ese email ya existe.') }
+    q.correr("INSERT INTO usuarios (email, nombre, password_hash, rol) VALUES (?, ?, ?, 'admin')", email, nombre, bcrypt.hashSync(clave, 12))
+  } catch { return mal(res, 'Ese email ya existe.') }
+  const panel = `${process.env.URL_PUBLICA || ''}/panel`
+  let enviado = false
+  try {
+    enviado = await enviar({ to: email, subject: 'Acceso al panel de Terranea Casa Rural',
+      text: `Hola ${nombre},\n\nYa podés entrar al panel de Terranea Casa Rural.\n\nDirección: ${panel}\nEmail: ${email}\nContraseña: ${clave}\n\nPodés cambiar la contraseña desde tu perfil, arriba a la derecha.` })
+  } catch (e) { console.warn('Correo:', e.message) }
+  res.json({ ok: true, clave: enviado ? undefined : clave, enviado })
 })
 admin.delete('/usuarios/:id', (req, res) => {
+  if (!gestiona(req)) return mal(res, 'Solo el administrador principal puede quitar personas.')
   if (Number(req.params.id) === req.usuario.id) return mal(res, 'No podés borrar tu propio usuario.')
-  q.correr("DELETE FROM usuarios WHERE id = ? AND rol = 'propietario'", Number(req.params.id))
+  q.correr("DELETE FROM usuarios WHERE id = ? AND rol = 'admin'", Number(req.params.id))
+  res.json({ ok: true })
+})
+
+// Cada persona edita su nombre, su foto y su contraseña
+admin.put('/perfil', (req, res) => {
+  const u = q.uno('SELECT * FROM usuarios WHERE id = ?', req.usuario.id)
+  const { nombre, foto, clave_actual: actual, clave_nueva: nueva } = req.body
+  if (!u) return mal(res, 'Usuario no encontrado.')
+  if (nombre !== undefined) {
+    if (!String(nombre).trim()) return mal(res, 'Escribí tu nombre.')
+    q.correr('UPDATE usuarios SET nombre = ? WHERE id = ?', String(nombre).trim().slice(0, 60), u.id)
+  }
+  if (foto !== undefined) {
+    if (foto && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(foto)) return mal(res, 'La foto no es válida.')
+    if (String(foto).length > 400_000) return mal(res, 'La foto es muy pesada.')
+    q.correr('UPDATE usuarios SET foto = ? WHERE id = ?', foto || null, u.id)
+  }
+  if (nueva) {
+    if (!bcrypt.compareSync(String(actual || ''), u.password_hash)) return mal(res, 'La contraseña actual no es correcta.')
+    if (String(nueva).length < 10) return mal(res, 'La contraseña nueva necesita al menos 10 caracteres.')
+    q.correr('UPDATE usuarios SET password_hash = ? WHERE id = ?', bcrypt.hashSync(String(nueva), 12), u.id)
+  }
   res.json({ ok: true })
 })
 export { hoy }

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, LogOut, DollarSign, RefreshCw, Trash2 } from 'lucide-react'
+import { CalendarDays, ClipboardList, Copy, Eye, EyeOff, House, LogOut, DollarSign, RefreshCw, Trash2, UserRound, Users } from 'lucide-react'
 import { api, usd, ars, fecha } from '../api'
 import { logo } from '../fotos'
 import Calendario from '../componentes/Calendario'
 import { Reservas, Cobros, CANALES, estadoDe } from './Reservas'
+import Inicio from './Inicio'
+import { Perfil, Usuarios, Avatar } from './Cuenta'
 import './panel.css'
 
-const MENU = [['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays], ['cobros', 'Cobros y dólar', DollarSign]]
+const MENU = [['inicio', 'Inicio', House], ['reservas', 'Reservas', ClipboardList], ['calendario', 'Calendario', CalendarDays], ['cobros', 'Cobros y dólar', DollarSign]]
 
 const leer = () => { try { return sessionStorage.getItem('terranea') } catch { return null } }
 const campos = (e) => Object.fromEntries(new FormData(e.target))
@@ -16,7 +18,9 @@ const wa = (tel, texto) => `https://wa.me/${String(tel).replace(/\D/g, '')}?text
 export default function Panel() {
   const [token, setToken] = useState(leer)
   const [datos, setDatos] = useState(null)
-  const [vista, setVista] = useState('reservas')
+  const [vista, setVista] = useState('inicio')
+  const [menuAbierto, setMenuAbierto] = useState(false)
+  const [bienvenida, setBienvenida] = useState('')
   const [error, setError] = useState('')
 
   const salir = useCallback(() => { try { sessionStorage.removeItem('terranea') } catch { /* sin almacenamiento */ } setToken(null); setDatos(null) }, [])
@@ -42,12 +46,15 @@ export default function Panel() {
         const r = await api('/admin/ingresar', { metodo: 'POST', cuerpo: campos(e) })
         try { sessionStorage.setItem('terranea', r.token) } catch { /* sin almacenamiento */ }
         setError('')
+        setBienvenida(r.nombre || '')
         setToken(r.token)
       } catch (err) { setError(err.message || 'No se pudo conectar.') }
     }
     return (
       <form className="ingreso" onSubmit={ingresar}>
         <img src={logo} alt="Terranea" />
+        <h1>Bienvenido</h1>
+        <p>Ingrese para administrar Terranea Casa Rural.</p>
         <label>Email<input name="email" type="email" required autoComplete="username" /></label>
         <label>Contraseña<input name="clave" type="password" required autoComplete="current-password" /></label>
         {error && <p className="error" role="alert">{error}</p>}
@@ -57,18 +64,35 @@ export default function Panel() {
   }
   if (!datos) return <p className="ingreso">{error || 'Cargando…'}</p>
 
-  const props = { datos, pedir, token, api, setError }
-  const Vista = { reservas: Reservas, calendario: VistaCalendario, cobros: Cobros }[vista]
+  const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError('') }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
+  const ir = props.ir
+  const Vista = { inicio: Inicio, reservas: Reservas, calendario: VistaCalendario, cobros: Cobros, perfil: Perfil, usuarios: Usuarios }[vista]
 
   return (
     <div className="panel">
-      <nav>
+      <header className="panel-cabeza">
         <img src={logo} alt="Terranea" />
-        {MENU.map(([id, n, Icono]) => <button key={id} className={vista === id ? 'activo' : ''} onClick={() => { setVista(id); setError('') }}><Icono size={24} />{n}</button>)}
+        <div className="menu-cuenta">
+          <button className="avatar-boton" onClick={() => setMenuAbierto(!menuAbierto)} aria-expanded={menuAbierto} aria-label="Mi cuenta">
+            <Avatar u={datos.yo} /><span>{(datos.yo?.nombre || '').split(' ')[0]}</span>
+          </button>
+          {menuAbierto && (
+            <div className="menu-lista" onClick={() => setMenuAbierto(false)}>
+              <button onClick={() => ir('perfil')}><UserRound size={22} />Mi perfil</button>
+              <button onClick={() => ir('usuarios')}><Users size={22} />Personas con acceso</button>
+              <a href="/">Volver a la web</a>
+              <button onClick={salir}><LogOut size={22} />Salir</button>
+            </div>
+          )}
+        </div>
+      </header>
+      <nav>
+        {MENU.map(([id, n, Icono]) => <button key={id} className={vista === id ? 'activo' : ''} onClick={() => ir(id)}><Icono size={24} />{n}</button>)}
         <a className="volver" href="/">Volver a la web</a>
         <button onClick={salir}><LogOut size={22} />Salir</button>
       </nav>
       <main>
+        {bienvenida && <p className="bienvenida" role="status">Bienvenido, {bienvenida.split(' ')[0]}. <button className="enlace" onClick={() => setBienvenida('')}>Cerrar</button></p>}
         {error && <p className="error" role="alert">{error}</p>}
         <Vista {...props} />
       </main>

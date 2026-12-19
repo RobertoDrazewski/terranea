@@ -104,3 +104,36 @@ code { overflow-wrap: anywhere; }
 .panel .tarjeta h3 { color: var(--tinta); font-weight: 600; font-size: 1.35rem; margin: 0 0 .5rem; }
 .panel .tarjeta svg { position: static; }
 .medios .medio, .pagar .medios .medio { display: flex; flex-direction: row; align-items: center; gap: .8rem; }
+
+/* Encabezado con la cuenta, inicio y personas */
+.panel { grid-template-rows: auto auto 1fr; }
+.panel-cabeza { display: flex; justify-content: space-between; align-items: center; padding: .4rem .75rem; border-bottom: 1px solid #e5e5e5; background: var(--crema); position: relative; z-index: 5; }
+.panel-cabeza img { height: 48px; }
+.menu-cuenta { position: relative; }
+.avatar-boton { display: flex; align-items: center; gap: .6rem; border: 0; background: none; font: inherit; font-size: 1.1rem; color: var(--tinta); cursor: pointer; padding: .3rem .5rem; min-height: 52px; }
+.avatar { display: inline-grid; place-items: center; border-radius: 50%; background: var(--hondo); color: #fff; object-fit: cover; flex: none; }
+.menu-lista { position: absolute; right: 0; top: 100%; min-width: 15rem; display: grid; background: #fff; border: 1px solid #e3e8e8; box-shadow: 0 8px 24px rgb(0 0 0 / .15); }
+.menu-lista button, .menu-lista a { display: flex; gap: .7rem; align-items: center; padding: 1rem 1.1rem; border: 0; background: none; font: inherit; font-size: 1.1rem; color: var(--tinta); text-align: left; text-decoration: none; cursor: pointer; }
+.menu-lista button:hover, .menu-lista a:hover { background: var(--bruma); }
+.ingreso h1 { font: 300 2.4rem var(--titulo); text-align: center; margin: 0; }
+.ingreso p { text-align: center; margin: 0; }
+.bienvenida { background: #cfe6c4; color: #234b14; padding: .8rem 1rem; margin: 0 0 1rem; display: flex; gap: 1rem; justify-content: space-between; align-items: center; }
+.fichas.grandes { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); padding: 0; list-style: none; }
+.fichas.grandes li { padding: 0; background: none; border: 0; }
+.ficha { display: flex; gap: 1rem; align-items: center; width: 100%; text-align: left; padding: 1.2rem; background: #fff; border: 1px solid #e3e8e8; font: inherit; color: var(--tinta); cursor: pointer; min-height: 7rem; }
+.ficha:hover { border-color: var(--hondo); }
+.ficha svg { flex: none; color: var(--hondo); }
+.ficha span { display: grid; gap: .15rem; }
+.ficha small { font-size: 1.05rem; color: var(--gris); }
+.ficha strong { font-size: 2rem; line-height: 1.1; }
+.ficha em { font-style: normal; color: var(--gris); }
+.perfil-foto { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.persona { display: flex !important; gap: 1rem; align-items: center; }
+.persona > div { flex: 1; min-width: 0; }
+.persona p { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .panel { grid-template-columns: 15rem 1fr; grid-template-rows: auto 1fr; }
+  .panel-cabeza { grid-column: 1 / -1; }
+  .panel-cabeza img { height: 56px; }
+  .panel > nav img { display: none; }
+}

@@ -44,6 +44,7 @@ function columna(tabla, nombre, definicion) {
 }
 
 function migrar() {
+  columna('usuarios', 'foto', 'TEXT')
   for (const [n, d] of [['canal', 'TEXT'], ['provincia', 'TEXT'], ['medio_pago', 'TEXT'], ['cancelada_por', 'TEXT'],
     ['ref_externa', 'TEXT'], ['vence_en', 'TEXT'], ['vencida_avisada', 'INTEGER DEFAULT 0'], ['devuelto_usd', 'REAL DEFAULT 0']]) columna('reservas', n, d)
   for (const [n, d] of [['monto_usd', 'REAL DEFAULT 0'], ['cotizacion', 'REAL DEFAULT 0'], ['medio', 'TEXT'], ['moneda', 'TEXT']]) columna('pagos', n, d)
