@@ -386,3 +386,11 @@ code { overflow-wrap: anywhere; }
 .bloque-ia { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
 .bloque-ia p { margin: .25rem 0 .5rem; }
 .bloque-ia .consejo { white-space: pre-line; }
+
+.payoneer-conexion { margin-top: 2.5rem; max-width: 40rem; }
+.payoneer-conexion h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.instructivo { margin: 1.25rem 0; padding: 1rem 1.25rem; background: #fff; border: 1px solid #e3e8e8; }
+.instructivo summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+.instructivo .pasos { margin-top: 1rem; }
+.payoneer-conexion .aviso { margin-top: 1rem; }
+.payoneer-conexion .acciones-reserva { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }

@@ -3,6 +3,7 @@ import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
 import { cotizar, esFecha, hayCruce, ocupadas, hoy } from '../precios.js'
 import { iniciarPago, acreditar, confirmarPagoMP, simulados } from '../servicios/pagos.js'
+import * as payoneer from '../servicios/payoneer.js'
 import { PROVINCIAS } from '../lugares.js'
 import { avisar } from '../servicios/correo.js'
 import { responder, hayChat } from '../servicios/chat.js'
@@ -30,6 +31,18 @@ async function cobrar(reserva, medio, montoArs, a) {
   if (medio === 'mercadopago') {
     q.correr("UPDATE reservas SET medio_pago = ?, vence_en = datetime('now','+30 minutes') WHERE id = ?", medio, reserva.id)
     return { medio, ...(await iniciarPago(reserva, montoArs)) }
+  }
+  if (medio === 'payoneer' && payoneer.activo()) {
+    try {
+      const rr = q.uno('SELECT * FROM reservas WHERE id = ?', reserva.id) || reserva
+      const s = await payoneer.crearSesion({ referencia: `${rr.codigo}-${Date.now().toString(36).toUpperCase()}`, montoUsd: rr.sena_usd, email: rr.email, nombre: rr.nombre, pais: rr.pais, detalle: `Seña reserva ${rr.codigo}` })
+      if (s.url) {
+        q.correr("UPDATE reservas SET medio_pago = ?, vence_en = datetime('now','+30 minutes') WHERE id = ?", medio, reserva.id)
+        return { medio, url: s.url }
+      }
+      console.error('Payoneer:', s.estado, s.info)
+    } catch (e) { console.error('Payoneer:', e.message) }
+    // si Payoneer no responde, el huésped sigue por el camino manual de siempre
   }
   q.correr("UPDATE reservas SET medio_pago = ?, vence_en = datetime('now', ?) WHERE id = ?", medio, `+${Math.max(1, Number(a.retencion_manual_horas) || 12)} hours`, reserva.id)
   return medio === 'transferencia_usd'
@@ -164,6 +177,12 @@ publicas.post('/pagos/simular', limite(20, 60), (req, res) => {
 publicas.post('/pagos/webhook', async (req, res) => {
   res.sendStatus(200)
   await confirmarPagoMP(String(req.query['data.id'] || req.body?.data?.id || '')).catch((e) => console.error(e.message))
+})
+
+publicas.post('/pagos/payoneer', async (req, res) => {
+  if (!payoneer.avisoValido(req.query.t)) return res.sendStatus(400)
+  try { await payoneer.procesarAviso(req.body) } catch (e) { console.error('Payoneer:', e.message); return res.sendStatus(500) }
+  res.sendStatus(200)
 })
 
 publicas.post('/contacto', limite(5, 60), (req, res) => {

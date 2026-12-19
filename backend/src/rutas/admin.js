@@ -14,6 +14,7 @@ import { clavePublica, guardarSuscripcion, quitarSuscripcion, notificar } from '
 import { sugerirBanner, editarFoto, asesorar, IDIOMAS } from '../servicios/chat.js'
 import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
+import * as payoneer from '../servicios/payoneer.js'
 
 export const admin = Router()
 
@@ -46,6 +47,7 @@ admin.get('/datos', (req, res) => {
     lecturas: q.todos('SELECT * FROM lecturas ORDER BY id DESC LIMIT 100'),
     riego: q.todos('SELECT * FROM riego'),
     ajustes: ajustes(),
+    payoneer: payoneer.estado(),
     correo: hayCorreo(),
   })
 })
@@ -309,6 +311,18 @@ admin.put('/tarifas', (req, res) => {
   }
   res.json({ ok: true })
 })
+admin.put('/payoneer', (req, res) => {
+  const lim = (v, n) => String(v ?? '').trim().slice(0, n)
+  const usuario = lim(req.body.usuario, 120), tienda = lim(req.body.tienda, 120), token = lim(req.body.token, 400)
+  if (!usuario || !tienda) return mal(res, 'Completá el usuario de la API y el código de tienda.')
+  if (!token && !payoneer.estado().conToken) return mal(res, 'Pegá el token que generaste en Payoneer.')
+  if (/\s/.test(usuario + tienda + token)) return mal(res, 'Los datos de Payoneer no llevan espacios. Revisá que se hayan copiado enteros.')
+  payoneer.guardar({ usuario, tienda, token, modo: req.body.modo })
+  res.json({ ok: true })
+})
+admin.post('/payoneer/probar', limite(10, 5), async (req, res) => res.json(await payoneer.probar()))
+admin.delete('/payoneer', (req, res) => { payoneer.desconectar(); res.json({ ok: true }) })
+
 const EDITABLES = ['limpieza_usd', 'sena_pct', 'cotizacion_modo', 'cotizacion_fija', 'transf_usd_alias', 'transf_usd_titular', 'payoneer_email', 'retencion_manual_horas', 'booking_plazo_min', 'checkin', 'checkout', 'capacidad']
 admin.put('/ajustes', (req, res) => {
   const { limpieza_usd: l, sena_pct: sp, cotizacion_modo: modo, cotizacion_fija: fija } = req.body
