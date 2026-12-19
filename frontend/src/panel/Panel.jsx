@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CalendarDays, ChefHat, ClipboardList, ChartColumn, Globe, House, LogOut, Megaphone, Receipt, Settings, Eye, DollarSign, Tag, UserRound, Users } from 'lucide-react'
+import { CalendarDays, ChefHat, ClipboardList, ChartColumn, Globe, House, LogOut, Megaphone, Receipt, Settings, Eye, Menu, X, DollarSign, Tag, UserRound, Users } from 'lucide-react'
 import { api } from '../api'
 import { logo } from '../fotos'
 import { IconoClima } from '../componentes/Clima'
@@ -53,6 +53,7 @@ export default function Panel() {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [bienvenida, setBienvenida] = useState('')
   const [error, setError] = useState('')
+  const [lateral, setLateral] = useState(false)
   const barra = useRef(null)
 
   const salir = useCallback(() => { try { sessionStorage.removeItem('terranea') } catch { /* sin almacenamiento */ } setToken(null); setDatos(null) }, [])
@@ -66,6 +67,7 @@ export default function Panel() {
   useEffect(() => { if (!token) return undefined; const id = setInterval(cargar, 120_000); return () => clearInterval(id) }, [token, cargar])
   useEffect(() => { if (!bienvenida) return undefined; const id = setTimeout(() => setBienvenida(''), 6000); return () => clearTimeout(id) }, [bienvenida])
   useEffect(() => { barra.current?.querySelector('.activo')?.scrollIntoView({ inline: 'center', block: 'nearest' }) }, [vista, datos])
+  useEffect(() => { if (!lateral) return undefined; const tecla = (e) => e.key === 'Escape' && setLateral(false); window.addEventListener('keydown', tecla); return () => window.removeEventListener('keydown', tecla) }, [lateral])
 
   const pedir = async (ruta, metodo, cuerpo) => {
     setError('')
@@ -104,13 +106,14 @@ export default function Panel() {
   }
   if (!datos) return <p className="ingreso">{error || 'Cargando…'}</p>
 
-  const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError('') }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
+  const props = { datos, pedir, token, api, setError, ir: (v) => { setVista(v); setError(''); setLateral(false) }, nombre: (datos.yo?.nombre || '').split(' ')[0] }
   const ir = props.ir
   const Vista = { inicio: Inicio, reservas: Reservas, calendario: CalendarioPanel, cobros: Cobros, numeros: Numeros, gastos: Gastos, eventos: Eventos, tarifas: Tarifas, banners: Banners, ajustes: Ajustes, visitas: Visitas, perfil: Perfil, usuarios: Usuarios }[vista]
 
   return (
     <div className="panel">
       <header className="panel-cabeza">
+        <button className="hamburguesa" onClick={() => setLateral(true)} aria-label="Abrir el menú" aria-expanded={lateral}><Menu size={28} /></button>
         <img src={logo} alt="Terranea" />
         <RelojClima />
         <div className="cabeza-acciones">
@@ -129,7 +132,9 @@ export default function Panel() {
           <button className="icono-cabeza" onClick={salir} aria-label="Salir"><LogOut size={24} /><span>SALIR</span></button>
         </div>
       </header>
-      <nav ref={barra} aria-label="Herramientas">
+      {lateral && <div className="velo-menu" onClick={() => setLateral(false)} aria-hidden="true" />}
+      <nav ref={barra} className={lateral ? 'abierto' : ''} aria-label="Herramientas">
+        <div className="menu-titulo"><strong>MENÚ</strong><button onClick={() => setLateral(false)} aria-label="Cerrar el menú"><X size={26} /></button></div>
         {MENU.map(([id, n, Icono, corto]) => <button key={id} className={vista === id ? 'activo' : ''} onClick={() => ir(id)} aria-label={n}><Icono size={24} /><span className="n-largo">{n}</span><span className="n-corto">{corto}</span></button>)}
       </nav>
       <main className={`vista-${vista}`}>

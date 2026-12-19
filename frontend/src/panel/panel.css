@@ -423,3 +423,19 @@ code { overflow-wrap: anywhere; }
 .visitas-lista ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
 .visitas-lista li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; align-items: center; }
 .visitas-lista li i { grid-column: 1 / -1; grid-row: 2; height: 6px; background: var(--hondo, #2a6c73); border-radius: 3px; opacity: .75; }
+
+/* Celular: las herramientas viven en un menú lateral con los nombres completos */
+.hamburguesa, .menu-titulo { display: none; }
+@media (max-width: 899px) {
+  .hamburguesa { display: grid; place-items: center; width: 46px; height: 46px; border: 0; background: none; color: var(--tinta); cursor: pointer; flex: none; }
+  .panel-cabeza { gap: .25rem; }
+  .panel > main { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .velo-menu { position: fixed; inset: 0; z-index: 59; background: rgb(20 30 30 / .5); }
+  .panel > nav { position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; right: auto; width: min(86vw, 22rem); flex-direction: column; align-items: stretch; overflow-y: auto; overflow-x: hidden; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-right: 1px solid #d9dede; box-shadow: 8px 0 30px rgb(0 0 0 / .2); transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility 0s .25s; scroll-snap-type: none; }
+  .panel > nav.abierto { transform: none; visibility: visible; transition: transform .25s ease; }
+  .menu-titulo { display: flex; justify-content: space-between; align-items: center; padding: .6rem .6rem .6rem 1.2rem; border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; background: #fff; z-index: 1; letter-spacing: .1em; }
+  .menu-titulo button { display: grid; place-items: center; width: 46px; height: 46px; border: 0; background: none; cursor: pointer; color: var(--tinta); }
+  .panel > nav button { flex: none; flex-direction: row; justify-content: flex-start; gap: 1rem; min-width: 0; min-height: 3.4rem; padding: .8rem 1.2rem; font-size: 1rem; letter-spacing: .06em; font-weight: 500; scroll-snap-align: none; overflow: visible; text-align: left; }
+  .panel > nav button.activo { background: var(--hondo); color: #fff; box-shadow: none; }
+  .n-largo { display: inline; } .n-corto { display: none; }
+}
