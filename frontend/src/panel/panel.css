@@ -298,8 +298,10 @@ code { overflow-wrap: anywhere; }
 .banners-lista { min-width: 0; }
 .banners-lista h3, .panel .banners-lista h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
 .banners-lista .reservas { margin: 0; }
-.panel .promo-item { display: flex; gap: .6rem; align-items: flex-start; padding: .5rem; }
-.promo-item img { flex: none; width: 76px; height: 50px; object-fit: cover; }
+.panel .promo-item { display: flex; flex-direction: column; gap: .5rem; align-items: stretch; padding: .5rem; }
+.promo-item img { width: 100%; aspect-ratio: 12 / 5; object-fit: cover; display: block; }
+.promo-item > svg { align-self: flex-start; }
+.promo-item strong { overflow-wrap: anywhere; }
 .promo-item strong { font-size: 1rem; }
 .panel .promo-item p { margin: 0; font-size: .82rem; }
 @media (min-width: 900px) {
