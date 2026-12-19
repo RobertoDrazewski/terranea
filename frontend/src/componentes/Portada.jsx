@@ -16,7 +16,8 @@ export default function Portada() {
   const dia = tramos()
   const min = ahoraEnMinutos()
   const [video, setVideo] = useState(0)
-  const poster = typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches ? '/hero/portada-m.webp' : '/hero/portada.webp'
+  const clips = [useRef(null), useRef(null)]
+  const activo = useRef(0)
   const seccion = useRef(null)
   // El video solo se pide si la persona no pidió menos movimiento ni ahorro de datos
   useEffect(() => {
@@ -40,6 +41,19 @@ export default function Portada() {
     window.addEventListener('scroll', pedir, { passive: true })
     return () => { window.removeEventListener('scroll', pedir); cancelAnimationFrame(raf) }
   }, [])
+  // Los dos videos originales, a su velocidad, uno detrás del otro con un fundido
+  const pasar = (i) => (e) => {
+    const v = e.currentTarget
+    if (activo.current !== i || !v.duration) return
+    if (v.currentTime < v.duration - 1.2 && !v.ended) return
+    const otro = clips[1 - i].current
+    if (!otro) return
+    activo.current = 1 - i
+    otro.currentTime = 0
+    otro.play().catch(() => {})
+    otro.classList.add('activo')
+    v.classList.remove('activo')
+  }
   const h = min / 60
   const { pesos, foco } = escenaA(h, dia)
 
@@ -50,12 +64,9 @@ export default function Portada() {
           <img key={e} src={foto(`escena-${e}`)} alt="" decoding="async" fetchPriority={pesos[e] > 0.5 ? 'high' : 'low'} style={{ opacity: pesos[e] || 0 }} />
         ))}
       </div>
-      {video > 0 && (
-        <video className="hero-video" poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-          <source src="/hero/portada-m.mp4" type="video/mp4" media="(max-width: 700px)" />
-          <source src="/hero/portada.mp4" type="video/mp4" />
-        </video>
-      )}
+      {video > 0 && ['olivar', 'uvas'].map((n, i) => (
+        <video key={n} ref={clips[i]} className={`hero-video${i === 0 ? ' activo' : ''}`} src={`/hero/hero-${n}.mp4`} poster={`/hero/hero-${n}.webp`} data-clip={n} autoPlay={i === 0} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} onTimeUpdate={pasar(i)} onEnded={pasar(i, true)} />
+      ))}
       <div className="hero-velo" aria-hidden="true" />
       <div className="portada-texto">
         <h1>{t('portada.titulo')}</h1>
