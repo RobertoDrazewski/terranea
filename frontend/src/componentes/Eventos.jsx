@@ -72,7 +72,7 @@ export function ChefPrivado() {
   return (
     <section id="chef" className="chef">
       <figure className="chef-foto">
-        <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="1598" height="1414" loading="lazy" />
+        <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="864" height="1152" loading="lazy" />
       </figure>
       <div className="chef-texto">
         <div className="duo-titulo"><ChefHat size={34} strokeWidth={1.3} aria-hidden="true" /><h2>{t('chef.titulo')}</h2></div>
