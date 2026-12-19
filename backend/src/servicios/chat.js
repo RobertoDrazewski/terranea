@@ -104,15 +104,25 @@ export async function editarFoto(imagen, pedido) {
   const m = String(imagen).match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/)
   if (!m) throw new Error('La foto no es válida')
   fotos++
-  const form = new FormData()
-  form.set('model', process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1')
-  form.set('prompt', `Edit this photo of a country house with vineyard and olive grove in Mendoza, Argentina. Keep the place, the composition, the lighting and the realism exactly as they are; do not change buildings, plants or the landscape. Only add this, tastefully and realistically: ${String(pedido).slice(0, 400)}. Do not add any text, letters or logos.`)
-  form.set('size', '1536x1024')
-  form.set('n', '1')
-  form.set('image', new Blob([Buffer.from(m[2], 'base64')], { type: m[1] }), `foto.${m[1].split('/')[1]}`)
-  const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${CLAVE}` }, body: form, signal: AbortSignal.timeout(120_000) })
-  const datos = await r.json()
-  if (!r.ok) throw new Error(`OpenAI ${r.status}: ${datos.error?.message}`)
+  const archivo = new Blob([Buffer.from(m[2], 'base64')], { type: m[1] })
+  const prompt = `Edit this photo of a country house with vineyard and olive grove in Mendoza, Argentina. Keep the place, the composition, the lighting and the realism exactly as they are; do not change buildings, plants or the landscape. Only add this, tastefully and realistically: ${String(pedido).slice(0, 400)}. Do not add any text, letters or logos.`
+  // Si un modelo fue dado de baja, se prueba el siguiente sin que Facundo vea el error
+  const modelos = [...new Set([process.env.OPENAI_IMAGE_MODEL, 'gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2'].filter(Boolean))]
+  let datos, ultimo = ''
+  for (const modelo of modelos) {
+    const form = new FormData()
+    form.set('model', modelo)
+    form.set('prompt', prompt)
+    form.set('size', '1536x1024')
+    form.set('n', '1')
+    form.set('image', archivo, `foto.${m[1].split('/')[1]}`)
+    const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${CLAVE}` }, body: form, signal: AbortSignal.timeout(120_000) })
+    const d = await r.json()
+    if (r.ok) { datos = d; break }
+    ultimo = `OpenAI ${r.status}: ${d.error?.message}`
+    if (!(r.status === 400 || r.status === 403 || r.status === 404) || !/model/i.test(d.error?.message || '')) throw new Error(ultimo)
+  }
+  if (!datos) throw new Error(ultimo)
   const b64 = datos.data?.[0]?.b64_json
   if (!b64) throw new Error('La IA no devolvió la foto')
   return `data:image/png;base64,${b64}`
