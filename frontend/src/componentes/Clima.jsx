@@ -48,7 +48,13 @@ export default function Clima() {
   const { t, i18n } = useTranslation()
   const [datos, setDatos] = useState(null)
   const [sel, setSel] = useState(0)
+  const [hora, setHora] = useState('')
   useEffect(() => { api('/clima').then(setDatos).catch(() => {}) }, [])
+  // Hora de Mendoza, siempre a la vista junto al clima de ahora
+  useEffect(() => {
+    const poner = () => setHora(new Date().toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Mendoza', hour: '2-digit', minute: '2-digit', hour12: false }))
+    poner(); const id = setInterval(poner, 20_000); return () => clearInterval(id)
+  }, [])
   if (!datos?.dias?.length) return null
   const d = datos.dias[sel]
   const hoy = sel === 0
@@ -67,7 +73,7 @@ export default function Clima() {
           <IconoClima cond={cond} noche={noche} size={84} className="clima-icono" />
           <p className="clima-temp">{hoy ? datos.ahora.temp : Math.round(d.max)}°</p>
           <div className="clima-detalle">
-            <p className="clima-lugar">{hoy ? t('clima.ahora') : fecha(d.dia, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+            <p className="clima-lugar">{hoy ? `${t('clima.ahora')} · ${hora}` : fecha(d.dia, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
             <strong>{t(`clima.${nombreCond(cond)}`)}</strong>
             <p><span>{Math.round(d.min)}° / {Math.round(d.max)}°</span><span><Wind size={16} aria-hidden="true" />{t('clima.viento')} {hoy ? datos.ahora.viento : d.viento} km/h</span><span><Droplets size={16} aria-hidden="true" />{t('clima.lluvia')} {d.lluvia} mm</span></p>
           </div>

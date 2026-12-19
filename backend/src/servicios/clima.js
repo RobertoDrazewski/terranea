@@ -39,20 +39,32 @@ async function consultar() {
     const dist = Math.abs(horaLocal(p.time) - 14)
     if (simbolo && dist < d.distancia) { d.simbolo = simbolo; d.distancia = dist }
   }
-  const primero = serie[0]
+  // Lo más cercano a este momento; si la hora que llueve en el modelo es poca, no se afirma lluvia
+  const ahoraMs = Date.now()
+  const primero = serie.reduce((a, b) => (Math.abs(Date.parse(b.time) - ahoraMs) < Math.abs(Date.parse(a.time) - ahoraMs) ? b : a), serie[0])
   const x = primero.data.instant.details
   const simboloAhora = primero.data.next_1_hours?.summary.symbol_code || primero.data.next_6_hours?.summary.symbol_code
+  const mmAhora = primero.data.next_1_hours?.details.precipitation_amount ?? 0
+  const nubes = x.cloud_area_fraction ?? 50
   const h = horaLocal(primero.time)
+  let condAhora = condicion(simboloAhora)
+  if (condAhora === 'tormenta' || condAhora === 'nieve' || condAhora === 'lluvia') {
+    if (mmAhora < 0.5) condAhora = nubes < 15 ? 'sol' : nubes < 50 ? 'parcial' : 'nublado'
+  } else if (condAhora !== 'niebla') {
+    condAhora = nubes < 15 ? 'sol' : nubes < 50 ? 'parcial' : 'nublado'
+  }
   const lista = Object.values(dias).slice(0, 7).map(({ dia, min, max, lluvia, viento, simbolo }) => {
     let cond = condicion(simbolo)
     if (lluvia >= 2 && cond !== 'tormenta' && cond !== 'nieve') cond = 'lluvia'
+    // Con muy poca agua prevista el día es nublado, no lluvioso
+    else if ((cond === 'lluvia' || cond === 'tormenta') && lluvia < 1.5) cond = 'nublado'
     return { dia, min, max, lluvia, viento, cond }
   })
   const datos = {
-    ahora: { temp: Math.round(x.air_temperature), viento: Math.round(x.wind_speed * 3.6), cond: condicion(simboloAhora), noche: /_night$/.test(simboloAhora || '') || h >= 21 || h < 6 },
+    ahora: { temp: Math.round(x.air_temperature), viento: Math.round(x.wind_speed * 3.6), cond: condAhora, noche: /_night$/.test(simboloAhora || '') || h >= 21 || h < 6 },
     dias: lista,
   }
-  cache = { hasta: Date.now() + 3_600_000, datos }
+  cache = { hasta: Date.now() + 900_000, datos }
   return datos
 }
 
