@@ -102,31 +102,9 @@ function Eventos() {
   )
 }
 
-function Chef() {
-  const { t } = useTranslation()
-  return (
-    <article id="chef-privado" className="exp-slide">
-      <figure className="exp-foto">
-        <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="1598" height="1414" loading="lazy" />
-        <span className="placa-chef"><img src="/logo-private-chef.svg" alt="Private Chef Mendoza" width="120" height="120" loading="lazy" /></span>
-      </figure>
-      <div className="exp-cuerpo">
-        <div className="duo-titulo"><ChefHat size={30} strokeWidth={1.3} aria-hidden="true" /><h2>{t('chef.titulo')}</h2></div>
-        <p>{t('chef.texto')}</p>
-        <p>{t('chef.disponibilidad')}</p>
-        <p>{t('chef.capacidad', { n: 7 })}</p>
-        <div className="acciones">
-          <a className="boton claro" href={CHEF} target="_blank" rel="noreferrer"><ExternalLink size={18} />{t('chef.web')}</a>
-          <a className="boton claro" href={CHEF_IG} target="_blank" rel="noreferrer"><Camera size={18} />{t('chef.ig')}</a>
-        </div>
-      </div>
-    </article>
-  )
-}
+const PESTAÑAS = [[Sunset, 'sunsets', 'nav.sunsets'], [Wine, 'eventos', 'nav.eventos']]
 
-const PESTAÑAS = [[Sunset, 'sunsets', 'nav.sunsets'], [Wine, 'eventos', 'nav.eventos'], [ChefHat, 'chef', 'chef.titulo']]
-
-// Sunsets, eventos y chef privado en un solo bloque que se desliza hacia los costados
+// Sunsets y eventos en un solo bloque que se desliza hacia los costados
 export default function Experiencias() {
   const { t } = useTranslation()
   const pista = useRef(null)
@@ -171,7 +149,6 @@ export default function Experiencias() {
         <div className="exp-pista" ref={pista} onScroll={alScrollear} data-activa={i}>
           <Sunsets />
           <Eventos />
-          <Chef />
         </div>
         <button className="promos-flecha izq" onClick={() => ir(i - 1)} aria-label="‹"><ChevronLeft size={26} /></button>
         <button className="promos-flecha der" onClick={() => ir(i + 1)} aria-label="›"><ChevronRight size={26} /></button>

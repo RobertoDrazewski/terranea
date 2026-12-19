@@ -8,6 +8,7 @@ import Contacto from './componentes/Contacto'
 import { idiomas, rutaDe } from './i18n'
 import Promos from './componentes/Promos'
 import Experiencias from './componentes/Experiencias'
+import { ChefPrivado } from './componentes/Eventos'
 import Capitulo from './componentes/Capitulo'
 import { foto, logo } from './fotos'
 import Reserva, { WHATSAPP } from './componentes/Reserva'
@@ -189,6 +190,8 @@ export default function App() {
             ))}
           </Carrusel>
         </section>
+
+        <ChefPrivado />
 
         <Capitulo id="finca" fino={t('cap.finca.a')} fuerte={t('cap.finca.b')} linea={t('cap.finca.linea')} imagen="v-laguna-nubes" lado={1} />
 

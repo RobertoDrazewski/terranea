@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Users, Info, ShieldCheck, Leaf, Wine, Send, Camera, ExternalLink } from 'lucide-react'
+import { Users, Info, ShieldCheck, Leaf, Wine, Send, Camera, ExternalLink, ChefHat } from 'lucide-react'
 import { api } from '../api'
 import { foto } from '../fotos'
 
@@ -75,13 +75,13 @@ export function ChefPrivado() {
         <img src={foto('w-chef-retrato')} alt={t('chef.titulo')} width="1598" height="1414" loading="lazy" />
       </figure>
       <div className="chef-texto">
-        <h2>{t('chef.titulo')}</h2>
+        <div className="duo-titulo"><ChefHat size={34} strokeWidth={1.3} aria-hidden="true" /><h2>{t('chef.titulo')}</h2></div>
         <p>{t('chef.texto')}</p>
         <p>{t('chef.disponibilidad')}</p>
         <p>{t('chef.capacidad', { n: 7 })}</p>
         <div className="acciones">
-          <a className="boton" href={CHEF} target="_blank" rel="noreferrer"><ExternalLink size={18} />{t('chef.web')}</a>
-          <a className="boton borde" href={CHEF_IG} target="_blank" rel="noreferrer"><Camera size={18} />{t('chef.ig')}</a>
+          <a className="boton claro" href={CHEF} target="_blank" rel="noreferrer"><ExternalLink size={18} />{t('chef.web')}</a>
+          <a className="boton claro" href={CHEF_IG} target="_blank" rel="noreferrer"><Camera size={18} />{t('chef.ig')}</a>
         </div>
       </div>
       <div className="placa"><img src="/logo-private-chef.svg" alt="Private Chef Mendoza" width="240" height="240" loading="lazy" /></div>

@@ -1001,3 +1001,15 @@ main { overflow-x: clip; }
 
 /* Dos líneas siempre en celular */
 .capitulo { font-size: clamp(2.2rem, 11.4vw, 8.5rem); }
+
+/* Chef privado: bloque propio debajo de "Dese sus gustos" */
+section#chef.chef { max-width: none; margin: 0; border-top: 0; background: var(--hondo) !important; background-image: none !important; color: #fff; padding: clamp(3rem, 8vw, 6rem) 1.25rem; justify-items: center; }
+section#chef.chef > * { width: 100%; max-width: 78rem; }
+section#chef.chef .duo-titulo svg { color: #ffb04d; }
+section#chef .chef-texto h2 { color: #fff; font: 700 clamp(1.8rem, 6vw, 2.8rem)/1 var(--texto); letter-spacing: -.02em; }
+section#chef.chef p { color: rgb(255 255 255 / .88); }
+section#chef .chef-foto { box-shadow: 0 1.6rem 2.6rem -1.2rem rgb(0 0 0 / .6); }
+section#chef.chef .placa { justify-self: center; width: auto; }
+section#chef.chef .placa img { background: #fff; border-radius: 50%; padding: .5rem; box-shadow: 0 6px 24px rgb(0 0 0 / .4); width: min(9.5rem, 40vw); filter: none; }
+@media (min-width: 1000px) { section#chef.chef { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr) auto; } section#chef.chef > * { max-width: none; } section#chef.chef .placa img { width: 11rem; } }
+section#chef.chef::before { content: none !important; background: none !important; }
