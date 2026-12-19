@@ -29,7 +29,7 @@
     },
     "casa": {
       "nombre": "La maison",
-      "texto": "Plus de 80 ans d'histoire, restaurée à la main. 135 m² parmi les lavandes."
+      "texto": "Une histoire depuis 1940, restaurée à la main. 135 m² parmi les lavandes."
     },
     "estar": {
       "nombre": "Le salon",
@@ -313,7 +313,7 @@
   },
   "intro": {
     "titulo": "Une maison de campagne chargée d'histoire",
-    "p1": "Une maison de campagne de plus de 80 ans, restaurée à la main, entre vignes, oliviers et lagune. Pensée pour les seniors, les familles avec enfants adultes, les couples et les groupes d'amis."
+    "p1": "Une maison de campagne de 1940, restaurée à la main, entre vignes, oliviers et lagune. Pensée pour les seniors, les familles avec enfants adultes, les couples et les groupes d'amis."
   },
   "listaDesc": {
     "bodegas": "Maipú est l'une des régions viticoles traditionnelles de Mendoza, avec des caves à quelques minutes.",
@@ -344,7 +344,7 @@
     },
     "casa": {
       "nombre": "Une maison sauvée",
-      "texto": "Une bâtisse de plus de 80 ans, restaurée plutôt que démolie."
+      "texto": "Une bâtisse de 1940, restaurée plutôt que démolie."
     }
   },
   "chat": {

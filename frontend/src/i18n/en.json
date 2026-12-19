@@ -29,7 +29,7 @@
     },
     "casa": {
       "nombre": "The house",
-      "texto": "Over 80 years of history, restored by hand. 135 m² among lavender."
+      "texto": "History since 1940, restored by hand. 135 m² among lavender."
     },
     "estar": {
       "nombre": "Living room",
@@ -313,7 +313,7 @@
   },
   "intro": {
     "titulo": "A country house with history",
-    "p1": "A country house over 80 years old, restored by hand, among vineyards, olive trees and a lagoon. Made for older adults, families with grown children, couples and groups of friends."
+    "p1": "A country house from 1940, restored by hand, among vineyards, olive trees and a lagoon. Made for older adults, families with grown children, couples and groups of friends."
   },
   "listaDesc": {
     "bodegas": "Maipú is one of Mendoza's traditional wine areas, with wineries a few minutes away.",
@@ -344,7 +344,7 @@
     },
     "casa": {
       "nombre": "A house brought back",
-      "texto": "A building over 80 years old, restored instead of torn down."
+      "texto": "A building from 1940, restored instead of torn down."
     }
   },
   "chat": {

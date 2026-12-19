@@ -29,7 +29,7 @@
     },
     "casa": {
       "nombre": "Dom",
-      "texto": "Ponad 80 lat historii, odnowiony własnymi rękami. 135 m² wśród lawendy."
+      "texto": "Historia od 1940 roku, odnowiony własnymi rękami. 135 m² wśród lawendy."
     },
     "estar": {
       "nombre": "Salon",
@@ -302,7 +302,7 @@
   },
   "intro": {
     "titulo": "Wiejski dom z historią",
-    "p1": "Wiejski dom liczący ponad 80 lat, odnowiony własnoręcznie, wśród winnic, drzew oliwnych i laguny. Dla starszych osób, rodzin z dorosłymi dziećmi, par i grup przyjaciół."
+    "p1": "Wiejski dom z 1940 roku, odnowiony własnoręcznie, wśród winnic, drzew oliwnych i laguny. Dla starszych osób, rodzin z dorosłymi dziećmi, par i grup przyjaciół."
   },
   "listaDesc": {
     "bodegas": "Maipú to jeden z tradycyjnych regionów winiarskich Mendozy, z winiarniami o kilka minut drogi.",
@@ -333,7 +333,7 @@
     },
     "casa": {
       "nombre": "Ocalony dom",
-      "texto": "Ponad 80-letni budynek, odnowiony zamiast zburzony."
+      "texto": "Budynek z 1940 roku, odnowiony zamiast zburzony."
     }
   },
   "chat": {

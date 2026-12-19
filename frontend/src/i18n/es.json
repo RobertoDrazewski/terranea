@@ -29,7 +29,7 @@
     },
     "casa": {
       "nombre": "La casa",
-      "texto": "Más de 80 años de historia, reciclada a mano. 135 m² entre lavandas."
+      "texto": "Historia desde 1940, reciclada a mano. 135 m² entre lavandas."
     },
     "estar": {
       "nombre": "La sala",
@@ -313,7 +313,7 @@
   },
   "intro": {
     "titulo": "Una casa rural con historia",
-    "p1": "Una casa de campo de más de 80 años, reciclada a mano, entre viñedos, olivos y una laguna. Pensada para adultos mayores, familias con hijos adultos, parejas y grupos de amigos."
+    "p1": "Una casa de campo de 1940, reciclada a mano, entre viñedos, olivos y una laguna. Pensada para adultos mayores, familias con hijos adultos, parejas y grupos de amigos."
   },
   "listaDesc": {
     "bodegas": "Maipú es una de las zonas vitivinícolas tradicionales de Mendoza, con bodegas a pocos minutos.",
@@ -344,7 +344,7 @@
     },
     "casa": {
       "nombre": "Casa recuperada",
-      "texto": "Una construcción de más de 80 años que volvió a la vida en lugar de demolerse."
+      "texto": "Una construcción de 1940 que volvió a la vida en lugar de demolerse."
     }
   },
   "chat": {

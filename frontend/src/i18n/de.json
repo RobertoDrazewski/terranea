@@ -29,7 +29,7 @@
     },
     "casa": {
       "nombre": "Das Haus",
-      "texto": "Über 80 Jahre Geschichte, von Hand restauriert. 135 m² zwischen Lavendel."
+      "texto": "Geschichte seit 1940, von Hand restauriert. 135 m² zwischen Lavendel."
     },
     "estar": {
       "nombre": "Das Wohnzimmer",
@@ -313,7 +313,7 @@
   },
   "intro": {
     "titulo": "Ein Landhaus mit Geschichte",
-    "p1": "Ein über 80 Jahre altes Landhaus, von Hand restauriert, zwischen Weinbergen, Olivenbäumen und einer Lagune. Gedacht für ältere Erwachsene, Familien mit erwachsenen Kindern, Paare und Freundesgruppen."
+    "p1": "Ein Landhaus von 1940, von Hand restauriert, zwischen Weinbergen, Olivenbäumen und einer Lagune. Gedacht für ältere Erwachsene, Familien mit erwachsenen Kindern, Paare und Freundesgruppen."
   },
   "listaDesc": {
     "bodegas": "Maipú ist eine der traditionellen Weinregionen Mendozas, mit Weingütern nur wenige Minuten entfernt.",
@@ -344,7 +344,7 @@
     },
     "casa": {
       "nombre": "Gerettetes Haus",
-      "texto": "Ein über 80 Jahre alter Bau, restauriert statt abgerissen."
+      "texto": "Ein Bau von 1940, restauriert statt abgerissen."
     }
   },
   "chat": {
