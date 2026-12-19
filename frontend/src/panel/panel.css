@@ -439,3 +439,11 @@ code { overflow-wrap: anywhere; }
   .panel > nav button.activo { background: var(--hondo); color: #fff; box-shadow: none; }
   .n-largo { display: inline; } .n-corto { display: none; }
 }
+
+/* La foto de perfil siempre es un círculo: ninguna regla general de imágenes ni de tarjetas la deforma */
+.panel img.avatar { position: static; inset: auto; max-width: none; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; margin: 0; flex: none; }
+.panel .panel-cabeza img.avatar { height: 44px; width: 44px; }
+.panel .perfil-foto img.avatar { height: 96px; width: 96px; }
+.perfil-foto { flex-wrap: nowrap; }
+.perfil-foto .acciones-reserva { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.perfil-foto .boton { white-space: nowrap; padding-inline: 1rem; }
