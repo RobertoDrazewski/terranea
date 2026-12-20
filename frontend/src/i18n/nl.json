@@ -493,5 +493,26 @@
     "aviso": "Vooraf melden vereist",
     "cta": "Kok boeken",
     "consultar": "Vraag naar de kok"
+  },
+  "evento": {
+    "sunset": "Sunset bij Terranea",
+    "chef": "Diner met de chef",
+    "reservar": "Plaats reserveren",
+    "libres": "Nog {{n}} plaatsen vrij",
+    "completo": "Volgeboekt",
+    "porPersona": "USD {{n}} per persoon",
+    "pagoEnEvento": "Betaling vindt plaats tijdens het evenement.",
+    "nombre": "Volledige naam",
+    "email": "E-mail",
+    "telefono": "Telefoon",
+    "personas": "Aantal personen",
+    "enviar": "Reservering bevestigen",
+    "ok": "Uw plaats is gereserveerd. Wij verwachten u op {{fecha}}.",
+    "errCompleto": "Er zijn niet zoveel plaatsen meer vrij.",
+    "errRepetida": "Er is al een reservering met dit e-mailadres voor dit evenement.",
+    "errDatos": "Controleer de ingevulde gegevens.",
+    "errGeneral": "De reservering kon niet worden opgeslagen. Probeer het opnieuw.",
+    "cerrar": "Sluiten",
+    "desde": "om"
   }
 }

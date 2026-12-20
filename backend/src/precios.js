@@ -37,3 +37,7 @@ export const hayCruce = (entrada, salida, excepto = 0) =>
 
 export const ocupadas = () =>
   q.todos(`SELECT entrada, salida FROM reservas WHERE ${OCUPA} AND salida >= ? ORDER BY entrada`, hoy())
+
+// Los huéspedes de la casa tienen prioridad: un evento no se programa ni se publica en un día con alguien alojado esa noche
+export const estadiaEnDia = (f) =>
+  q.uno(`SELECT nombre, entrada, salida FROM reservas WHERE ${OCUPA} AND entrada <= ? AND salida > ? ORDER BY entrada LIMIT 1`, f, f)

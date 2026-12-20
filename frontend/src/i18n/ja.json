@@ -482,5 +482,26 @@
     "aviso": "事前のご連絡が必要です",
     "cta": "シェフを予約する",
     "consultar": "シェフについて問い合わせる"
+  },
+  "evento": {
+    "sunset": "テラネアのサンセット",
+    "chef": "シェフとのディナー",
+    "reservar": "席を予約する",
+    "libres": "残り{{n}}席",
+    "completo": "満席",
+    "porPersona": "お一人様 USD {{n}}",
+    "pagoEnEvento": "お支払いは当日、会場でお願いします。",
+    "nombre": "お名前",
+    "email": "メールアドレス",
+    "telefono": "電話番号",
+    "personas": "人数",
+    "enviar": "予約を確定する",
+    "ok": "席をご予約しました。{{fecha}}にお待ちしております。",
+    "errCompleto": "空席が足りません。",
+    "errRepetida": "このメールアドレスでは、このイベントの予約がすでにあります。",
+    "errDatos": "入力内容をご確認ください。",
+    "errGeneral": "予約を登録できませんでした。もう一度お試しください。",
+    "cerrar": "閉じる",
+    "desde": "開始"
   }
 }

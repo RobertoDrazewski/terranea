@@ -16,6 +16,7 @@ import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
 import * as payoneer from '../servicios/payoneer.js'
 import * as mercadopago from '../servicios/mercadopago.js'
+import { motivoNoDisponible, disponibilidadMes, lugaresLibres, resolverConflictos } from '../servicios/eventos.js'
 import { enviarAlChef, estadoAliados, leerEstado, sincronizarDJ } from '../servicios/aliados.js'
 
 export const admin = Router()
@@ -41,7 +42,9 @@ admin.get('/datos', (req, res) => {
     requisitos: q.todos('SELECT * FROM requisitos ORDER BY id'),
     calendarios: q.todos('SELECT * FROM calendarios'),
     sunsets: q.todos('SELECT * FROM sunsets ORDER BY fecha'),
-    eventos: q.todos("SELECT * FROM eventos WHERE fecha >= date('now','-62 days') ORDER BY fecha, hora"),
+    eventos: q.todos("SELECT * FROM eventos WHERE fecha >= date('now','-62 days') ORDER BY fecha, hora").map((e) => ({ ...e, libres: e.publico ? lugaresLibres(e) : null })),
+    inscripciones: q.todos('SELECT * FROM inscripciones ORDER BY id DESC'),
+    proveedores: q.todos('SELECT * FROM proveedores ORDER BY nombre COLLATE NOCASE'),
     usuarios: q.todos("SELECT id, email, nombre, rol, foto FROM usuarios WHERE rol IN ('propietario', 'admin') OR ? = 'puma'", req.usuario.rol),
     yo: q.uno('SELECT id, email, nombre, rol, foto FROM usuarios WHERE id = ?', req.usuario.id),
     rol: req.usuario.rol,
@@ -71,6 +74,16 @@ admin.get('/cotizar', (req, res) => {
 
 const ESTADOS = ['pendiente', 'señada', 'confirmada', 'cancelada']
 const MEDIOS = ['mercadopago', 'transferencia_usd', 'payoneer', 'posnet', 'efectivo', 'otro']
+// Deja el número listo para wa.me: solo dígitos, con 54 y 9 delante (celulares de Argentina)
+const soloWhatsapp = (v) => {
+  let n = String(v || '').replace(/\D/g, '').replace(/^00/, '')
+  if (!n) return ''
+  if (n.startsWith('0')) n = n.slice(1)
+  n = n.replace(/^(\d{2,4})15(\d{6,8})$/, '$1$2')
+  if (n.length === 10) n = `549${n}`
+  else if (n.startsWith('54') && !n.startsWith('549') && n.length === 12) n = `549${n.slice(2)}`
+  return n.slice(0, 15)
+}
 const ahora = () => new Date().toISOString().replace('T', ' ').slice(0, 19)
 
 admin.post('/reservas', (req, res) => {
@@ -81,6 +94,7 @@ admin.post('/reservas', (req, res) => {
   q.correr(`INSERT INTO reservas (codigo, nombre, email, telefono, entrada, salida, huespedes, total_usd, sena_usd, cotizacion, estado, origen, canal)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmada', 'manual', 'manual')`,
     codigo(), b.nombre || 'Bloqueo', b.email || '', b.telefono || '', b.entrada, b.salida, Number(b.huespedes) || 0, c.total, c.sena, c.cotizacion)
+  resolverConflictos()
   res.json({ ok: true })
 })
 
@@ -236,14 +250,15 @@ const TABLAS = {
   requisitos: ['texto_es', 'texto_en'],
   calendarios: ['nombre', 'url'],
   sunsets: ['fecha', 'menu', 'maridaje', 'publicado'],
-  eventos: ['fecha', 'hora', 'tipo', 'personas', 'titulo', 'notas', 'dj', 'lugar', 'hora_fin'],
+  eventos: ['fecha', 'hora', 'tipo', 'personas', 'titulo', 'notas', 'dj', 'lugar', 'hora_fin', 'publico', 'cupos', 'precio_usd', 'creado_por'],
+  proveedores: ['nombre', 'rubro', 'contacto', 'whatsapp', 'telefono', 'email', 'notas', 'creado_por'],
   zonas: ['tipo', 'nombre', 'puntos'],
   presupuestos: ['nombre', 'email', 'telefono', 'items', 'total_usd', 'notas', 'valido_hasta'],
 }
 const valor = (v) => (v === undefined ? null : typeof v === 'object' && v !== null ? JSON.stringify(v) : typeof v === 'boolean' ? Number(v) : v)
 
 for (const [tabla, campos] of Object.entries(TABLAS)) {
-  admin.post(`/${tabla}`, (req, res) => {
+  admin.post(`/${tabla}`, async (req, res) => {
     if (tabla === 'calendarios' && !String(req.body.url).startsWith('https://')) return mal(res, 'El enlace iCal tiene que empezar con https://')
     if (tabla === 'sunsets' && !esFecha(req.body.fecha)) return mal(res, 'Elegí una fecha.')
     if (tabla === 'eventos') {
@@ -258,6 +273,23 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
       b.dj = b.dj === true || b.dj === 'on' || b.dj === 1 || b.dj === '1' ? 1 : 0
       b.lugar = String(b.lugar || '').trim().slice(0, 160)
       b.hora_fin = /^([01]\d|2[0-3]):[0-5]\d$/.test(b.hora_fin || '') ? b.hora_fin : ''
+      if (b.fecha < hoy()) return mal(res, 'Esa fecha ya pasó.')
+      const motivo = await motivoNoDisponible(b.fecha, b.tipo)
+      if (motivo) return mal(res, motivo)
+      b.publico = b.publico === true || b.publico === 'on' || b.publico === 1 || b.publico === '1' ? 1 : 0
+      b.cupos = b.publico ? Number(b.cupos) || b.personas : 0
+      if (b.publico && !(Number.isInteger(b.cupos) && b.cupos >= 1 && b.cupos <= 500)) return mal(res, 'Indicá cuántos lugares se pueden reservar.')
+      b.precio_usd = Math.max(0, Math.min(10000, Number(b.precio_usd) || 0))
+      b.creado_por = req.usuario.email
+    }
+    if (tabla === 'proveedores') {
+      const b = req.body
+      b.nombre = String(b.nombre || '').trim().slice(0, 120)
+      if (!b.nombre) return mal(res, 'Escribí el nombre del proveedor.')
+      for (const c of ['rubro', 'contacto', 'telefono', 'email']) b[c] = String(b[c] || '').trim().slice(0, 120)
+      b.notas = String(b.notas || '').trim().slice(0, 1000)
+      b.whatsapp = soloWhatsapp(b.whatsapp)
+      b.creado_por = req.usuario.email
     }
     if (tabla === 'promos') {
       const b = req.body
@@ -287,6 +319,20 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
     res.json({ ok: true })
   })
 }
+admin.get('/eventos/disponibilidad', async (req, res) => {
+  const mes = String(req.query.mes || '')
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) return mal(res, 'Mes no válido.')
+  res.json(await disponibilidadMes(mes))
+})
+admin.put('/proveedores/:id', (req, res) => {
+  const b = req.body
+  const nombre = String(b.nombre || '').trim().slice(0, 120)
+  if (!nombre) return mal(res, 'Escribí el nombre del proveedor.')
+  const t = (v, n = 120) => String(v || '').trim().slice(0, n)
+  q.correr('UPDATE proveedores SET nombre = ?, rubro = ?, contacto = ?, whatsapp = ?, telefono = ?, email = ?, notas = ? WHERE id = ?', nombre, t(b.rubro), t(b.contacto), soloWhatsapp(b.whatsapp), t(b.telefono), t(b.email), t(b.notas, 1000), Number(req.params.id))
+  res.json({ ok: true })
+})
+admin.delete('/inscripciones/:id', (req, res) => { q.correr('DELETE FROM inscripciones WHERE id = ?', Number(req.params.id)); res.json({ ok: true }) })
 admin.get('/aliados', (_req, res) => res.json({ ...estadoAliados(), chef: { ...estadoAliados().chef, ultimo: leerEstado('chef_sync') } }))
 admin.post('/aliados/chef/enviar', async (_req, res) => res.json(await enviarAlChef()))
 admin.post('/eventos/:id/dj', async (req, res) => {

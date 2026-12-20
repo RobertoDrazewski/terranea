@@ -7,6 +7,7 @@ import { sincronizar } from './servicios/ical.js'
 import { actualizarDolar } from './servicios/dolar.js'
 import { q } from './db.js'
 import { avisar } from './servicios/correo.js'
+import { resolverConflictos } from './servicios/eventos.js'
 import { enviarAlChef, programarEnvioChef, reintentarDJ } from './servicios/aliados.js'
 
 const app = express()
@@ -54,3 +55,7 @@ setInterval(() => {
     avisar(`Venció el plazo de pago ${r.codigo}`, `${r.nombre} (Booking n° ${r.ref_externa}) no pagó la seña. Entrá al panel para cancelarla o escribirle.`)
   }
 }, 60_000).unref()
+
+// Los huéspedes tienen prioridad: si una reserva cae sobre un evento, el evento se oculta y se avisa
+setInterval(resolverConflictos, 60_000).unref()
+resolverConflictos()

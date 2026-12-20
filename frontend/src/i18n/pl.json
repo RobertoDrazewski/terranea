@@ -482,5 +482,26 @@
     "aviso": "Wymagane wcześniejsze zgłoszenie",
     "cta": "Zarezerwuj szefa kuchni",
     "consultar": "Zapytaj o szefa kuchni"
+  },
+  "evento": {
+    "sunset": "Sunset w Terranea",
+    "chef": "Kolacja z szefem kuchni",
+    "reservar": "Zarezerwuj miejsce",
+    "libres": "Zostało {{n}} miejsc",
+    "completo": "Brak miejsc",
+    "porPersona": "USD {{n}} za osobę",
+    "pagoEnEvento": "Płatność odbywa się na miejscu, podczas wydarzenia.",
+    "nombre": "Imię i nazwisko",
+    "email": "E-mail",
+    "telefono": "Telefon",
+    "personas": "Liczba osób",
+    "enviar": "Potwierdź rezerwację",
+    "ok": "Miejsce zostało zarezerwowane. Zapraszamy {{fecha}}.",
+    "errCompleto": "Nie ma już tylu wolnych miejsc.",
+    "errRepetida": "Na to wydarzenie istnieje już rezerwacja z tym adresem e-mail.",
+    "errDatos": "Prosimy sprawdzić wprowadzone dane.",
+    "errGeneral": "Nie udało się zapisać rezerwacji. Prosimy spróbować ponownie.",
+    "cerrar": "Zamknij",
+    "desde": "o"
   }
 }

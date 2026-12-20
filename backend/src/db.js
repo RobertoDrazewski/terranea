@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS promos (id INTEGER PRIMARY KEY, titulo TEXT, texto TE
 CREATE TABLE IF NOT EXISTS requisitos (id INTEGER PRIMARY KEY, texto_es TEXT, texto_en TEXT);
 CREATE TABLE IF NOT EXISTS calendarios (id INTEGER PRIMARY KEY, nombre TEXT, url TEXT, ultima_sync TEXT, error TEXT);
 CREATE TABLE IF NOT EXISTS eventos (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL, hora TEXT, tipo TEXT NOT NULL, personas INTEGER DEFAULT 0, titulo TEXT, notas TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS inscripciones (id INTEGER PRIMARY KEY, evento_id INTEGER NOT NULL, nombre TEXT, email TEXT, telefono TEXT, personas INTEGER NOT NULL, idioma TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS proveedores (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, rubro TEXT, contacto TEXT, telefono TEXT, email TEXT, notas TEXT, creado_por TEXT, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS suscripciones (id INTEGER PRIMARY KEY, endpoint TEXT UNIQUE NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, usuario_id INTEGER, creado_en TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS metricas (id INTEGER PRIMARY KEY, dia TEXT NOT NULL, evento TEXT NOT NULL, lugar TEXT, visitante TEXT, idioma TEXT, origen TEXT, equipo TEXT, creado TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS metricas_dia ON metricas (dia, evento);
@@ -51,10 +53,11 @@ function columna(tabla, nombre, definicion) {
 
 function migrar() {
   columna('usuarios', 'foto', 'TEXT')
+  columna('proveedores', 'whatsapp', 'TEXT')
   for (const n of ['imagen', 'titulo_en', 'texto_en', 'textos']) columna('promos', n, 'TEXT')
   for (const [n, d] of [['canal', 'TEXT'], ['provincia', 'TEXT'], ['medio_pago', 'TEXT'], ['cancelada_por', 'TEXT'],
     ['ref_externa', 'TEXT'], ['vence_en', 'TEXT'], ['vencida_avisada', 'INTEGER DEFAULT 0'], ['devuelto_usd', 'REAL DEFAULT 0']]) columna('reservas', n, d)
-  for (const [n, d] of [['dj', 'INTEGER DEFAULT 0'], ['lugar', 'TEXT'], ['hora_fin', 'TEXT'], ['dj_estado', 'TEXT']]) columna('eventos', n, d)
+  for (const [n, d] of [['dj', 'INTEGER DEFAULT 0'], ['lugar', 'TEXT'], ['hora_fin', 'TEXT'], ['dj_estado', 'TEXT'], ['publico', 'INTEGER DEFAULT 0'], ['cupos', 'INTEGER DEFAULT 0'], ['precio_usd', 'REAL DEFAULT 0'], ['conflicto', 'INTEGER DEFAULT 0'], ['creado_por', 'TEXT']]) columna('eventos', n, d)
   for (const [n, d] of [['monto_usd', 'REAL DEFAULT 0'], ['cotizacion', 'REAL DEFAULT 0'], ['medio', 'TEXT'], ['moneda', 'TEXT']]) columna('pagos', n, d)
 
   q.correr("UPDATE reservas SET canal = 'web' WHERE canal IS NULL AND origen = 'web'")
@@ -117,3 +120,25 @@ function sembrar() {
   }
 }
 sembrar()
+
+// Proveedores de eventos y sunsets de la zona de Maipú: se cargan una sola vez; después se editan o se borran desde el panel
+function sembrarProveedores() {
+  if (q.uno("SELECT 1 FROM claves WHERE nombre = 'proveedores_sembrados'")) return
+  const L = [
+    ['E.V.J. Group', 'Baños químicos', 'Antártida Argentina 351, Maipú', '5492616730022', '', 'Baños químicos portátiles y módulos VIP para eventos, con desagote en el Gran Mendoza. Datos tomados de su sitio web evjgroup.com.'],
+    ['Saniservi', 'Baños químicos', 'Bruno Morón 3433, Coquimbito, Maipú', '5492615687881', '', 'Alquiler de baños químicos para eventos, con servicio de limpieza y mantenimiento. Datos tomados de saniservi.com.'],
+    ["Sanit's Cuyo", 'Baños químicos', 'Las Heras y Guaymallén (reparto en el Gran Mendoza)', '5492616796997', '', 'Baños químicos para eventos, con entrega y retiro. Datos tomados de sanitscuyo.com.'],
+    ['Makyguchi Sillas Tiffany', 'Mesas y sillas', 'Maipú', '5492613052376', '', 'Alquiler de sillas Tiffany, mobiliario y ambientación. Contacto tomado de su página de Facebook.'],
+    ['Banquetes Adamo', 'Mesas y sillas · Equipo de cocina', 'Ozamis 1659, General Gutiérrez, Maipú', '5492616438988', '(0261) 497-2505', 'Alquiler de mesas, sillas, living, vajilla, hornos y calefactores; logística para eventos. Segundo celular 261 691-2255.'],
+    ['Gye Banquetes y Living Gabriel', 'Mesas y sillas · Equipo de cocina', 'Usandivaras 833, Maipú', '5492615432933', '(0261) 481-1022', 'Mesas redondas y tablones, sillas, cubresillas, vajilla, hornos y freezers; servicio de banquete hasta 300 personas. Otro celular 261 659-7207.'],
+    ['Staff Catering & Servicios', 'Equipo de cocina · Vajilla', 'Loria Oeste 165, Godoy Cruz', '', '(0261) 439-8042', 'Vajilla y equipamiento para fiestas, catering, sonido e iluminación. Teléfono fijo: confirmar por llamada si atienden WhatsApp.'],
+    ['El Marquez Eventos', 'Mozos y ayudantes de cocina', 'Adolfo Calle 1910, Guaymallén', '5492615998187', '', 'Catering propio con equipo de cocina y mozos. Contacto tomado de su sitio web elmarquezeventos.com.ar.'],
+    ['La Lucía Catering', 'Mozos y ayudantes de cocina', 'Av. Sarmiento 658, Ciudad de Mendoza', '5492615415072', '', 'Catering con staff de cocina y servicio, parrillas en vivo. Consultas por WhatsApp según su sitio lalucia.ar.'],
+    ['Newface Personal para Eventos', 'Mozos y ayudantes de cocina', 'Oficina en CABA; personal activo en Mendoza', '5491170500155', '', 'Mozos, bartenders, baristas y sommelier para eventos, con libreta sanitaria y ART. Presupuesto en 24 horas, según newface.com.ar.'],
+  ]
+  for (const [nombre, rubro, contacto, whatsapp, telefono, notas] of L) {
+    q.correr('INSERT INTO proveedores (nombre, rubro, contacto, whatsapp, telefono, notas, creado_por) VALUES (?, ?, ?, ?, ?, ?, ?)', nombre, rubro, contacto, whatsapp, telefono, notas, 'inicial')
+  }
+  q.correr("INSERT INTO claves VALUES ('proveedores_sembrados', '1')")
+}
+sembrarProveedores()

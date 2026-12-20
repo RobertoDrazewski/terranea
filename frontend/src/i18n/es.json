@@ -493,5 +493,26 @@
     "aviso": "Requiere aviso previo",
     "cta": "Reservar al chef",
     "consultar": "Consultar por el chef"
+  },
+  "evento": {
+    "sunset": "Sunset en Terranea",
+    "chef": "Cena con el chef",
+    "reservar": "Reservar lugar",
+    "libres": "Quedan {{n}} lugares",
+    "completo": "Completo",
+    "porPersona": "USD {{n}} por persona",
+    "pagoEnEvento": "El pago se realiza en el evento.",
+    "nombre": "Nombre y apellido",
+    "email": "Email",
+    "telefono": "Teléfono",
+    "personas": "Cantidad de personas",
+    "enviar": "Confirmar reserva",
+    "ok": "Su lugar está reservado. Le esperamos el {{fecha}}.",
+    "errCompleto": "No quedan tantos lugares disponibles.",
+    "errRepetida": "Ya hay una reserva con ese email para este evento.",
+    "errDatos": "Revise los datos ingresados.",
+    "errGeneral": "No pudimos registrar la reserva. Intente nuevamente.",
+    "cerrar": "Cerrar",
+    "desde": "a las"
   }
 }

@@ -493,5 +493,26 @@
     "aviso": "Advance notice required",
     "cta": "Book the chef",
     "consultar": "Ask about the chef"
+  },
+  "evento": {
+    "sunset": "Sunset at Terranea",
+    "chef": "Dinner with the chef",
+    "reservar": "Reserve a seat",
+    "libres": "{{n}} seats left",
+    "completo": "Full",
+    "porPersona": "USD {{n}} per person",
+    "pagoEnEvento": "Payment is made at the event.",
+    "nombre": "Full name",
+    "email": "Email",
+    "telefono": "Phone",
+    "personas": "Number of guests",
+    "enviar": "Confirm reservation",
+    "ok": "Your seat is reserved. We look forward to seeing you on {{fecha}}.",
+    "errCompleto": "There are not that many seats left.",
+    "errRepetida": "There is already a reservation with that email for this event.",
+    "errDatos": "Please check the details entered.",
+    "errGeneral": "We could not register the reservation. Please try again.",
+    "cerrar": "Close",
+    "desde": "at"
   }
 }

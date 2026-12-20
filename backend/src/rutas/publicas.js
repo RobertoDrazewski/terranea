@@ -3,13 +3,15 @@ import { Router } from 'express'
 import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
 import { disponibilidadChef, chefUrl } from '../servicios/aliados.js'
-import { cotizar, esFecha, hayCruce, ocupadas, hoy } from '../precios.js'
+import { cotizar, esFecha, hayCruce, ocupadas, hoy, estadiaEnDia } from '../precios.js'
 import { token as tokenMP } from '../servicios/mercadopago.js'
 import { iniciarPago, acreditar, confirmarPagoMP, simulados } from '../servicios/pagos.js'
 import * as payoneer from '../servicios/payoneer.js'
 import { PROVINCIAS } from '../lugares.js'
 import { avisar } from '../servicios/correo.js'
 import { responder, hayChat } from '../servicios/chat.js'
+import { eventosPublicos, lugaresLibres, resolverConflictos } from '../servicios/eventos.js'
+import { notificar } from '../servicios/push.js'
 import { exportar } from '../servicios/ical.js'
 import { clima } from '../servicios/clima.js'
 
@@ -65,6 +67,7 @@ publicas.get('/sitio', (req, res) => {
   res.json({
     ocupadas: ocupadas(),
     promos: promosVisibles(),
+    eventos: eventosPublicos(),
     requisitos: q.todos('SELECT texto_es, texto_en FROM requisitos ORDER BY id'),
     capacidad: Number(a.capacidad), checkin: a.checkin, checkout: a.checkout,
     pagoSimulado: simulados(),
@@ -85,6 +88,24 @@ publicas.get('/chef/disponibilidad', limite(60, 10), async (req, res) => {
   const datos = await disponibilidadChef(entrada, salida)
   if (!datos?.days) return res.json({ disponible: false })
   res.json({ disponible: true, dias: datos.days, avisoDias: datos.minNoticeDays, url: chefUrl })
+})
+
+// Reservar lugares en un evento publicado: queda confirmado y se paga en el evento
+publicas.post('/eventos/:id/reservar', limite(10, 60), (req, res) => {
+  const e = q.uno('SELECT * FROM eventos WHERE id = ? AND publico = 1 AND conflicto = 0 AND fecha >= ?', Number(req.params.id), hoy())
+  if (!e || estadiaEnDia(e.fecha)) return res.status(404).json({ error: 'evento' })
+  const b = req.body
+  const d = { nombre: texto(b.nombre, 80), email: texto(b.email).toLowerCase(), telefono: texto(b.telefono, 40), idioma: texto(b.idioma, 5) }
+  const personas = Number(b.personas)
+  if (!d.nombre || !esCorreo(d.email) || !d.telefono || !Number.isInteger(personas) || personas < 1 || personas > 20) return res.status(400).json({ error: 'datos' })
+  if (q.uno('SELECT 1 FROM inscripciones WHERE evento_id = ? AND email = ?', e.id, d.email)) return res.status(409).json({ error: 'repetida' })
+  const libres = lugaresLibres(e)
+  if (personas > libres) return res.status(409).json({ error: 'completo', libres })
+  q.correr('INSERT INTO inscripciones (evento_id, nombre, email, telefono, personas, idioma) VALUES (?, ?, ?, ?, ?, ?)', e.id, d.nombre, d.email, d.telefono, personas, d.idioma)
+  const cuerpo = `${d.nombre}: ${personas} ${personas === 1 ? 'lugar' : 'lugares'} para ${e.titulo || e.tipo} del ${e.fecha}`
+  avisar(`Nuevo lugar reservado en un evento`, `${cuerpo}\n${d.email} · ${d.telefono}\nQuedan ${libres - personas} lugares.`)
+  notificar({ titulo: 'Lugar reservado en un evento', cuerpo, url: '/panel' }).catch(() => {})
+  res.json({ ok: true, libres: libres - personas })
 })
 
 publicas.get('/cotizacion', (req, res) => {
@@ -117,6 +138,7 @@ publicas.post('/reservas', limite(10, 60), async (req, res) => {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendiente', 'web', 'web')`)
     .run(reserva.codigo, d.nombre, d.email, d.telefono, d.pais, d.provincia, d.idioma, d.notas, b.entrada, b.salida, huespedes, c.total, c.sena, c.cotizacion)
   reserva.id = Number(r.lastInsertRowid)
+  resolverConflictos()
   avisar(`Nueva reserva ${reserva.codigo}`, `${d.nombre} (${d.email}, ${d.telefono})\n${b.entrada} al ${b.salida}, ${huespedes} huéspedes\nTotal USD ${c.total}, seña USD ${c.sena}\nMedio elegido: ${medio}`)
   try {
     res.json({ reserva, detalle: c, pago: await cobrar(reserva, medio, c.senaArs, a) })

@@ -493,5 +493,26 @@
     "aviso": "Préavis nécessaire",
     "cta": "Réserver le chef",
     "consultar": "Se renseigner sur le chef"
+  },
+  "evento": {
+    "sunset": "Sunset à Terranea",
+    "chef": "Dîner avec le chef",
+    "reservar": "Réserver une place",
+    "libres": "Il reste {{n}} places",
+    "completo": "Complet",
+    "porPersona": "USD {{n}} par personne",
+    "pagoEnEvento": "Le paiement se fait sur place, lors de l'événement.",
+    "nombre": "Nom et prénom",
+    "email": "E-mail",
+    "telefono": "Téléphone",
+    "personas": "Nombre de personnes",
+    "enviar": "Confirmer la réservation",
+    "ok": "Votre place est réservée. Nous vous attendons le {{fecha}}.",
+    "errCompleto": "Il ne reste pas autant de places.",
+    "errRepetida": "Une réservation existe déjà avec cet e-mail pour cet événement.",
+    "errDatos": "Veuillez vérifier les données saisies.",
+    "errGeneral": "Impossible d'enregistrer la réservation. Veuillez réessayer.",
+    "cerrar": "Fermer",
+    "desde": "à"
   }
 }

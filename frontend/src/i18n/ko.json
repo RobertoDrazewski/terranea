@@ -482,5 +482,26 @@
     "aviso": "사전 예약 필요",
     "cta": "셰프 예약하기",
     "consultar": "셰프에 대해 문의하기"
+  },
+  "evento": {
+    "sunset": "테라네아 선셋",
+    "chef": "셰프와 함께하는 디너",
+    "reservar": "자리 예약",
+    "libres": "잔여 {{n}}석",
+    "completo": "마감",
+    "porPersona": "1인 USD {{n}}",
+    "pagoEnEvento": "결제는 행사 당일 현장에서 진행됩니다.",
+    "nombre": "성명",
+    "email": "이메일",
+    "telefono": "전화번호",
+    "personas": "인원",
+    "enviar": "예약 확정",
+    "ok": "자리가 예약되었습니다. {{fecha}}에 뵙겠습니다.",
+    "errCompleto": "남은 자리가 부족합니다.",
+    "errRepetida": "이 이메일로 이미 이 행사를 예약했습니다.",
+    "errDatos": "입력하신 정보를 확인해 주세요.",
+    "errGeneral": "예약을 등록하지 못했습니다. 다시 시도해 주세요.",
+    "cerrar": "닫기",
+    "desde": "시작"
   }
 }

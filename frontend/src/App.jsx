@@ -175,7 +175,7 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <Promos promos={sitio?.promos} />
+        <Promos promos={sitio?.promos} eventos={sitio?.eventos} recargar={() => api('/sitio').then(setSitio).catch(() => {})} />
 
         <Capitulo id="gustos" fino={t('cap.gustos.a')} fuerte={t('cap.gustos.b')} linea={t('cap.gustos.linea')} imagen="w-desayuno" lado={-1} />
 

@@ -482,5 +482,26 @@
     "aviso": "需提前预约",
     "cta": "预约主厨",
     "consultar": "咨询主厨"
+  },
+  "evento": {
+    "sunset": "Terranea 日落时光",
+    "chef": "主厨晚宴",
+    "reservar": "预订席位",
+    "libres": "剩余 {{n}} 个席位",
+    "completo": "已满",
+    "porPersona": "每人 {{n}} 美元",
+    "pagoEnEvento": "费用在活动现场支付。",
+    "nombre": "姓名",
+    "email": "电子邮箱",
+    "telefono": "电话",
+    "personas": "人数",
+    "enviar": "确认预订",
+    "ok": "您的席位已预订。期待 {{fecha}} 与您相见。",
+    "errCompleto": "剩余席位不足。",
+    "errRepetida": "该邮箱已预订此活动。",
+    "errDatos": "请检查填写的信息。",
+    "errGeneral": "无法完成预订，请重试。",
+    "cerrar": "关闭",
+    "desde": "时间"
   }
 }
