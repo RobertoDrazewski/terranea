@@ -496,3 +496,18 @@ code { overflow-wrap: anywhere; }
 .prov-rubros { display: flex; gap: .5rem; flex-wrap: wrap; }
 .prov-acciones { margin-top: .5rem !important; gap: .5rem !important; }
 .prov-item .boton { text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+
+/* Celular angosto: la barra de arriba entra completa (menú, hora, clima, cuenta, volver a la web y salir) */
+@media (max-width: 480px) {
+  .panel-cabeza { padding: .2rem .3rem; gap: 0; }
+  .panel-cabeza > img, .panel-cabeza img:not(.avatar) { height: 36px; max-width: 30vw; width: auto; object-fit: contain; }
+  .hamburguesa { width: 40px; height: 44px; }
+  .reloj-clima { gap: .3rem; margin-right: .1rem; min-width: 0; }
+  .reloj time { font-size: 1rem; }
+  .clima-mini b { font-size: 1rem; }
+  .cabeza-acciones { gap: 0; flex: none; }
+  .icono-cabeza { min-width: 38px; padding: 0 .1rem; }
+  .avatar-boton { padding: .1rem .15rem; min-height: 44px; }
+  .panel .panel-cabeza img.avatar { height: 36px; width: 36px; }
+  .panel-cabeza { min-width: 0; }
+}
