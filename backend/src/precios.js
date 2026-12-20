@@ -29,7 +29,7 @@ export function cotizar(entrada, salida) {
 
 // Bloquean: reservas pagadas o cargadas, las de Booking/Airbnb aunque falte la seña (la plataforma ya las tiene tomadas)
 // y las pendientes de la web mientras dure su plazo
-const OCUPA = `(estado IN ('señada','confirmada') OR (estado = 'pendiente' AND (canal IN ('booking','airbnb')
+export const OCUPA = `(estado IN ('señada','confirmada') OR (estado = 'pendiente' AND (canal IN ('booking','airbnb')
   OR COALESCE(vence_en, datetime(creada_en,'+30 minutes')) > datetime('now'))))`
 
 export const hayCruce = (entrada, salida, excepto = 0) =>

@@ -482,5 +482,16 @@
   "compartir": {
     "boton": "Diese Seite teilen",
     "copiado": "Link kopiert"
+  },
+  "chefEstadia": {
+    "titulo": "Ein Privatkoch während Ihres Aufenthalts",
+    "texto": "Private Chef Mendoza kann im Haus für Sie kochen. Das sind die Tage Ihres Aufenthalts:",
+    "algunosOcupados": "An manchen Tagen ist der Koch bereits ausgebucht, aber Sie können ihn an jedem freien Tag buchen.",
+    "sinLibres": "Während Ihres Aufenthalts ist der Koch bereits ausgebucht. Schreiben Sie uns, wir suchen eine Alternative.",
+    "libre": "Verfügbar",
+    "ocupado": "Belegt",
+    "aviso": "Vorlaufzeit erforderlich",
+    "cta": "Koch buchen",
+    "consultar": "Nach dem Koch fragen"
   }
 }

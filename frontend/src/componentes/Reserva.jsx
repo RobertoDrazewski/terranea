@@ -7,6 +7,7 @@ import { logo } from '../fotos'
 import CobroInfo from './CobroInfo'
 import { paisesOrdenados, PROVINCIAS } from '../paises'
 import { WHATSAPP } from './WhatsApp'
+import ChefEstadia from './ChefEstadia'
 
 export { WHATSAPP }
 const vacio = { nombre: '', email: '', telefono: '', pais: '', provincia: '' }
@@ -129,6 +130,7 @@ export default function Reserva({ sitio }) {
                 <div><dt>{t('reserva.sena')}</dt><dd>{usd(precio.sena)} ({ars(precio.senaArs)})</dd></div>
               </dl>
             )}
+            {fechas.salida && <ChefEstadia entrada={fechas.entrada} salida={fechas.salida} />}
             {precio && ['nombre', 'email', 'telefono'].map((c) => (
               <label key={c}>{t(`formulario.${c}`)}
                 <input type={c === 'email' ? 'email' : c === 'telefono' ? 'tel' : 'text'} required value={persona[c]} onChange={(e) => setPersona({ ...persona, [c]: e.target.value })} />

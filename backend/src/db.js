@@ -54,6 +54,7 @@ function migrar() {
   for (const n of ['imagen', 'titulo_en', 'texto_en', 'textos']) columna('promos', n, 'TEXT')
   for (const [n, d] of [['canal', 'TEXT'], ['provincia', 'TEXT'], ['medio_pago', 'TEXT'], ['cancelada_por', 'TEXT'],
     ['ref_externa', 'TEXT'], ['vence_en', 'TEXT'], ['vencida_avisada', 'INTEGER DEFAULT 0'], ['devuelto_usd', 'REAL DEFAULT 0']]) columna('reservas', n, d)
+  for (const [n, d] of [['dj', 'INTEGER DEFAULT 0'], ['lugar', 'TEXT'], ['hora_fin', 'TEXT'], ['dj_estado', 'TEXT']]) columna('eventos', n, d)
   for (const [n, d] of [['monto_usd', 'REAL DEFAULT 0'], ['cotizacion', 'REAL DEFAULT 0'], ['medio', 'TEXT'], ['moneda', 'TEXT']]) columna('pagos', n, d)
 
   q.correr("UPDATE reservas SET canal = 'web' WHERE canal IS NULL AND origen = 'web'")

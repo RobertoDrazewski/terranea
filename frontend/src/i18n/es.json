@@ -482,5 +482,16 @@
   "compartir": {
     "boton": "Compartir esta página",
     "copiado": "Enlace copiado"
+  },
+  "chefEstadia": {
+    "titulo": "Un chef privado durante su estadía",
+    "texto": "Private Chef Mendoza puede cocinar para usted en la casa. Estos son los días de su estadía:",
+    "algunosOcupados": "Algunos días el chef ya tiene otras reservas, pero puede contratarlo en cualquiera de los días libres.",
+    "sinLibres": "Durante su estadía el chef ya tiene otras reservas. Escríbanos y buscamos una alternativa.",
+    "libre": "Disponible",
+    "ocupado": "Ocupado",
+    "aviso": "Requiere aviso previo",
+    "cta": "Reservar al chef",
+    "consultar": "Consultar por el chef"
   }
 }

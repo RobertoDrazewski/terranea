@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { Router } from 'express'
 import { q, db, ajustes, codigo } from '../db.js'
 import { limite } from '../auth.js'
+import { disponibilidadChef, chefUrl } from '../servicios/aliados.js'
 import { cotizar, esFecha, hayCruce, ocupadas, hoy } from '../precios.js'
 import { token as tokenMP } from '../servicios/mercadopago.js'
 import { iniciarPago, acreditar, confirmarPagoMP, simulados } from '../servicios/pagos.js'
@@ -76,6 +77,15 @@ function validar(entrada, salida) {
   if ((Date.parse(salida) - Date.parse(entrada)) / 86_400_000 > 60) return 'fechas'
   if (hayCruce(entrada, salida)) return 'ocupado'
 }
+
+// Disponibilidad del chef durante la estadía del huésped: libre, ocupado u otro estado, día por día
+publicas.get('/chef/disponibilidad', limite(60, 10), async (req, res) => {
+  const { entrada, salida } = req.query
+  if (!esFecha(entrada) || !esFecha(salida) || salida <= entrada || (Date.parse(salida) - Date.parse(entrada)) / 86_400_000 > 60) return res.status(400).json({ error: 'fechas' })
+  const datos = await disponibilidadChef(entrada, salida)
+  if (!datos?.days) return res.json({ disponible: false })
+  res.json({ disponible: true, dias: datos.days, avisoDias: datos.minNoticeDays, url: chefUrl })
+})
 
 publicas.get('/cotizacion', (req, res) => {
   const { entrada, salida } = req.query

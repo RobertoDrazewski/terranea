@@ -1065,3 +1065,15 @@ section#chef .acciones .boton { width: 100%; justify-content: center; text-align
 /* Quiénes somos: la flor de la finca, como una foto más en una franja ancha al final */
 #nosotros .nosotros-fotos img[src*="q-arbol"] { grid-column: 1 / -1; width: 100%; height: clamp(11rem, 48vw, 16rem); aspect-ratio: auto; object-fit: cover; object-position: 50% 45%; }
 @media (min-width: 900px) { #nosotros .nosotros-fotos img[src*="q-arbol"] { height: 100%; } }
+
+/* Chef durante la estadía */
+.chef-estadia { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; margin: 1rem 0; border: 1px solid rgba(201, 162, 75, .45); border-radius: 12px; }
+.chef-estadia > svg { flex: none; margin-top: .2rem; }
+.chef-estadia p { margin: .35rem 0 .7rem; }
+.chef-dias { list-style: none; margin: 0 0 .9rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chef-dias li { display: flex; flex-direction: column; padding: .4rem .65rem; border-radius: 8px; border: 1px solid currentColor; font-size: .9rem; line-height: 1.25; }
+.chef-dias small { font-size: .72rem; opacity: .85; }
+.chef-dias li.libre { background: rgba(60, 120, 80, .16); border-color: rgba(60, 120, 80, .7); }
+.chef-dias li.ocupado { opacity: .55; text-decoration: line-through; text-decoration-thickness: 1px; }
+.chef-dias li.ocupado small { text-decoration: none; display: block; }
+.chef-dias li.anticipacion, .chef-dias li.fuera { opacity: .5; border-style: dashed; }

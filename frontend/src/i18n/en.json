@@ -482,5 +482,16 @@
   "compartir": {
     "boton": "Share this page",
     "copiado": "Link copied"
+  },
+  "chefEstadia": {
+    "titulo": "A private chef during your stay",
+    "texto": "Private Chef Mendoza can cook for you at the house. These are the days of your stay:",
+    "algunosOcupados": "On some days the chef is already booked, but you can hire him on any of the free days.",
+    "sinLibres": "The chef is already booked during your stay. Write to us and we will look for an alternative.",
+    "libre": "Available",
+    "ocupado": "Booked",
+    "aviso": "Advance notice required",
+    "cta": "Book the chef",
+    "consultar": "Ask about the chef"
   }
 }

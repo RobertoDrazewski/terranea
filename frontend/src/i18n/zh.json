@@ -471,5 +471,16 @@
   "compartir": {
     "boton": "分享此页面",
     "copiado": "链接已复制"
+  },
+  "chefEstadia": {
+    "titulo": "入住期间的私人主厨",
+    "texto": "Private Chef Mendoza 可以在房子里为您下厨。以下是您入住期间的日期：",
+    "algunosOcupados": "部分日期主厨已有预订，但您可以在其他空闲的日子预约。",
+    "sinLibres": "您入住期间主厨已有其他预订。请联系我们，我们会为您寻找其他方案。",
+    "libre": "可预约",
+    "ocupado": "已预订",
+    "aviso": "需提前预约",
+    "cta": "预约主厨",
+    "consultar": "咨询主厨"
   }
 }

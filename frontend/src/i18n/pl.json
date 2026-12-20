@@ -471,5 +471,16 @@
   "compartir": {
     "boton": "Udostępnij tę stronę",
     "copiado": "Link skopiowany"
+  },
+  "chefEstadia": {
+    "titulo": "Prywatny szef kuchni podczas pobytu",
+    "texto": "Private Chef Mendoza może gotować dla Państwa w domu. Oto dni Państwa pobytu:",
+    "algunosOcupados": "W niektóre dni szef kuchni ma już inne rezerwacje, ale można go zamówić w dowolny wolny dzień.",
+    "sinLibres": "W czasie Państwa pobytu szef kuchni ma już inne rezerwacje. Napiszcie do nas, poszukamy alternatywy.",
+    "libre": "Dostępny",
+    "ocupado": "Zajęty",
+    "aviso": "Wymagane wcześniejsze zgłoszenie",
+    "cta": "Zarezerwuj szefa kuchni",
+    "consultar": "Zapytaj o szefa kuchni"
   }
 }

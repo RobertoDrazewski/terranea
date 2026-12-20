@@ -7,12 +7,18 @@ import { sincronizar } from './servicios/ical.js'
 import { actualizarDolar } from './servicios/dolar.js'
 import { q } from './db.js'
 import { avisar } from './servicios/correo.js'
+import { enviarAlChef, programarEnvioChef, reintentarDJ } from './servicios/aliados.js'
 
 const app = express()
 app.set('trust proxy', 1)
 app.disable('x-powered-by')
 app.use(express.json({ limit: '4mb' }))
 
+// Cualquier cambio en reservas o eventos se le avisa al calendario del chef unos segundos después
+app.use('/api', (req, res, next) => {
+  if (req.method !== 'GET') res.on('finish', () => { if (res.statusCode < 400) programarEnvioChef() })
+  next()
+})
 app.use('/api/nodo', nodo)
 app.use('/api/admin', admin)
 app.use('/api', publicas)
@@ -34,8 +40,9 @@ if (existsSync(web)) {
 const puerto = process.env.PORT || 3000
 app.listen(puerto, () => console.log(`Terranea en http://localhost:${puerto}`))
 
-sincronizar()
-setInterval(sincronizar, 30 * 60_000).unref()
+sincronizar().finally(programarEnvioChef)
+setInterval(() => sincronizar().finally(programarEnvioChef), 30 * 60_000).unref()
+setInterval(() => { enviarAlChef().catch(() => {}); reintentarDJ().catch(() => {}) }, 15 * 60_000).unref()
 
 actualizarDolar()
 setInterval(actualizarDolar, 60 * 60_000).unref()

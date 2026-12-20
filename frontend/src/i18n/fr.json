@@ -482,5 +482,16 @@
   "compartir": {
     "boton": "Partager cette page",
     "copiado": "Lien copié"
+  },
+  "chefEstadia": {
+    "titulo": "Un chef privé pendant votre séjour",
+    "texto": "Private Chef Mendoza peut cuisiner pour vous à la maison. Voici les jours de votre séjour :",
+    "algunosOcupados": "Certains jours le chef a déjà d’autres réservations, mais vous pouvez le réserver l’un des jours libres.",
+    "sinLibres": "Pendant votre séjour le chef a déjà d’autres réservations. Écrivez-nous et nous chercherons une alternative.",
+    "libre": "Disponible",
+    "ocupado": "Complet",
+    "aviso": "Préavis nécessaire",
+    "cta": "Réserver le chef",
+    "consultar": "Se renseigner sur le chef"
   }
 }

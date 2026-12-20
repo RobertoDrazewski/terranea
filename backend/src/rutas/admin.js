@@ -16,6 +16,7 @@ import { nodos } from '../servicios/agrotech.js'
 import { pronostico } from '../servicios/clima.js'
 import * as payoneer from '../servicios/payoneer.js'
 import * as mercadopago from '../servicios/mercadopago.js'
+import { enviarAlChef, estadoAliados, leerEstado, sincronizarDJ } from '../servicios/aliados.js'
 
 export const admin = Router()
 
@@ -235,7 +236,7 @@ const TABLAS = {
   requisitos: ['texto_es', 'texto_en'],
   calendarios: ['nombre', 'url'],
   sunsets: ['fecha', 'menu', 'maridaje', 'publicado'],
-  eventos: ['fecha', 'hora', 'tipo', 'personas', 'titulo', 'notas'],
+  eventos: ['fecha', 'hora', 'tipo', 'personas', 'titulo', 'notas', 'dj', 'lugar', 'hora_fin'],
   zonas: ['tipo', 'nombre', 'puntos'],
   presupuestos: ['nombre', 'email', 'telefono', 'items', 'total_usd', 'notas', 'valido_hasta'],
 }
@@ -254,6 +255,9 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
       if (!Number.isInteger(b.personas) || b.personas < 1 || b.personas > 500) return mal(res, 'Escribí cuántas personas son.')
       b.titulo = String(b.titulo || '').trim().slice(0, 120)
       b.notas = String(b.notas || '').trim().slice(0, 500)
+      b.dj = b.dj === true || b.dj === 'on' || b.dj === 1 || b.dj === '1' ? 1 : 0
+      b.lugar = String(b.lugar || '').trim().slice(0, 160)
+      b.hora_fin = /^([01]\d|2[0-3]):[0-5]\d$/.test(b.hora_fin || '') ? b.hora_fin : ''
     }
     if (tabla === 'promos') {
       const b = req.body
@@ -268,15 +272,30 @@ for (const [tabla, campos] of Object.entries(TABLAS)) {
       b.texto_en = b.textos.en?.texto || null
     }
     const r = q.correr(`INSERT INTO ${tabla} (${campos.join(', ')}) VALUES (${campos.map(() => '?').join(', ')})`, ...campos.map((c) => valor(req.body[c])))
-    res.json({ id: Number(r.lastInsertRowid) })
+    const id = Number(r.lastInsertRowid)
+    if (tabla === 'eventos') {
+      const ev = q.uno('SELECT * FROM eventos WHERE id = ?', id)
+      return sincronizarDJ(ev).then((dj) => res.json({ id, dj }))
+    }
+    res.json({ id })
   })
-  admin.delete(`/${tabla}/:id`, (req, res) => {
+  admin.delete(`/${tabla}/:id`, async (req, res) => {
     const id = Number(req.params.id)
+    if (tabla === 'eventos') { const ev = q.uno('SELECT * FROM eventos WHERE id = ?', id); if (ev?.dj) await sincronizarDJ({ ...ev, dj: 0 }) }
     q.correr(`DELETE FROM ${tabla} WHERE id = ?`, id)
     if (tabla === 'calendarios') q.correr("DELETE FROM reservas WHERE origen = 'externo' AND substr(uid, 1, ?) = ?", `${id}:`.length, `${id}:`)
     res.json({ ok: true })
   })
 }
+admin.get('/aliados', (_req, res) => res.json({ ...estadoAliados(), chef: { ...estadoAliados().chef, ultimo: leerEstado('chef_sync') } }))
+admin.post('/aliados/chef/enviar', async (_req, res) => res.json(await enviarAlChef()))
+admin.post('/eventos/:id/dj', async (req, res) => {
+  const ev = q.uno('SELECT * FROM eventos WHERE id = ?', Number(req.params.id))
+  if (!ev) return mal(res, 'No existe el evento.')
+  const dj = Number(!!req.body.dj)
+  q.correr('UPDATE eventos SET dj = ? WHERE id = ?', dj, ev.id)
+  res.json(await sincronizarDJ({ ...ev, dj }))
+})
 admin.put('/sunsets/:id', (req, res) => {
   q.correr('UPDATE sunsets SET publicado = ? WHERE id = ?', Number(!!req.body.publicado), Number(req.params.id))
   res.json({ ok: true })

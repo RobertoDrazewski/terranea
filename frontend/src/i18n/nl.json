@@ -482,5 +482,16 @@
   "compartir": {
     "boton": "Deze pagina delen",
     "copiado": "Link gekopieerd"
+  },
+  "chefEstadia": {
+    "titulo": "Een privékok tijdens uw verblijf",
+    "texto": "Private Chef Mendoza kan voor u koken in het huis. Dit zijn de dagen van uw verblijf:",
+    "algunosOcupados": "Op sommige dagen heeft de kok al andere boekingen, maar u kunt hem op elke vrije dag boeken.",
+    "sinLibres": "Tijdens uw verblijf heeft de kok al andere boekingen. Schrijf ons en we zoeken een alternatief.",
+    "libre": "Beschikbaar",
+    "ocupado": "Bezet",
+    "aviso": "Vooraf melden vereist",
+    "cta": "Kok boeken",
+    "consultar": "Vraag naar de kok"
   }
 }
