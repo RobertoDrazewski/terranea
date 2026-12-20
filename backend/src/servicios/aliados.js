@@ -33,8 +33,12 @@ export async function disponibilidadChef(desde, hasta) {
 
 // ── Chef: estadías y cenas de Terranea (foto completa, reemplaza lo anterior) ──
 async function enviar(url, clave, metodo, cuerpo) {
-  const r = await fetch(url, { method: metodo, headers: { 'Content-Type': 'application/json', 'x-integracion-clave': clave }, body: cuerpo ? JSON.stringify(cuerpo) : undefined, signal: AbortSignal.timeout(CORTE) })
-  if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status })
+  const r = await fetch(url, { method: metodo, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; TerraneaSync/1.0; +https://terraneacasarural.com.ar)', 'x-integracion-clave': clave }, body: cuerpo ? JSON.stringify(cuerpo) : undefined, signal: AbortSignal.timeout(CORTE) })
+  if (!r.ok) {
+    const tipo = r.headers.get('content-type') || ''
+    const intermedio = tipo.includes('text/html') ? ` (html, server ${r.headers.get('server') || '?'})` : ''
+    throw Object.assign(new Error(`HTTP ${r.status}${intermedio}`), { status: r.status })
+  }
   return r.json().catch(() => ({}))
 }
 const guardar = (n, v) => q.correr('INSERT OR REPLACE INTO claves VALUES (?, ?)', n, JSON.stringify(v))
