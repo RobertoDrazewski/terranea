@@ -28,7 +28,6 @@ const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['emb
 const experiencias = [['bodegas', Wine, 'e-bodega'], ['gastronomia', Utensils, 'e-gastro'], ['vinedo', Grape, 'e-vine'], ['aventura', Mountain, 'e-aventura'], ['cultura', BookOpen, 'e-cultura'], ['city', Landmark, 'e-city']]
 const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol']
 
-const partes = [['laguna', 'v-laguna-nubes', Waves], ['vinedos', 'v-vinedo-alamos', Grape]]
 const galeriaCasa = ['w-estar', 'w-comedor', 'w-cocina', 'w-dormitorio', 'w-sala', 'w-chimenea', 'w-ajedrez', 'w-bano', 'w-desayuno', 'w-vinos']
 const galeriaFinca = ['v-laguna-orilla', 'w-olivos-bici', 'v-vinedo-cielo', 'w-muelle', 'v-olivar-verano', 'w-jardin', 'v-laguna-lavanda', 'w-olivos-paseo', 'v-olivar-claro', 'w-noche', 'v-pradera-laguna', 'v-vinedo-alto', 'v-laguna-nubes']
 const racimos = ['uvas-racimos', 'parra-uvas', 'hoja-roja', 'parra-luz']
@@ -177,7 +176,7 @@ export default function App() {
 
         <Promos promos={sitio?.promos} eventos={sitio?.eventos} recargar={() => api('/sitio').then(setSitio).catch(() => {})} />
 
-        <Capitulo id="gustos" fino={t('cap.gustos.a')} fuerte={t('cap.gustos.b')} linea={t('cap.gustos.linea')} imagen="w-desayuno" lado={-1} />
+        <Capitulo id="gustos" fino={t('cap.gustos.a')} fuerte={t('cap.gustos.b')} linea={t('cap.gustos.linea')} lado={-1} />
 
         <ChefPrivado />
 
@@ -194,23 +193,11 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <Capitulo id="finca" fino={t('cap.finca.a')} fuerte={t('cap.finca.b')} linea={t('cap.finca.linea')} imagen="v-laguna-nubes" lado={1} />
+        <Capitulo id="finca" fino={t('cap.finca.a')} fuerte={t('cap.finca.b')} lado={1} />
 
         <section id="finca-partes" className="finca oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="0.12" /><i data-deriva="-0.07" className="b" /></div>
-          <p className="palabra" aria-hidden="true">{t('nav.finca')}</p>
           <div className="bloque"><h2>{t('finca.titulo')}</h2><p>{t('finca.texto')}</p></div>
-          <Carrusel etiqueta={t('finca.titulo')} clase="tarjetas" velocidad={0.4}>
-            {partes.map(([k, img, Icono]) => (
-              <article className="tarjeta" key={k}>
-                <img src={foto(img)} alt="" loading="lazy" draggable="false" />
-                <div className="tarjeta-texto"><Icono size={30} strokeWidth={1.3} /><div><h3>{t(`finca.${k}.nombre`)}</h3><p>{t(`finca.${k}.texto`)}</p></div></div>
-              </article>
-            ))}
-          </Carrusel>
-        </section>
-
-        <section className="franja">
           <Carrusel etiqueta={t('finca.titulo')} clase="ancho" velocidad={0.7}>
             {galeriaFinca.map((n) => <img key={n} src={foto(n)} alt="" loading="lazy" draggable="false" />)}
           </Carrusel>
@@ -218,17 +205,17 @@ export default function App() {
 
         <section id="eco" className="deslizable patina">
           <div className="bloque"><h2>{t('eco.titulo')}</h2><p>{t('eco.texto')}</p></div>
-          <Carrusel etiqueta={t('eco.titulo')} clase="tarjetas chicas" velocidad={0.35}>
+          <div className="trio">
             {ecologia.map(([k, Icono, img]) => (
               <article className="tarjeta" key={k}>
                 <img src={foto(img)} alt="" loading="lazy" draggable="false" />
                 <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></div>
               </article>
             ))}
-          </Carrusel>
+          </div>
         </section>
 
-        <Capitulo id="vino-cap" fino={t('cap.vino.a')} fuerte={t('cap.vino.b')} linea={t('cap.vino.linea')} imagen="v-vinedo-cielo" lado={-1} />
+        <Capitulo id="vino-cap" fino={t('cap.vino.a')} fuerte={t('cap.vino.b')} lado={-1} />
 
         <section id="vino" className="vino oliva">
           <div className="nubes" aria-hidden="true"><i data-deriva="-0.1" /><i data-deriva="0.06" className="b" /></div>
@@ -251,7 +238,7 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <Capitulo id="aceite-cap" fino={t('cap.aceite.a')} fuerte={t('cap.aceite.b')} linea={t('cap.aceite.linea')} imagen="v-olivar-verano" lado={1} />
+        <Capitulo id="aceite-cap" fino={t('cap.aceite.a')} fuerte={t('cap.aceite.b')} lado={1} />
 
         <section id="aceite" className="vino oliva verde">
           <div className="nubes" aria-hidden="true"><i data-deriva="0.08" /></div>
@@ -310,9 +297,10 @@ export default function App() {
           <iframe title={t('extra.mapa')} loading="lazy" src="https://www.google.com/maps?q=-33.0178017,-68.7336303&z=15&output=embed" />
         </section>
 
-        <Clima />
-
-        <Reserva sitio={sitio} />
+        <div className="clima-reserva">
+          <Clima />
+          <Reserva sitio={sitio} />
+        </div>
         <Contacto />
       </main>
 

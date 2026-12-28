@@ -1089,3 +1089,16 @@ section#chef .acciones .boton { width: 100%; justify-content: center; text-align
 .evento-cerrar { position: absolute; top: .6rem; right: .6rem; border: 0; background: none; cursor: pointer; color: inherit; }
 .promo-evento { background: linear-gradient(135deg, #2a6c73, #1d4a50); color: #fff; }
 .promo-boton:disabled { opacity: .55; cursor: not-allowed; }
+.trio { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding-inline: 1.25rem; }
+.trio .tarjeta { flex: 0 1 19rem; height: 24rem; }
+.capitulo:not(:has(.capitulo-linea)) { padding-bottom: 0; }
+@media (min-width: 1100px) {
+  .clima-reserva { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+  .clima-reserva .clima { min-height: 0; padding-inline: 2rem; }
+  .clima-reserva .clima-cuerpo { margin: 0; max-width: none; }
+  .clima-reserva .reserva { margin: 0; max-width: none; padding-inline: 2.5rem; }
+  .clima-reserva .reserva-columnas { grid-template-columns: 1fr; }
+}
+.clima-reserva:not(:has(.clima)) { display: block; }
+@media (min-width: 1100px) { .clima-reserva .clima { grid-column: 1; grid-row: 1; } .clima-reserva .reserva { grid-column: 2; grid-row: 1; } }
+@media (min-width: 1100px) { .clima-reserva #reservar::before { left: 0; width: 100%; margin-left: 0; } }

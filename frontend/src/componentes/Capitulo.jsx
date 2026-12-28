@@ -32,7 +32,7 @@ export default function Capitulo({ id, fino, fuerte, linea, imagen, lado = 1, ch
     <section id={id} ref={raiz} className={`capitulo${lado > 0 ? ' der' : ' izq'}`}>
       <h2 className="capitulo-titulo"><span>{fino}</span> <b>{fuerte}</b></h2>
       {imagen && <figure className="capitulo-foto"><img src={foto(imagen)} alt="" loading="lazy" decoding="async" /></figure>}
-      <p className="capitulo-linea">{linea}</p>
+      {linea && <p className="capitulo-linea">{linea}</p>}
       {children}
     </section>
   )
