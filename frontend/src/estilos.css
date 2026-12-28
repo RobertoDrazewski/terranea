@@ -1102,3 +1102,12 @@ section#chef .acciones .boton { width: 100%; justify-content: center; text-align
 .clima-reserva:not(:has(.clima)) { display: block; }
 @media (min-width: 1100px) { .clima-reserva .clima { grid-column: 1; grid-row: 1; } .clima-reserva .reserva { grid-column: 2; grid-row: 1; } }
 @media (min-width: 1100px) { .clima-reserva #reservar::before { left: 0; width: 100%; margin-left: 0; } }
+
+.ub-visual { display: grid; gap: 1rem; }
+.ub-visual .ub-porton { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 18px 40px -22px rgb(40 30 10 / .55); }
+.ub-visual iframe { height: 260px; border-radius: 6px; box-shadow: 0 18px 40px -22px rgb(40 30 10 / .55); }
+@media (min-width: 1100px) {
+  .ubicacion { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; }
+  .ub-visual .ub-porton { aspect-ratio: 16 / 10; }
+  .ub-visual iframe { height: 230px; }
+}

@@ -23,7 +23,6 @@ import BotonCompartir from './componentes/BotonCompartir'
 const servicios = [['habitaciones', BedDouble, 'w-dormitorio'], ['estar', Sofa, 'w-estar'], ['bano', Bath, 'w-bano'], ['cocina', CookingPot, 'w-cocina'], ['comedor', Utensils, 'w-comedor'],
   ['jardines', Trees, 'w-jardin'], ['desayuno', Coffee, 'w-desayuno2'], ['wifi', Wifi, 'w-wifi'], ['parrilla', Flame, 'w-parrilla'], ['estacionamiento', Car, 'w-estacionamiento']]
 const NOMBRES = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский' }
-const ecologia = [['riego', Droplets, 'v-pradera-laguna'], ['agua', Droplet, 'v-laguna-orilla'], ['huerta', Sprout, 'v-hojas-verde']]
 const proceso = [['uva', Grape], ['vendimia', Hand], ['cajones', Package], ['embotellado', Wine]]
 const experiencias = [['bodegas', Wine, 'e-bodega'], ['gastronomia', Utensils, 'e-gastro'], ['vinedo', Grape, 'e-vine'], ['aventura', Mountain, 'e-aventura'], ['cultura', BookOpen, 'e-cultura'], ['city', Landmark, 'e-city']]
 const galeriaMendoza = ['m-aconcagua', 'm-fuente', 'm-giol']
@@ -203,18 +202,6 @@ export default function App() {
           </Carrusel>
         </section>
 
-        <section id="eco" className="deslizable patina">
-          <div className="bloque"><h2>{t('eco.titulo')}</h2><p>{t('eco.texto')}</p></div>
-          <div className="trio">
-            {ecologia.map(([k, Icono, img]) => (
-              <article className="tarjeta" key={k}>
-                <img src={foto(img)} alt="" loading="lazy" draggable="false" />
-                <div className="tarjeta-texto"><Icono size={28} strokeWidth={1.3} /><div><h3>{t(`eco.${k}.nombre`)}</h3><p>{t(`eco.${k}.texto`)}</p></div></div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <Capitulo id="vino-cap" fino={t('cap.vino.a')} fuerte={t('cap.vino.b')} lado={-1} />
 
         <section id="vino" className="vino oliva">
@@ -287,14 +274,17 @@ export default function App() {
         </section>
 
         <section id="ubicacion" className="bloque ubicacion">
-          <div>
+          <div className="ub-texto">
             <h2>{t('ubicacion.titulo')}</h2>
             <p>{t('ubicacion.texto')}</p>
             <p className="llegar">{t('ubicacion.llegar')}</p>
             <p className="valoracion"><Star size={20} fill="currentColor" />{t('ubicacion.nota')}</p>
             <a className="boton" target="_blank" rel="noreferrer" href="https://maps.app.goo.gl/JWvTJJFBWgi9aytQ6"><MapPin size={20} />{t('ubicacion.ver')}</a>
           </div>
-          <iframe title={t('extra.mapa')} loading="lazy" src="https://www.google.com/maps?q=-33.0178017,-68.7336303&z=15&output=embed" />
+          <div className="ub-visual">
+            <img className="ub-porton" src={foto('porton')} alt="" loading="lazy" draggable="false" />
+            <iframe title={t('extra.mapa')} loading="lazy" src="https://www.google.com/maps?q=-33.0178017,-68.7336303&z=15&output=embed" />
+          </div>
         </section>
 
         <div className="clima-reserva">
